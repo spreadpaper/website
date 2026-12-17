@@ -1,0 +1,84 @@
+---
+import Icon from '../../components/Icon.astro'
+import Prose from '../../components/Prose.astro'
+import TextPage from '../../layouts/TextPage.astro'
+
+// Checked against github.com/hhannine/superpaper on 17 December 2026.
+const CHECKED = '17 December 2026'
+---
+
+<TextPage
+  title="Superpaper on a Mac, and a native alternative"
+  description="Superpaper spans wallpapers on Linux and Windows, with partial, untested macOS support run from source. What works on a Mac, and SpreadPaper as a native option."
+  socialDescription="Superpaper is a strong multi-monitor wallpaper tool for Linux and Windows. On a Mac it runs from source with partial support. Here is the native alternative."
+  eyebrow="Compare"
+  heading="Superpaper on a Mac"
+  lead="Superpaper is a capable open-source tool for spanning wallpapers, built for Linux and Windows. On a Mac it runs from source, and its own README calls macOS support partial."
+  updated={CHECKED}
+  breadcrumb={[
+    { name: 'Alternatives', path: '/alternatives/' },
+    { name: 'Superpaper on a Mac', path: '/compare/superpaper/' },
+  ]}
+>
+  <Prose>
+    <h2 id="mac">What Superpaper offers on macOS</h2>
+    <p>
+      The <a href="https://github.com/hhannine/superpaper" rel="nofollow noopener">Superpaper README</a> describes
+      partial support for macOS, with no hotkeys, and says macOS "needs testing and packaging". There is no Mac download:
+      you install Python and its dependencies and run the project from source.
+    </p>
+    <p>
+      On Linux and Windows it does a lot: spanning across groups of displays, bezel correction, perspective correction and a
+      slideshow from your own folders. It is MIT licensed, like SpreadPaper.
+    </p>
+
+    <h2 id="differences">Side by side on a Mac</h2>
+    <dl class="dl">
+      <div>
+        <dt>Installing</dt>
+        <dd>SpreadPaper is a ready-made app from GitHub or Homebrew. Superpaper runs from source with Python.</dd>
+      </div>
+      <div>
+        <dt>One image across displays</dt>
+        <dd>Both. SpreadPaper reads your arrangement from macOS and shows it on a canvas you drag the photo across.</dd>
+      </div>
+      <div>
+        <dt>Bezels</dt>
+        <dd>Both allow for the frames between monitors.</dd>
+      </div>
+      <div>
+        <dt>Light and Dark, time of day</dt>
+        <dd>
+          SpreadPaper builds both as native macOS wallpapers, which macOS switches by itself. Superpaper's README lists
+          neither.
+        </dd>
+      </div>
+      <div>
+        <dt>Slideshow</dt>
+        <dd>Superpaper cycles through a folder. SpreadPaper keeps saved presets you switch between, and has no slideshow.</dd>
+      </div>
+      <div>
+        <dt>Perspective correction</dt>
+        <dd>Superpaper has it, for angled monitors. SpreadPaper does not.</dd>
+      </div>
+    </dl>
+
+    <h2 id="pick">Which one suits you</h2>
+    <p>
+      If you share one setup across Linux or Windows machines, or your monitors stand at an angle, Superpaper is worth
+      the setup. If your desk is a Mac and you want an app that installs like any other and uses macOS's own Light, Dark
+      and dynamic wallpapers, SpreadPaper is built for that.
+    </p>
+    <div class="actions">
+      <a
+        class="cd-button cd-button-primary h-12 px-6 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent"
+        href="https://github.com/spreadpaper/SpreadPaper/releases/latest"
+        ><Icon name="download-simple" width="18" height="18" />Download SpreadPaper</a
+      >
+    </div>
+    <p class="see-also">
+      Spot something out of date? <a href="https://github.com/spreadpaper/website/issues">Open an issue</a> and it gets
+      fixed. Every other app that spans a wallpaper is on the <a href="/alternatives/">alternatives page</a>.
+    </p>
+  </Prose>
+</TextPage>
