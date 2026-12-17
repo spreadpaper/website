@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url'
 import { JSDOM } from 'jsdom'
 import { people } from '../src/lib/count.ts'
 import { DISPLAY_GAP } from '../src/lib/displays.ts'
+import { PRESETS, ratioLabel, wallpaperSize } from '../src/lib/wallpaperSize.ts'
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const html = readFileSync(join(site, 'index.html'), 'utf8')
@@ -1095,7 +1096,7 @@ const notFoundDoc = new JSDOM(notFoundHtml).window.document
 // Rendered at build time for two reasons: Astro's scoped styles never reach
 // markup a script builds, and the list has to work with no JavaScript.
 const destinations = [...notFoundDoc.querySelectorAll('.nf-row')]
-check('every destination ships in the markup', destinations.length === 10, String(destinations.length))
+check('every destination ships in the markup', destinations.length === 11, String(destinations.length))
 check('each carries the words it is searched by',
   [...notFoundDoc.querySelectorAll('.nf-slot')].every((slot) => (slot.getAttribute('data-hay') ?? '').length > 0))
 check('the field waits for the script', notFoundDoc.getElementById('nf-field')!.hasAttribute('hidden'))
@@ -1315,6 +1316,19 @@ const redirecting = builtPages.flatMap((file) =>
 )
 check('every internal link ends where the page lives', redirecting.length === 0,
   [...new Set(redirecting)].join(', '))
+
+console.log('\nthe wallpaper size calculator')
+const preset = (id: string, portrait = false) => ({ ...PRESETS.find((p) => p.id === id)!, portrait })
+const twoQhd = wallpaperSize([preset('qhd27'), preset('qhd27')])
+check('two 1440p monitors want 5120 by 1440', twoQhd?.width === 5120 && twoQhd?.height === 1440, JSON.stringify(twoQhd))
+check('and that is 32:9', ratioLabel(twoQhd!.ratio) === '32:9')
+const mixed = wallpaperSize([preset('studio'), preset('qhd27')])
+check('a Studio Display beside a 1440p monitor doubles the width to 10240', mixed?.width === 10240 && mixed?.height === 2880, JSON.stringify(mixed))
+const tall = wallpaperSize([preset('qhd27', true), preset('qhd27')])
+check('a portrait 1440p beside a landscape one wants 4000 by 2560', tall?.width === 4000 && tall?.height === 2560, JSON.stringify(tall))
+const stacked = wallpaperSize([preset('uhd27'), preset('uhd27')], 'stack')
+check('two 4K monitors stacked want 3840 by 4320', stacked?.width === 3840 && stacked?.height === 4320, JSON.stringify(stacked))
+check('no displays, no answer', wallpaperSize([]) === null)
 
 console.log(failures ? `\n${failures} FAILED` : '\nall checks passed')
 process.exit(failures ? 1 : 0)

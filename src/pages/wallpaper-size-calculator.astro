@@ -1,0 +1,386 @@
+---
+import Icon from '../components/Icon.astro'
+import Prose from '../components/Prose.astro'
+import TextPage from '../layouts/TextPage.astro'
+import { PRESETS, ratioLabel, wallpaperSize } from '../lib/wallpaperSize'
+
+// What the page shows before the script runs, and all a reader without JavaScript gets.
+const start = ['qhd27', 'qhd27']
+const startSize = wallpaperSize(start.map((id) => ({ ...PRESETS.find((p) => p.id === id)!, portrait: false })))!
+const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast=${w}x${h}&sorting=toplist`
+---
+
+<TextPage
+  title="Wallpaper size calculator for dual, triple and mixed Mac displays"
+  description="Pick your displays and get the exact pixel size one wallpaper needs to cover all of them sharply, Retina screens and portrait monitors included."
+  socialDescription="How big does a wallpaper have to be for your monitors? Pick your displays and get the pixel size, Retina screens and portrait monitors included."
+  eyebrow="Calculator"
+  heading="How big a wallpaper your displays need"
+  lead="Add the displays on your desk. You get the smallest image that covers all of them without going soft, and a search link for wallpapers at that size."
+  breadcrumb={[{ name: 'Wallpaper size calculator', path: '/wallpaper-size-calculator/' }]}
+>
+  <section class="calc" aria-labelledby="calc-heading" data-calc>
+    <h2 id="calc-heading" class="sr-only">Your displays</h2>
+
+    <fieldset class="calc-arrange">
+      <legend>Arrangement</legend>
+      <label><input type="radio" name="arrangement" value="row" checked /> Side by side</label>
+      <label><input type="radio" name="arrangement" value="stack" /> Stacked</label>
+    </fieldset>
+
+    <ol class="calc-list" data-calc-list>
+      {
+        start.map((id, index) => (
+          <li class="calc-row" data-calc-row>
+            <span class="calc-num">{index + 1}</span>
+            <label class="calc-field calc-model">
+              <span>Display</span>
+              <select data-field="preset">
+                {PRESETS.map((p) => (
+                  <option value={p.id} selected={p.id === id}>{p.name}</option>
+                ))}
+                <option value="custom">Other</option>
+              </select>
+            </label>
+            <label class="calc-field">
+              <span>Pixels</span>
+              <span class="calc-pair">
+                <input data-field="pixelsW" inputmode="numeric" value={PRESETS.find((p) => p.id === id)!.pixelsW} aria-label="Pixel width" />
+                <span aria-hidden="true">×</span>
+                <input data-field="pixelsH" inputmode="numeric" value={PRESETS.find((p) => p.id === id)!.pixelsH} aria-label="Pixel height" />
+              </span>
+            </label>
+            <label class="calc-field">
+              <span>Looks like</span>
+              <span class="calc-pair">
+                <input data-field="pointsW" inputmode="numeric" value={PRESETS.find((p) => p.id === id)!.pointsW} aria-label="Looks like width" />
+                <span aria-hidden="true">×</span>
+                <input data-field="pointsH" inputmode="numeric" value={PRESETS.find((p) => p.id === id)!.pointsH} aria-label="Looks like height" />
+              </span>
+            </label>
+            <label class="calc-check"><input type="checkbox" data-field="portrait" /> On its end</label>
+            <button type="button" class="calc-remove" data-calc-remove hidden aria-label={`Remove display ${index + 1}`}>
+              <Icon name="x" width="16" height="16" />
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+    <button type="button" class="cd-button cd-button-secondary h-10 px-4 text-sm" data-calc-add hidden>
+      <Icon name="plus" width="16" height="16" />Add a display
+    </button>
+
+    <div class="calc-result" aria-live="polite">
+      <p class="cd-eyebrow">Your wallpaper needs at least</p>
+      <p class="calc-size"><span data-out="size">{startSize.width.toLocaleString('en-US')} × {startSize.height.toLocaleString('en-US')}</span> pixels</p>
+      <p class="calc-meta">
+        Aspect ratio <span data-out="ratio">{ratioLabel(startSize.ratio)}</span>. <a href={wallhaven(startSize.width, startSize.height)} data-out="search" rel="nofollow noopener">Find wallpapers this size on Wallhaven</a>
+      </p>
+      <p class="calc-meta" data-out="retina" hidden>
+        A Retina display doubles the pixels the whole image needs, so every screen stays as sharp as the sharpest one.
+      </p>
+    </div>
+  </section>
+
+  <Prose>
+    <h2 id="looks-like">Where the "looks like" size comes from</h2>
+    <p>
+      macOS arranges displays in points, and a Retina screen draws two pixels for every point. Open System Settings,
+      choose Displays and select a screen: the resolution it shows as selected is its "looks like" size. A plain 1440p
+      monitor looks like 2560 × 1440, the same as its pixels. A Studio Display looks like 2560 × 1440 too, with 5120 × 2880
+      pixels behind it.
+    </p>
+    <p>
+      The picker fills in macOS's usual default for each model. If you chose more space or larger text, change the
+      numbers to match.
+    </p>
+
+    <h2 id="why">Why a Retina screen doubles the size</h2>
+    <p>
+      One image is laid across the displays in points. To stay sharp on a screen with two pixels per point, the image needs
+      two pixels per point everywhere, so a 5K Studio Display beside a 1440p monitor wants a 10240 pixel wide picture, not
+      7680. Smaller images still work: each screen just gets a softer slice.
+    </p>
+
+    <h2 id="bezels">Bezels and offsets</h2>
+    <p>
+      The calculator puts the displays edge to edge, centred on each other. If you allow for the <a href="/guides/bezel-compensation/">frames between monitors</a>, add a few per cent to the width. A
+      laptop that sits lower than the monitor beside it needs some extra height as well.
+    </p>
+
+    <h2 id="apply">Putting it on your screens</h2>
+    <p>
+      macOS shows the whole image on every display, squeezed or cropped. SpreadPaper cuts it into one slice per display,
+      lines the slices up across the bezels, and applies each at its own resolution.
+    </p>
+    <div class="actions">
+      <a
+        class="cd-button cd-button-primary h-12 px-6 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent"
+        href="https://github.com/spreadpaper/SpreadPaper/releases/latest"
+        ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
+      >
+    </div>
+    <p class="see-also">
+      Where to go next: <a href="/guides/dual-monitor-wallpaper-mac/#where">where to find wide wallpapers</a>,
+      the <a href="/guides/span-wallpaper-across-multiple-monitors-mac/">spanning guide</a>,
+      and <a href="/guides/vertical-monitor-wallpaper-mac/">wallpapers for a vertical monitor</a>.
+    </p>
+  </Prose>
+</TextPage>
+
+<script>
+  import { PRESETS, ratioLabel, wallpaperSize, type Arrangement, type DisplaySpec } from '../lib/wallpaperSize'
+
+  const root = document.querySelector<HTMLElement>('[data-calc]')
+  const list = root?.querySelector<HTMLOListElement>('[data-calc-list]')
+  const addButton = root?.querySelector<HTMLButtonElement>('[data-calc-add]')
+  const MAX_DISPLAYS = 6
+
+  const num = (row: Element, field: string) => Number(row.querySelector<HTMLInputElement>(`[data-field="${field}"]`)?.value)
+
+  function read(): { displays: DisplaySpec[]; arrangement: Arrangement } {
+    const rows = [...(list?.querySelectorAll('[data-calc-row]') ?? [])]
+    const displays = rows.map((row) => ({
+      pixelsW: num(row, 'pixelsW'),
+      pixelsH: num(row, 'pixelsH'),
+      pointsW: num(row, 'pointsW'),
+      pointsH: num(row, 'pointsH'),
+      portrait: !!row.querySelector<HTMLInputElement>('[data-field="portrait"]')?.checked,
+    }))
+    const arrangement = (root?.querySelector<HTMLInputElement>('[name="arrangement"]:checked')?.value ?? 'row') as Arrangement
+    return { displays, arrangement }
+  }
+
+  function render() {
+    if (!root || !list) return
+    const { displays, arrangement } = read()
+    const size = wallpaperSize(displays, arrangement)
+    const out = (name: string) => root.querySelector<HTMLElement>(`[data-out="${name}"]`)
+    if (size) {
+      out('size')!.textContent = `${size.width.toLocaleString('en-US')} × ${size.height.toLocaleString('en-US')}`
+      out('ratio')!.textContent = ratioLabel(size.ratio)
+      out('search')!.setAttribute('href', `https://wallhaven.cc/search?atleast=${size.width}x${size.height}&sorting=toplist`)
+      out('retina')!.hidden = size.scale < 1.5 || displays.length < 2
+    } else {
+      out('size')!.textContent = '—'
+    }
+    const rows = list.querySelectorAll('[data-calc-row]')
+    rows.forEach((row, index) => {
+      row.querySelector('.calc-num')!.textContent = String(index + 1)
+      const remove = row.querySelector('[data-calc-remove]')
+      remove?.toggleAttribute('hidden', rows.length < 2)
+      remove?.setAttribute('aria-label', `Remove display ${index + 1}`)
+    })
+    if (addButton) addButton.hidden = rows.length >= MAX_DISPLAYS
+  }
+
+  function applyPreset(row: Element, id: string) {
+    const preset = PRESETS.find((p) => p.id === id)
+    if (!preset) return
+    for (const field of ['pixelsW', 'pixelsH', 'pointsW', 'pointsH'] as const) {
+      const input = row.querySelector<HTMLInputElement>(`[data-field="${field}"]`)
+      if (input) input.value = String(preset[field])
+    }
+  }
+
+  if (root && list) {
+    root.addEventListener('input', (event) => {
+      const target = event.target as HTMLElement
+      const row = target.closest('[data-calc-row]')
+      if (row && target.matches('[data-field="preset"]')) applyPreset(row, (target as HTMLSelectElement).value)
+      else if (row && target.matches('input[data-field^="pi"], input[data-field^="po"]:not([type="checkbox"])')) {
+        const select = row.querySelector<HTMLSelectElement>('[data-field="preset"]')
+        if (select) select.value = 'custom'
+      }
+      render()
+    })
+    root.addEventListener('click', (event) => {
+      const remove = (event.target as Element).closest('[data-calc-remove]')
+      if (remove && list.children.length > 1) {
+        remove.closest('[data-calc-row]')?.remove()
+        render()
+      }
+    })
+    addButton?.addEventListener('click', () => {
+      const last = list.lastElementChild
+      if (!last) return
+      const copy = last.cloneNode(true) as HTMLElement
+      list.appendChild(copy)
+      // cloneNode keeps attribute values but not what a reader typed or picked.
+      last.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-field]').forEach((field, i) => {
+        const twin = copy.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-field]')[i]
+        if (field instanceof HTMLInputElement && field.type === 'checkbox') (twin as HTMLInputElement).checked = field.checked
+        else twin.value = field.value
+      })
+      render()
+    })
+    render()
+  }
+</script>
+
+<style>
+  .calc {
+    margin-bottom: 3rem;
+  }
+
+  .calc-arrange {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    color: var(--color-cd-text);
+    font-size: 0.9375rem;
+  }
+
+  .calc-arrange legend {
+    float: left;
+    margin-right: 0.5rem;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .calc-arrange label,
+  .calc-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .calc-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    border-top: 1px solid var(--color-cd-border);
+  }
+
+  .calc-row {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(12rem, 1.6fr) 1fr 1fr auto 2rem;
+    gap: 0.75rem 1rem;
+    align-items: end;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-cd-border);
+  }
+
+  @media (max-width: 60rem) {
+    .calc-row {
+      grid-template-columns: 1.5rem 1fr 2rem;
+      align-items: start;
+    }
+    .calc-row > .calc-field,
+    .calc-row > .calc-check {
+      grid-column: 2;
+    }
+    .calc-row > .calc-num {
+      grid-row: 1;
+      grid-column: 1;
+      align-self: end;
+      padding-bottom: 0.6rem;
+    }
+    .calc-row > .calc-remove {
+      grid-row: 1;
+      grid-column: 3;
+      align-self: end;
+    }
+  }
+
+  .calc-num {
+    align-self: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-cd-text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .calc-field {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .calc-pair {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .calc select,
+  .calc input:not([type]),
+  .calc input[inputmode] {
+    width: 100%;
+    min-width: 0;
+    height: 2.5rem;
+    padding: 0 0.625rem;
+    border: 1px solid var(--color-cd-border);
+    border-radius: 8px;
+    background: var(--color-cd-canvas);
+    color: var(--color-cd-text);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc input:focus-visible,
+  .calc select:focus-visible,
+  .calc-remove:focus-visible {
+    outline: 2px solid var(--color-cd-accent);
+    outline-offset: 2px;
+  }
+
+  .calc-check {
+    font-size: 0.875rem;
+    color: var(--color-cd-text);
+    height: 2.5rem;
+  }
+
+  .calc input[type='checkbox'],
+  .calc input[type='radio'] {
+    accent-color: var(--color-cd-accent);
+  }
+
+  .calc-remove {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2.5rem;
+    border-radius: 8px;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .calc-remove:hover {
+    color: var(--color-cd-text);
+  }
+
+  .calc-result {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-cd-border);
+    border-radius: 12px;
+    background: var(--color-cd-canvas);
+  }
+
+  .calc-size {
+    margin-top: 0.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-cd-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc-meta {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-cd-text-secondary);
+    max-width: 62ch;
+  }
+
+  .calc-meta a {
+    color: var(--color-cd-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>
