@@ -1075,7 +1075,7 @@ const guidesHtml = readFileSync(join(site, 'guides', 'index.html'), 'utf8')
 const guidesDoc = new JSDOM(guidesHtml).window.document
 
 const questions = [...guidesDoc.querySelectorAll('.qs-item')]
-check('twelve questions', questions.length === 12, String(questions.length))
+check('fourteen questions', questions.length === 14, String(questions.length))
 check('each names the guide it comes from',
   questions.every((item) => (item.querySelector('.qs-src')?.textContent ?? '').trim().length > 0))
 

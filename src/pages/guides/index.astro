@@ -7,6 +7,7 @@ const BEZEL = '/guides/bezel-compensation/'
 const DYNAMIC = '/guides/dynamic-wallpaper-mac/'
 const DUAL = '/guides/dual-monitor-wallpaper-mac/'
 const VERTICAL = '/guides/vertical-monitor-wallpaper-mac/'
+const ULTRAWIDE = '/guides/ultrawide-wallpaper-mac/'
 
 /** A question someone arrives with, and the section of a guide that answers it. */
 type Question = {
@@ -74,6 +75,16 @@ const questions: Question[] = [
     href: `${VERTICAL}#span`,
   },
   {
+    q: 'What size wallpaper does an ultrawide monitor need?',
+    src: 'Wallpaper for an ultrawide monitor',
+    href: `${ULTRAWIDE}#size`,
+  },
+  {
+    q: 'Why does my wallpaper look cropped on an ultrawide?',
+    src: 'Wallpaper for an ultrawide monitor',
+    href: `${ULTRAWIDE}#crop`,
+  },
+  {
     q: 'What about three displays, a portrait screen or mixed sizes?',
     src: 'Span a wallpaper across multiple monitors',
     href: `${SPAN}#setups`,
@@ -83,7 +94,7 @@ const questions: Question[] = [
 
 <TextPage
   title="Guides | SpreadPaper"
-  description="Questions that come with one wallpaper across several Mac displays: dual, triple and vertical monitor wallpapers, spanning, your own dynamic wallpaper, and bezels."
+  description="Questions that come with one wallpaper across several Mac displays: dual, triple, ultrawide and vertical monitor wallpapers, spanning, your own dynamic wallpaper, and bezels."
   socialDescription="Guides to running one wallpaper across every display on a Mac."
   eyebrow="Guides"
   heading="Guides to one picture across every display"
