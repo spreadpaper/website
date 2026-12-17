@@ -3,21 +3,21 @@ import Prose from '../components/Prose.astro'
 import TextPage from '../layouts/TextPage.astro'
 
 /**
- * Short on purpose. With no account, no analytics and no database, a long
- * policy is padding around four true sentences. What survives is only what a
- * reader could be surprised by: the update check, the two third parties this
- * page touches, and email.
+ * Short on purpose. With no account and no database, a long policy is padding
+ * around a few true sentences. What survives is only what a reader could be
+ * surprised by: the update check, the visit count, the third parties this page
+ * touches, and email.
  */
-const updatedLabel = '15 September 2026'
+const updatedLabel = '17 December 2026'
 ---
 
 <TextPage
   title="Privacy Policy | SpreadPaper"
-  description="Your wallpapers are rendered on your Mac and stay there. The app checks GitHub for updates, and the site runs on Cloudflare. Read the full policy."
+  description="Your wallpapers are rendered on your Mac and stay there. This site counts visits without cookies, and the app only asks GitHub about updates."
   socialDescription="Your wallpapers are rendered on your Mac, to your own disk. The app contacts GitHub once, to check for updates. The shortest privacy policy you will read today."
   eyebrow="Privacy"
   heading="There is nothing to see here"
-  lead="Everything happens on your Mac. The app asks GitHub about updates, and this site is static, served by Cloudflare, with its typeface from Google Fonts."
+  lead="Everything happens on your Mac. The app asks GitHub about updates. This site counts visits without cookies and keeps no profile of you."
   updated={updatedLabel}
 >
   <Prose>
@@ -40,9 +40,21 @@ const updatedLabel = '15 September 2026'
 
     <h2>This website</h2>
     <p>
-      Static, served by Cloudflare, typeface from Google Fonts. Both of them see your IP address.
-      That is two third parties, which is two more than I wanted and rather fewer than the last page
-      you had open.
+      Static, served by Cloudflare, which sees your IP address like any web host. The typeface comes
+      from this domain, so Google is not involved.
+    </p>
+    <p>
+      To know whether anyone reads it, the site counts page views and clicks on the download and
+      GitHub links with <a href="https://posthog.com/">PostHog</a>. It stores nothing in your
+      browser, which is why there is no cookie banner to click away. PostHog counts
+      unique visitors by hashing the date, your browser's user agent and your IP address, then
+      throws the IP address away. It keeps no profile of you, and tomorrow you count as someone new.
+      The counts travel through <code class="cd-code">spreadpaper.app/ingest/</code> to PostHog's
+      servers in the United States. Block that path and you are not counted.
+    </p>
+    <p>
+      The star count beside the GitHub buttons comes from <code class="cd-code">api.github.com</code>,
+      fetched by your browser, so GitHub sees your IP address too.
     </p>
 
     <h2>If you email me</h2>

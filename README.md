@@ -2,7 +2,7 @@
 
 The marketing site for [SpreadPaper](https://github.com/spreadpaper/SpreadPaper), live at **[spreadpaper.app](https://spreadpaper.app/)**.
 
-Astro, Tailwind CSS v4, TypeScript. One static page, deployed to Cloudflare Workers.
+Astro, Tailwind CSS v4, TypeScript. A static site, deployed to Cloudflare Workers.
 
 ## Running it
 
@@ -34,6 +34,8 @@ npm test            # build, rig check, then the built page
 | `src/components/sections/` | The page's sections, one file each |
 | `src/components/Icon.astro` | Inlines one Phosphor glyph at build time |
 | `src/scripts/main.ts` | Nav, scrollspy, reveal, copy, sliders, tabs, clock phase |
+| `src/scripts/analytics.ts` | Cookieless PostHog page views and click events |
+| `worker/index.ts` | Forwards `/ingest/*` to PostHog; nothing else runs through it |
 | `src/styles/` | `style.css` (Cool Dark tokens) and `rigs.css` (the drawn monitors) |
 | `scripts/` | Rig geometry and the generators and checker that hang off it |
 | `public/` | Photographs, favicons, the social card, `robots.txt` |
@@ -46,7 +48,11 @@ Every drawn display on the page comes from one source of truth, `scripts/rigs.ts
 
 ## Deployment
 
-Pushes to `main` build and deploy to Cloudflare Workers via `.github/workflows/deploy.yml`. Static assets are served directly from Cloudflare's asset store; there is no Worker script, and asset requests are not billed.
+Pushes to `main` build and deploy to Cloudflare Workers via `.github/workflows/release.yml`. Static assets are served directly from Cloudflare's asset store, and asset requests are not billed. The one Worker script, `worker/index.ts`, runs only for `/ingest/*`, where it forwards the site's analytics to PostHog.
+
+## Analytics
+
+Page views and link clicks go to PostHog in cookieless mode (`src/scripts/analytics.ts`): nothing is stored in the browser, and only `spreadpaper.app` reports, so a dev server or preview sends nothing. Download, GitHub and outbound links are classified by their URL; tag any other link with `data-event="name"` and optional `data-event-*` properties. Guides send `guide_read` at 75 per cent scrolled. The privacy page describes all of this, and changes with it.
 
 Releases are managed by release-please, which opens a PR that bumps the version and writes `CHANGELOG.md` from conventional commits.
 
