@@ -68,14 +68,19 @@ function extraProperties(link: HTMLElement): Properties {
   return props
 }
 
-/** Counts link clicks through one listener on the document. */
+/** Counts link clicks, and presses of buttons tagged `data-event`, through one listener on the document. */
 function setupLinkTracking() {
   document.addEventListener(
     'click',
     (event) => {
-      const link = (event.target as Element | null)?.closest?.('a[href]')
-      if (!(link instanceof HTMLAnchorElement)) return
-      const classified = classifyLink(link, location.host)
+      const target = (event.target as Element | null)?.closest?.('a[href], button[data-event]')
+      if (target instanceof HTMLButtonElement) {
+        const placement = target.closest('section')?.id ?? 'page'
+        track(target.dataset.event!, { placement, ...extraProperties(target) })
+        return
+      }
+      if (!(target instanceof HTMLAnchorElement)) return
+      const classified = classifyLink(target, location.host)
       if (classified) track(...classified)
     },
     { capture: true },

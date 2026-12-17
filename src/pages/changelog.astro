@@ -1,0 +1,65 @@
+---
+import Prose from '../components/Prose.astro'
+import TextPage from '../layouts/TextPage.astro'
+import { releaseNotes } from '../lib/releases'
+
+const REPO = 'https://github.com/spreadpaper/SpreadPaper'
+const notes = await releaseNotes()
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+---
+
+<TextPage
+  title="SpreadPaper changelog: what each release changed"
+  description="Every SpreadPaper release with what it added and fixed, newest first. Read before you update, or to see how actively the app is maintained."
+  socialDescription="What every SpreadPaper release added and fixed, newest first."
+  eyebrow="Changelog"
+  heading="What changed in each release"
+  lead="Newest first. The app's Updates tab tells you when a new one is out, and Homebrew users get it with brew upgrade."
+  breadcrumb={[{ name: 'Changelog', path: '/changelog/' }]}
+>
+  <Prose>
+    {
+      notes.length === 0 ? (
+        <p>
+          The list could not be loaded when this page was built. <a href={`${REPO}/releases`}>Every release is on GitHub</a>.
+        </p>
+      ) : (
+        notes.map((note) => (
+          <>
+            <h2 id={`v${note.version}`}>
+              {note.version} <span class="changelog-date">{formatDate(note.date)}</span>
+            </h2>
+            {note.sections.length === 0 ? (
+              <p>
+                <a href={note.url}>Release notes on GitHub</a>
+              </p>
+            ) : (
+              note.sections.map((section) => (
+                <>
+                  <h3>{section.title}</h3>
+                  <ul>
+                    {section.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </>
+              ))
+            )}
+          </>
+        ))
+      )
+    }
+  </Prose>
+</TextPage>
+
+<style>
+  .changelog-date {
+    margin-left: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-cd-text-secondary);
+  }
+</style>

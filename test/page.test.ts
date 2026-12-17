@@ -1095,7 +1095,7 @@ const notFoundDoc = new JSDOM(notFoundHtml).window.document
 // Rendered at build time for two reasons: Astro's scoped styles never reach
 // markup a script builds, and the list has to work with no JavaScript.
 const destinations = [...notFoundDoc.querySelectorAll('.nf-row')]
-check('every destination ships in the markup', destinations.length === 7, String(destinations.length))
+check('every destination ships in the markup', destinations.length === 10, String(destinations.length))
 check('each carries the words it is searched by',
   [...notFoundDoc.querySelectorAll('.nf-slot')].every((slot) => (slot.getAttribute('data-hay') ?? '').length > 0))
 check('the field waits for the script', notFoundDoc.getElementById('nf-field')!.hasAttribute('hidden'))

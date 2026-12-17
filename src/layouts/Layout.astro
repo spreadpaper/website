@@ -22,9 +22,11 @@ export interface Props {
    * is why the homepage passes nothing.
    */
   breadcrumb?: Crumb[]
+  /** Extra JSON-LD nodes for this page alone, such as a FAQPage. Joined into the one `@graph`. */
+  schemaNodes?: Record<string, unknown>[]
 }
 
-const { title, description, socialDescription, breadcrumb } = Astro.props
+const { title, description, socialDescription, breadcrumb, schemaNodes = [] } = Astro.props
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href
 const ogImage = new URL('/og-image.jpg', Astro.site).href
@@ -57,6 +59,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     ...breadcrumbNode,
+    ...schemaNodes,
     {
       '@type': 'WebSite',
       '@id': 'https://spreadpaper.app/#website',
