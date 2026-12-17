@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0](https://github.com/spreadpaper/website/compare/v1.7.0...v1.8.0) (2026-12-17)
+
+
+### Features
+
+* add an ultrawide wallpaper guide ([#27](https://github.com/spreadpaper/website/issues/27)) ([614243d](https://github.com/spreadpaper/website/commit/614243d37c998c124c3c21cb929f012d737ca08d))
+* add Wallpaper Engine for Mac page ([#26](https://github.com/spreadpaper/website/issues/26)) ([5cb13c0](https://github.com/spreadpaper/website/commit/5cb13c0d486b48f1da4b65599e08eb9ddf614897))
+
 ## [1.7.0](https://github.com/spreadpaper/website/compare/v1.6.0...v1.7.0) (2026-12-17)
 
 
