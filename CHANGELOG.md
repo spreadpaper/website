@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/spreadpaper/website/compare/v1.6.0...v1.7.0) (2026-12-17)
+
+
+### Features
+
+* add comparisons with Multi Monitor Wallpaper and Superpaper ([#24](https://github.com/spreadpaper/website/issues/24)) ([27626df](https://github.com/spreadpaper/website/commit/27626df4c55f32130d22491270db6f80083f4ea0))
+
 ## [1.6.0](https://github.com/spreadpaper/website/compare/v1.5.0...v1.6.0) (2026-12-17)
 
 
