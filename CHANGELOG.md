@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.5.0](https://github.com/spreadpaper/website/compare/v1.4.0...v1.5.0) (2026-12-17)
+
+
+### Features
+
+* add a guide to wallpapers for a vertical monitor ([#21](https://github.com/spreadpaper/website/issues/21)) ([d7b6b52](https://github.com/spreadpaper/website/commit/d7b6b524f81add870c397ad47933af1101687f0a))
+* add FAQ, install and changelog pages ([#20](https://github.com/spreadpaper/website/issues/20)) ([8651e4e](https://github.com/spreadpaper/website/commit/8651e4e7a6335d0411f51cfa6d33a815a87f82d4))
+* add guides to dynamic wallpapers and dual monitor wallpapers ([#17](https://github.com/spreadpaper/website/issues/17)) ([ef169d3](https://github.com/spreadpaper/website/commit/ef169d3971828a8e2a57464ec531ea08ac9900af))
+* count visits and downloads with cookieless analytics ([#19](https://github.com/spreadpaper/website/issues/19)) ([d1a6714](https://github.com/spreadpaper/website/commit/d1a671464663f394d3a22ca89a1cc16479f77e1c))
+* count visits and downloads with cookieless PostHog analytics ([d1a6714](https://github.com/spreadpaper/website/commit/d1a671464663f394d3a22ca89a1cc16479f77e1c))
+
 ## [1.4.0](https://github.com/spreadpaper/website/compare/v1.3.1...v1.4.0) (2026-10-12)
 
 
