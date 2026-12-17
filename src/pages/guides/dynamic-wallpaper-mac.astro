@@ -1,0 +1,161 @@
+---
+import Icon from '../../components/Icon.astro'
+import Prose from '../../components/Prose.astro'
+import TextPage from '../../layouts/TextPage.astro'
+---
+
+<TextPage
+  title="How to make your own dynamic wallpaper on a Mac"
+  description="A dynamic wallpaper is one HEIC file holding several images and a schedule. How macOS reads it, how to build one from your own photos, and how to run it across several displays."
+  socialDescription="Build a dynamic wallpaper from your own photos: a time-of-day schedule or a Light & Dark pair, in sync on every display."
+  eyebrow="Guide"
+  heading="How to make your own dynamic wallpaper on a Mac"
+  lead="macOS ships a handful of wallpapers that change through the day, and System Settings has no button to make one from your own photos. This is what a dynamic wallpaper is underneath, and how to build one."
+>
+  <Prose>
+    <h2 id="what">What a dynamic wallpaper is</h2>
+    <p>
+      A dynamic wallpaper is a single HEIC file. Inside it sit several images and a small block of
+      metadata saying when each one should show. macOS reads that metadata and switches the image
+      itself, so no app has to keep running in the background.
+    </p>
+    <p>There are three kinds of schedule, each kept under its own metadata key:</p>
+    <dl class="dl">
+      <div>
+        <dt>Time of day</dt>
+        <dd>Each image has a clock time. The wallpaper changes at those times every day.</dd>
+      </div>
+      <div>
+        <dt>Sun position</dt>
+        <dd>
+          Each image has a sun altitude and direction, and macOS works out the times from your
+          location. Apple's own dynamic wallpapers use this one.
+        </dd>
+      </div>
+      <div>
+        <dt>Light and Dark</dt>
+        <dd>Two images, one for each appearance. The wallpaper follows the system's Light or Dark mode.</dd>
+      </div>
+    </dl>
+    <p>
+      System Settings can show these files, but it has no way to make one. That takes an app that
+      writes the HEIC with the right metadata.
+    </p>
+
+    <h2 id="photos">Choosing the photographs</h2>
+    <p>
+      The images change in place, so they have to share a frame. A time-lapse from a fixed camera is
+      ideal: the same view at dawn, midday, golden hour and night. Photos from a phone on a
+      windowsill work too, as long as the phone did not move.
+    </p>
+    <ul>
+      <li>Shoot or pick every image at the same size and the same framing.</li>
+      <li>Four to eight images give a day that feels like it moves. More than that mostly adds file size.</li>
+      <li>Pick the times you want each one to show before you start. Night images look best from about an hour after sunset.</li>
+      <li>For a Light and Dark pair, one image is enough per mode. A day and a night shot of the same place works well.</li>
+    </ul>
+
+    <h2 id="steps">Building one with SpreadPaper</h2>
+    <p>
+      SpreadPaper is free and open source, and needs macOS 15 Sequoia or later. It writes the HEIC
+      file and applies it for you, on one display or spread across several.
+    </p>
+    <div class="steps">
+      <section class="step step-full">
+        <div class="step-text">
+          <p class="step-kicker">New</p>
+          <p>
+            <strong>Click New Wallpaper and choose Dynamic</strong> for a wallpaper that changes
+            through the day, or Light &amp; Dark for one that switches when your Mac goes into dark
+            mode.
+          </p>
+        </div>
+      </section>
+      <section class="step step-full">
+        <div class="step-text">
+          <p class="step-kicker">Add</p>
+          <p>
+            <strong>Drop in your photographs.</strong> Each one becomes a moment in your desktop's
+            day, up to 16 of them.
+          </p>
+        </div>
+      </section>
+      <section class="step step-full">
+        <div class="step-text">
+          <p class="step-kicker">Schedule</p>
+          <p>
+            <strong>Open each row and set the time it starts.</strong> It shows until the next
+            image's start time, and the last image of the day runs on until the first one.
+          </p>
+        </div>
+      </section>
+      <section class="step step-full">
+        <div class="step-text">
+          <p class="step-kicker">Position</p>
+          <p>
+            <strong>Drag and zoom each image on the canvas</strong> to choose what part of the
+            photograph you see. With several displays connected, each image runs across all of them,
+            lined up the way the screens sit on your desk.
+          </p>
+        </div>
+      </section>
+      <section class="step step-full">
+        <div class="step-text">
+          <p class="step-kicker">Apply</p>
+          <p>
+            <strong>Click Save &amp; Apply.</strong> SpreadPaper writes one HEIC per display with the
+            same schedule in each, so every screen changes at the same moment.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="actions">
+      <a
+        class="cd-button cd-button-primary h-12 px-6 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent"
+        href="https://github.com/spreadpaper/SpreadPaper/releases/latest"
+        ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
+      >
+    </div>
+
+    <h2 id="displays">Dynamic wallpaper on several displays</h2>
+    <p>
+      macOS gives every display its own wallpaper, dynamic ones included. Set the same HEIC on two
+      displays and both show the whole picture, each on its own.
+    </p>
+    <p>
+      To run one scene across a row of monitors, each display needs its own slice of every image,
+      packed into its own HEIC, with an identical schedule so the slices change together. That is
+      what SpreadPaper does when more than one display is connected. The <a href="/guides/span-wallpaper-across-multiple-monitors-mac/">spanning guide</a> covers sizing
+      the photographs for a multi-monitor layout.
+    </p>
+
+    <h2 id="fixes">When it does not change</h2>
+    <dl class="dl">
+      <div>
+        <dt>The wallpaper stays on one image</dt>
+        <dd>
+          Check the times in the schedule. A Mac that sleeps through a change picks up the right
+          image when it wakes.
+        </dd>
+      </div>
+      <div>
+        <dt>A Light and Dark wallpaper never switches</dt>
+        <dd>
+          Appearance has to change for the wallpaper to change. Set Appearance to Auto in System
+          Settings, or switch it by hand to check.
+        </dd>
+      </div>
+      <div>
+        <dt>Other desktops still show the old wallpaper</dt>
+        <dd>macOS keeps a wallpaper per desktop (Space). Apply again from each desktop that should change.</dd>
+      </div>
+    </dl>
+
+    <p class="see-also">
+      Where to go next: <a href="/guides/span-wallpaper-across-multiple-monitors-mac/"
+        >spanning a wallpaper</a
+      > covers image sizes for several displays. <a href="/help/">Help</a> walks through the first
+      launch. <a href="/guides/">The guides</a> have the rest.
+    </p>
+  </Prose>
+</TextPage>

@@ -1,0 +1,127 @@
+---
+import Icon from '../../components/Icon.astro'
+import Prose from '../../components/Prose.astro'
+import TextPage from '../../layouts/TextPage.astro'
+---
+
+<TextPage
+  title="Dual and triple monitor wallpapers on a Mac: where to find them and how to set them"
+  description="Where to find wallpapers wide enough for two or three monitors, the pixel size to look for, and how to set one across every display on a Mac."
+  socialDescription="Find a wallpaper wide enough for two or three monitors, then run it across every display on your Mac."
+  eyebrow="Guide"
+  heading="Dual and triple monitor wallpapers on a Mac"
+  lead="A wallpaper made for two or three monitors is one very wide image. This is where to find them, what size to look for, and how to get macOS to show one across all your displays."
+>
+  <Prose>
+    <h2 id="size">What size to look for</h2>
+    <p>
+      Search by pixel size. A wallpaper for several displays has to be as wide as the whole row. Smaller images are enlarged to fit, and look soft.
+    </p>
+    <dl class="dl">
+      <div>
+        <dt>Two 1080p monitors</dt>
+        <dd>3840 &times; 1080</dd>
+      </div>
+      <div>
+        <dt>Two 1440p monitors, or one 49 inch super-ultrawide</dt>
+        <dd>5120 &times; 1440 (32:9)</dd>
+      </div>
+      <div>
+        <dt>One 34 inch ultrawide</dt>
+        <dd>3440 &times; 1440 (21:9)</dd>
+      </div>
+      <div>
+        <dt>Three 1080p monitors</dt>
+        <dd>5760 &times; 1080 (48:9)</dd>
+      </div>
+      <div>
+        <dt>Three 1440p monitors</dt>
+        <dd>7680 &times; 1440</dd>
+      </div>
+      <div>
+        <dt>Two 4K monitors, or a 5K Studio Display beside a 4K</dt>
+        <dd>7680 &times; 2160 or larger</dd>
+      </div>
+    </dl>
+    <p>
+      Mixed setups, such as a MacBook beside an external display, need the size of the whole
+      arrangement. The <a href="/guides/span-wallpaper-across-multiple-monitors-mac/#before"
+        >spanning guide</a
+      > shows how to work it out.
+    </p>
+
+    <h2 id="where">Where to find them</h2>
+    <dl class="dl">
+      <div>
+        <dt><a href="https://wallhaven.cc/" rel="nofollow noopener">Wallhaven</a></dt>
+        <dd>
+          Filter by ratio (21:9, 32:9, 48:9) or by an exact or minimum resolution. The quickest way to
+          find images at the sizes above.
+        </dd>
+      </div>
+      <div>
+        <dt><a href="https://www.reddit.com/r/multiwall/" rel="nofollow noopener">r/multiwall</a></dt>
+        <dd>Wallpapers posted for two and three monitor setups, often with the resolution in the title.</dd>
+      </div>
+      <div>
+        <dt>
+          <a href="https://www.reddit.com/r/WidescreenWallpaper/" rel="nofollow noopener"
+            >r/WidescreenWallpaper</a
+          >
+        </dt>
+        <dd>Ultrawide and super-ultrawide images, which also suit two monitors side by side.</dd>
+      </div>
+      <div>
+        <dt><a href="https://unsplash.com/" rel="nofollow noopener">Unsplash</a></dt>
+        <dd>
+          Search for panorama or landscape and download at full size. Many photographs there are
+          wide and sharp enough for two displays.
+        </dd>
+      </div>
+      <div>
+        <dt>Your own panoramas</dt>
+        <dd>
+          The panorama mode on an iPhone makes images over 10,000 pixels wide, enough for three
+          displays. A landscape with one long horizon works best.
+        </dd>
+      </div>
+    </dl>
+    <p>Check each image's licence before you share or publish it. For your own desktop, any of these is fine.</p>
+
+    <h2 id="choose">Picking an image that works across screens</h2>
+    <ul>
+      <li>Keep the main subject away from the seams. A face or a sign cut by a bezel reads badly.</li>
+      <li>Long horizontal lines, such as a horizon or a coastline, show off a spanned wallpaper best, and show any misalignment too.</li>
+      <li>On mixed sizes, pick an image with calm areas top and bottom, so the crop on each display has room.</li>
+    </ul>
+
+    <h2 id="set">Setting it across your displays</h2>
+    <p>
+      macOS sets one wallpaper per display. Give it a 5120 pixel image and each display shows the
+      whole image, squeezed or cropped. To run one image across all of them,
+      each display needs its own slice.
+    </p>
+    <p>
+      SpreadPaper is a free, open-source app that does the slicing. It reads your display
+      arrangement from System Settings, lets you drag and zoom the image across it, allows for the
+      bezels between monitors, and applies a slice to each display at its own resolution.
+    </p>
+    <div class="actions">
+      <a
+        class="cd-button cd-button-primary h-12 px-6 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent"
+        href="https://github.com/spreadpaper/SpreadPaper/releases/latest"
+        ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
+      >
+    </div>
+    <p>
+      The <a href="/guides/span-wallpaper-across-multiple-monitors-mac/#steps">step-by-step guide</a
+      > goes through it, including how to do it by hand in an image editor.
+    </p>
+
+    <p class="see-also">
+      Where to go next: <a href="/guides/bezel-compensation/">bezel compensation</a> lines the image
+      up across the gaps. <a href="/guides/dynamic-wallpaper-mac/">Dynamic wallpapers</a> change
+      through the day on every screen at once. <a href="/guides/">The guides</a> have the rest.
+    </p>
+  </Prose>
+</TextPage>
