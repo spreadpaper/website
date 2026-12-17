@@ -1,0 +1,41 @@
+/**
+ * Forwards `/ingest/*` to PostHog's US cloud, so the site's analytics travel
+ * as first-party requests. Everything else is a static asset that Cloudflare
+ * serves before this script runs: `run_worker_first` in `wrangler.jsonc` sends
+ * only `/ingest/*` here, so page views of the site itself never invoke it.
+ *
+ * Cloudflare adds `CF-Connecting-IP`; it is passed on as `X-Forwarded-For` so
+ * PostHog can derive its daily cookieless hash and country, then drop the IP
+ * (the project has IP anonymisation on).
+ */
+
+const API_HOST = 'us.i.posthog.com'
+const ASSET_HOST = 'us-assets.i.posthog.com'
+
+interface Env {
+  ASSETS: { fetch: (request: Request) => Promise<Response> }
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url)
+    if (!url.pathname.startsWith('/ingest/')) return env.ASSETS.fetch(request)
+
+    const path = url.pathname.slice('/ingest'.length)
+    const host = path.startsWith('/static/') ? ASSET_HOST : API_HOST
+    const upstream = new URL(path + url.search, `https://${host}`)
+
+    const headers = new Headers(request.headers)
+    headers.delete('cookie')
+    headers.set('host', host)
+    const ip = request.headers.get('cf-connecting-ip')
+    if (ip) headers.set('x-forwarded-for', ip)
+
+    return fetch(upstream, {
+      method: request.method,
+      headers,
+      body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
+      redirect: 'follow',
+    })
+  },
+}

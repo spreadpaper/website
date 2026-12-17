@@ -1,3 +1,4 @@
+import { setupAnalytics } from './analytics'
 import { setupEditorBench } from './bench'
 
 /**
@@ -244,3 +245,4 @@ setupTabs()
 setupClockPhase()
 setupStarCount()
 setupEditorBench()
+setupAnalytics()

@@ -1,4 +1,7 @@
 ---
+// Inter ships with the site, so a visit reaches one fewer third party.
+import '@fontsource-variable/inter/wght.css'
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import '../styles/style.css'
 
 /** One step on the trail from the homepage to this page. */
@@ -155,12 +158,7 @@ const schema = {
 
     <link rel="preload" as="image" href="/photos/hero-beach.jpg" fetchpriority="high" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
