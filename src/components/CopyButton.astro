@@ -20,12 +20,14 @@ export interface Props {
   copiedLabel?: string
   /** Named in the screen reader announcement, for example "the command". */
   describes?: string
+  /** Counted in analytics under this name when pressed, for example `brew_copy`. */
+  event?: string
 }
 
-const { value, label = 'Copy', copiedLabel = 'Copied', describes } = Astro.props
+const { value, label = 'Copy', copiedLabel = 'Copied', describes, event } = Astro.props
 ---
 
-<button class="copy" type="button" hidden data-copy={value} aria-live="polite">
+<button class="copy" type="button" hidden data-copy={value} data-event={event} aria-live="polite">
   <span class="copy-faces">
     <span class="copy-face" data-face="idle">
       <Icon name="copy" class="copy-glyph" />

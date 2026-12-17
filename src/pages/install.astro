@@ -1,0 +1,57 @@
+---
+import CopyButton from '../components/CopyButton.astro'
+import Prose from '../components/Prose.astro'
+import TextPage from '../layouts/TextPage.astro'
+import { latestRelease } from '../lib/release'
+
+const REPO = 'https://github.com/spreadpaper/SpreadPaper'
+const BREW = 'brew install --cask spreadpaper/tap/spreadpaper'
+const release = await latestRelease()
+---
+
+<TextPage
+  title="Install SpreadPaper on your Mac with Homebrew or a DMG"
+  description="Install SpreadPaper with one Homebrew command that also keeps it up to date, or download the DMG from GitHub. macOS 15 or later, Intel or Apple silicon."
+  socialDescription="One Homebrew command, or a DMG from GitHub. Free, open source, for macOS 15 and later."
+  eyebrow="Install"
+  heading="Two ways to install SpreadPaper"
+  lead={`Homebrew installs it and keeps it current. The DMG needs no extra tools. Both give you version ${release.version}.`}
+  breadcrumb={[{ name: 'Install', path: '/install/' }]}
+>
+  <Prose>
+    <h2 id="homebrew">With Homebrew</h2>
+    <p>Paste this into Terminal. Homebrew downloads SpreadPaper and puts it in Applications.</p>
+    <div class="command flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+      <code class="cd-code min-w-0 flex-1 break-words py-1 pl-1">{BREW}</code>
+      <CopyButton value={BREW} describes="the Homebrew command" event="brew_copy" />
+    </div>
+    <p>
+      From then on, <code class="cd-code">brew upgrade</code> brings in each new release with the rest of your
+      apps. No Homebrew yet? <a href="https://brew.sh/">brew.sh</a> has the one-line installer.
+    </p>
+
+    <h2 id="dmg">From the download</h2>
+    <ol>
+      <li>
+        <a href={`${REPO}/releases/latest`}>Download SpreadPaper {release.version}</a> from GitHub, the DMG at {release.size}.
+      </li>
+      <li>Open the DMG and drag SpreadPaper into Applications.</li>
+      <li>Open SpreadPaper from Applications.</li>
+    </ol>
+    <p>The Updates tab in its Settings tells you when a newer version is out.</p>
+
+    <h2 id="first-launch">The first time you open it</h2>
+    <p>
+      Either way, macOS warns that it cannot verify the app, because SpreadPaper is not signed with a paid
+      Apple Developer ID. You allow it once and macOS stops asking. <a href="/help/">The help page shows both ways to
+      allow it</a>, with screenshots.
+    </p>
+
+    <h2 id="requirements">What it needs</h2>
+    <p>
+      macOS 15 Sequoia or later, on an Intel or Apple silicon Mac. One display is enough for a Light and Dark pair or a
+      Dynamic wallpaper; spreading one picture across screens takes two or more.
+    </p>
+    <p>Questions about updates, data or removing the app are answered in the <a href="/faq/">FAQ</a>.</p>
+  </Prose>
+</TextPage>

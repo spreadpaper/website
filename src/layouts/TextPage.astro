@@ -32,9 +32,11 @@ export interface Props {
   updated?: string
   /** Passed straight to `Layout`, which adds a BreadcrumbList only where a page supplies one. */
   breadcrumb?: Crumb[]
+  /** Passed straight to `Layout`, for page-specific JSON-LD such as a FAQPage. */
+  schemaNodes?: Record<string, unknown>[]
 }
 
-const { title, description, socialDescription, eyebrow, heading, lead, updated, breadcrumb } =
+const { title, description, socialDescription, eyebrow, heading, lead, updated, breadcrumb, schemaNodes } =
   Astro.props
 ---
 
@@ -43,6 +45,7 @@ const { title, description, socialDescription, eyebrow, heading, lead, updated, 
   description={description}
   socialDescription={socialDescription}
   breadcrumb={breadcrumb}
+  schemaNodes={schemaNodes}
 >
   <Nav />
   <main id="main" class="cd-section bg-cd-bg">

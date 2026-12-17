@@ -1,5 +1,8 @@
 ---
+import CopyButton from '../CopyButton.astro'
 import Icon from '../Icon.astro'
+
+const BREW = 'brew install --cask spreadpaper/tap/spreadpaper'
 ---
 
 <style>
@@ -22,6 +25,12 @@ import Icon from '../Icon.astro'
   /* One wash of accent behind the buttons, falling off to nothing well before any
      edge. It reads as light on the closing section rather than as a gradient, and
      at a tenth of the accent it moves no type off its measured contrast. */
+  .brew {
+    background-color: var(--color-cd-bg);
+    border: 1px solid var(--color-cd-border);
+    border-radius: 12px;
+  }
+
   #download {
     background-image: radial-gradient(
       70% 60% at 22% 36%,
@@ -45,6 +54,12 @@ import Icon from '../Icon.astro'
             Download the latest release
           </a>
           <a href="https://github.com/spreadpaper/SpreadPaper" class="cd-button cd-button-secondary h-11 px-6 text-[0.9375rem] focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 ">View the source</a>
+        </div>
+
+        <p class="mt-10 text-sm text-cd-text-secondary">Or install with Homebrew, and <code class="cd-code">brew upgrade</code> brings each new version.</p>
+        <div class="brew mt-3 flex max-w-[34rem] flex-col gap-3 p-3 sm:flex-row sm:items-center">
+          <code class="cd-code min-w-0 flex-1 break-words py-1 pl-1">{BREW}</code>
+          <CopyButton value={BREW} describes="the Homebrew command" event="brew_copy" />
         </div>
       </div>
 
@@ -72,7 +87,8 @@ import Icon from '../Icon.astro'
             <dd class="text-base leading-relaxed text-cd-text">MIT, free and open source</dd>
           </div>
         </dl>
-        <p class="mt-5 text-sm text-cd-text-secondary">On an Intel Mac or an older macOS? <a class="cd-inline-link focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href="https://github.com/spreadpaper/SpreadPaper/issues">Open a feature request</a> and say so.</p>
+        <p class="mt-5 text-sm text-cd-text-secondary">Something else on your mind? <a class="cd-inline-link focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href="/faq/">Read the FAQ</a>.</p>
+        <p class="mt-2 text-sm text-cd-text-secondary">On an older macOS? <a class="cd-inline-link focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href="https://github.com/spreadpaper/SpreadPaper/issues">Open a feature request</a> and say so.</p>
       </div>
 
       <div class="col-span-12 border-t border-cd-border pt-12" data-reveal>

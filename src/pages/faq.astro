@@ -1,0 +1,142 @@
+---
+import Prose from '../components/Prose.astro'
+import TextPage from '../layouts/TextPage.astro'
+
+const REPO = 'https://github.com/spreadpaper/SpreadPaper'
+const SPAN = '/guides/span-wallpaper-across-multiple-monitors-mac/'
+
+/**
+ * One question and its answer. The answer is written once, as HTML, and the
+ * FAQPage JSON-LD reads the same string with its tags stripped, so the page
+ * and what search engines are told cannot drift apart.
+ */
+type Entry = { id: string; q: string; a: string }
+
+const groups: { title: string; entries: Entry[] }[] = [
+  {
+    title: 'Getting it',
+    entries: [
+      {
+        id: 'free',
+        q: 'Is SpreadPaper free?',
+        a: `Yes. It is open source under the MIT licence, with no account to make and nothing to pay for. Download it from <a href="${REPO}/releases/latest">GitHub</a> or <a href="/install/">install it with Homebrew</a>.`,
+      },
+      {
+        id: 'requirements',
+        q: 'Which Macs does it run on?',
+        a: 'Any Mac on macOS 15 Sequoia or later. Every release is a universal build, so it runs natively on Intel and Apple silicon alike.',
+      },
+      {
+        id: 'gatekeeper',
+        q: 'Why does macOS say it cannot verify SpreadPaper is free of malware?',
+        a: 'macOS says that about every app not signed with a paid Apple Developer ID. The check looks for a signature and does not scan for malware. You allow the app once, in System Settings or in Terminal, and macOS stops asking. <a href="/help/">The help page walks through both ways</a>.',
+      },
+      {
+        id: 'safe',
+        q: 'How do I know it is safe?',
+        a: `You can read every line of the <a href="${REPO}">source</a>, and each release is <a href="${REPO}/blob/main/.github/workflows/release.yml">built from it by GitHub Actions</a>, so the download matches the code. The app is sandboxed: it can open the images you hand it and nothing else on your Mac.`,
+      },
+    ],
+  },
+  {
+    title: 'Using it',
+    entries: [
+      {
+        id: 'one-display',
+        q: 'Is it any use with one display?',
+        a: 'Yes. A Light and Dark pair switches your wallpaper with the macOS appearance, and a Dynamic wallpaper moves through up to 16 photographs over the day. Spreading one picture across screens needs two or more.',
+      },
+      {
+        id: 'mixed',
+        q: 'Do my monitors have to match?',
+        a: `No. The editor draws your displays where macOS has them, at their real sizes, so a laptop beside an ultrawide or a monitor on its end lines up. <a href="${SPAN}#setups">The spanning guide covers mixed setups</a>.`,
+      },
+      {
+        id: 'bezels',
+        q: 'Why does the picture jump at the gap between my monitors?',
+        a: 'Because macOS treats your screens as touching, and the frames between them hide a strip of the picture. Turn on bezel compensation and enter the width of the frames, and the image carries on behind them as if they were glass. <a href="/guides/bezel-compensation/">How bezel compensation works</a>.',
+      },
+      {
+        id: 'running',
+        q: 'Does SpreadPaper have to stay open?',
+        a: 'No. It renders the wallpaper once and hands the files to macOS, so you can quit it. Light and Dark pairs and Dynamic wallpapers are switched by macOS itself, with nothing of SpreadPaper running in the background.',
+      },
+      {
+        id: 'spaces',
+        q: 'Why is the wallpaper missing on my other Spaces?',
+        a: `macOS keeps a separate wallpaper for every Space, and no app can set them all at once. Switch to each Space and press Apply there once. SpreadPaper keeps a copy for each, so they stay put. <a href="${REPO}/issues/114">The issue has the details</a>.`,
+      },
+      {
+        id: 'dynamic-limit',
+        q: 'How many photographs can a Dynamic wallpaper hold?',
+        a: `Up to 16, each with its own time of day. Every display gets the same schedule, so all your screens change together. <a href="${REPO}/issues/158">Lifting the limit is on the list</a>.`,
+      },
+    ],
+  },
+  {
+    title: 'Keeping it',
+    entries: [
+      {
+        id: 'updates',
+        q: 'How do I get updates?',
+        a: 'The Updates tab in Settings tells you when a new version is out and links to it. With Homebrew, <code class="cd-code">brew upgrade</code> installs it for you.',
+      },
+      {
+        id: 'data',
+        q: 'Does it send anything about me anywhere?',
+        a: 'The app asks GitHub whether a newer version exists, and that is all. Your photographs and wallpapers stay on your Mac. <a href="/privacy/">The privacy policy</a> covers the app and this site.',
+      },
+      {
+        id: 'uninstall',
+        q: 'How do I remove it completely?',
+        a: 'Drag SpreadPaper from Applications to the Trash, then delete <code class="cd-code">~/Library/Containers/com.cattlea.SpreadPaper</code>, where it keeps your images and presets. With Homebrew, <code class="cd-code">brew uninstall --zap spreadpaper</code> does both.',
+      },
+      {
+        id: 'ideas',
+        q: 'Where do I report a bug or ask for a feature?',
+        a: `On GitHub: <a href="${REPO}/issues/new/choose">open an issue</a> for a bug or a request, or start a <a href="${REPO}/discussions">discussion</a> for anything else. You can also write to <a href="mailto:hello@spreadpaper.app">hello@spreadpaper.app</a>.`,
+      },
+    ],
+  },
+]
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+
+const faqNode = {
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((group) =>
+    group.entries.map((entry) => ({
+      '@type': 'Question',
+      name: entry.q,
+      acceptedAnswer: { '@type': 'Answer', text: plain(entry.a) },
+    })),
+  ),
+}
+---
+
+<TextPage
+  title="SpreadPaper FAQ: free, safe, and how it works with your Mac"
+  description="Answers about SpreadPaper: what it costs, why macOS warns about it, mixed monitors, bezels, Spaces, Dynamic wallpapers, updates and removing it."
+  socialDescription="Free, open source, and sandboxed. What SpreadPaper does with your displays, why macOS warns about it the first time, and how to remove it."
+  eyebrow="FAQ"
+  heading="Questions people ask before and after installing"
+  lead="Short answers, each with a link to the longer one where there is one."
+  breadcrumb={[{ name: 'FAQ', path: '/faq/' }]}
+  schemaNodes={[faqNode]}
+>
+  <Prose>
+    {
+      groups.map((group) => (
+        <>
+          <h2>{group.title}</h2>
+          {group.entries.map((entry) => (
+            <>
+              <h3 id={entry.id}>{entry.q}</h3>
+              <p set:html={entry.a} />
+            </>
+          ))}
+        </>
+      ))
+    }
+  </Prose>
+</TextPage>
