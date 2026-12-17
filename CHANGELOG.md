@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/spreadpaper/website/compare/v1.8.0...v1.9.0) (2026-12-17)
+
+
+### Features
+
+* aim the homepage title at multi-monitor wallpaper searches ([#29](https://github.com/spreadpaper/website/issues/29)) ([a972ebf](https://github.com/spreadpaper/website/commit/a972ebfa07c75f6e27d6bc357a0e56ad47268b31))
+
 ## [1.8.0](https://github.com/spreadpaper/website/compare/v1.7.0...v1.8.0) (2026-12-17)
 
 
