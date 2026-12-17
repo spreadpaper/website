@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/spreadpaper/website/compare/v1.5.0...v1.6.0) (2026-12-17)
+
+
+### Features
+
+* add a wallpaper size calculator ([#22](https://github.com/spreadpaper/website/issues/22)) ([e0eb143](https://github.com/spreadpaper/website/commit/e0eb1431e19fdaf7166ee4c92de3df9575456817))
+
 ## [1.5.0](https://github.com/spreadpaper/website/compare/v1.4.0...v1.5.0) (2026-12-17)
 
 
