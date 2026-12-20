@@ -35,6 +35,27 @@ const repeatedAlt = 'The same beach photograph starting again on each of the scr
       }
     }
 
+    /* Stacked, the card used to stand between the lead and the rig, so a phone
+       spent its first screen on a download it cannot use and showed the claim
+       only after a scroll. Below lg the rig comes first and the card follows
+       it. The DOM order stays, so the card's buttons still come before the
+       switch for a keyboard. */
+    @media (max-width: 63.999rem) {
+      #hero .cd-shell {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #hero .hero-top {
+        display: contents;
+      }
+
+      #hero .hero-card {
+        order: 1;
+        margin-top: 2.5rem;
+      }
+    }
+
     /* The button and whether it will run on your Mac, in one object. */
     #hero .hero-card {
       border: 1px solid var(--color-cd-border);
