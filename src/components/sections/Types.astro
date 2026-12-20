@@ -106,8 +106,8 @@ import Icon from '../Icon.astro'
         <div class="grid grid-cols-12 gap-x-6 gap-y-10" data-reveal>
             <header class="col-span-12 lg:col-span-6">
                 <p class="cd-eyebrow">Three kinds</p>
-                <h2 id="types-title" class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.05] text-cd-text text-balance">Change with the day, with the light, or not at all</h2>
-                <p class="mt-5 text-lg sm:text-xl leading-relaxed text-cd-text-secondary max-w-[46ch] text-pretty">Every wallpaper SpreadPaper makes is one photograph laid across the displays you actually have, however many that is. What changes between the three kinds is how many photographs you hand it, and what decides when they change.</p>
+                <h2 id="types-title" class="mt-3 type-h2">Change with the day, with the light, or not at all</h2>
+                <p class="mt-5 type-lead">Every wallpaper SpreadPaper makes is one photograph laid across the displays you actually have, however many that is. What changes between the three kinds is how many photographs you hand it, and what decides when they change.</p>
                 <p class="mt-4 text-base leading-relaxed text-cd-text max-w-[52ch] text-pretty">Two of the three ask for no second display at all. A Light and Dark pair and a day on a schedule are worth having on a single screen, and a laptop on its own is a perfectly ordinary way to run this.</p>
             </header>
 
@@ -123,21 +123,21 @@ import Icon from '../Icon.astro'
                  alone. -->
             <div class="col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end" data-tabs-list hidden>
                 <div role="tablist" aria-orientation="vertical" aria-label="Kinds of wallpaper" class="divide-y divide-cd-border border-y border-cd-border">
-                    <button type="button" role="tab" id="types-tab-dynamic" aria-controls="types-panel-dynamic" aria-selected="true" class="flex w-full items-center gap-4 border-l-2 border-l-transparent py-4 pl-4 pr-3 text-left transition-colors duration-150 ease-out hover:bg-cd-bg-secondary aria-selected:border-l-cd-dynamic aria-selected:bg-cd-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent">
+                    <button type="button" role="tab" id="types-tab-dynamic" aria-controls="types-panel-dynamic" aria-selected="true" class="flex w-full items-center gap-4 border-l-2 border-l-transparent py-4 pl-4 pr-3 text-left transition-colors duration-150 ease-out hover:bg-cd-bg-secondary aria-selected:border-l-cd-dynamic aria-selected:bg-cd-bg-secondary focus-ring">
                         <Icon name="clock" class="size-6 shrink-0 text-cd-dynamic" />
                         <span>
                             <span class="block text-base font-semibold text-cd-text">Dynamic</span>
                             <span class="block text-sm text-cd-text-secondary">Up to 16 images</span>
                         </span>
                     </button>
-                    <button type="button" role="tab" id="types-tab-appearance" aria-controls="types-panel-appearance" aria-selected="false" class="flex w-full items-center gap-4 border-l-2 border-l-transparent py-4 pl-4 pr-3 text-left transition-colors duration-150 ease-out hover:bg-cd-bg-secondary aria-selected:border-l-cd-appearance aria-selected:bg-cd-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent">
+                    <button type="button" role="tab" id="types-tab-appearance" aria-controls="types-panel-appearance" aria-selected="false" class="flex w-full items-center gap-4 border-l-2 border-l-transparent py-4 pl-4 pr-3 text-left transition-colors duration-150 ease-out hover:bg-cd-bg-secondary aria-selected:border-l-cd-appearance aria-selected:bg-cd-bg-secondary focus-ring">
                         <Icon name="circle-half" class="size-6 shrink-0 text-cd-appearance" />
                         <span>
                             <span class="block text-base font-semibold text-cd-text">Light &amp; Dark</span>
                             <span class="block text-sm text-cd-text-secondary">Two images</span>
                         </span>
                     </button>
-                    <button type="button" role="tab" id="types-tab-static" aria-controls="types-panel-static" aria-selected="false" class="flex w-full items-center gap-4 border-l-2 border-l-transparent py-4 pl-4 pr-3 text-left transition-colors duration-150 ease-out hover:bg-cd-bg-secondary aria-selected:border-l-cd-border-strong aria-selected:bg-cd-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent">
+                    <button type="button" role="tab" id="types-tab-static" aria-controls="types-panel-static" aria-selected="false" class="flex w-full items-center gap-4 border-l-2 border-l-transparent py-4 pl-4 pr-3 text-left transition-colors duration-150 ease-out hover:bg-cd-bg-secondary aria-selected:border-l-cd-border-strong aria-selected:bg-cd-bg-secondary focus-ring">
                         <Icon name="image" class="size-6 shrink-0 text-cd-text-secondary" />
                         <span>
                             <span class="block text-base font-semibold text-cd-text">Static</span>
@@ -149,7 +149,7 @@ import Icon from '../Icon.astro'
         </div>
 
         <div class="types-panels mt-14 lg:mt-20" data-reveal>
-            <div id="types-panel-dynamic" data-types-panel class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent">
+            <div id="types-panel-dynamic" data-types-panel class="focus-ring">
                 <div class="grid grid-cols-12 gap-x-6 gap-y-8 lg:items-center">
                     <div class="col-span-12 lg:col-span-8 lg:col-start-1 lg:row-start-1">
                         <figure>
@@ -178,7 +178,7 @@ import Icon from '../Icon.astro'
                                 <rect class="rig-frame" x="567" y="0" width="200" height="355" rx="10"/>
                               </g>
                             </svg>
-                            <figcaption class="mt-4 text-sm text-cd-text-secondary">Photographs by <a class="cd-inline-link rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent" href="https://unsplash.com/@slohmann">Simon Lohmann</a>, <a class="cd-inline-link rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent" href="https://unsplash.com/@antoskli">Antony Sklivagkos</a>, <a class="cd-inline-link rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent" href="https://unsplash.com/@mparzuchowski">Michał Parzuchowski</a> and <a class="cd-inline-link rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent" href="https://unsplash.com/@vorosbenisop">Benjamin Voros</a> on Unsplash.</figcaption>
+                            <figcaption class="mt-4 text-sm text-cd-text-secondary">Photographs by <a class="cd-inline-link rounded-sm focus-ring" href="https://unsplash.com/@slohmann">Simon Lohmann</a>, <a class="cd-inline-link rounded-sm focus-ring" href="https://unsplash.com/@antoskli">Antony Sklivagkos</a>, <a class="cd-inline-link rounded-sm focus-ring" href="https://unsplash.com/@mparzuchowski">Michał Parzuchowski</a> and <a class="cd-inline-link rounded-sm focus-ring" href="https://unsplash.com/@vorosbenisop">Benjamin Voros</a> on Unsplash.</figcaption>
                         </figure>
                         <ol role="list" class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
                             <li>
@@ -207,12 +207,12 @@ import Icon from '../Icon.astro'
                         <p class="types-kind flex items-center gap-2.5 text-sm font-semibold text-cd-dynamic">
                             <Icon name="clock" class="size-5 shrink-0" />Dynamic, up to 16 images
                         </p>
-                        <h3 class="mt-3 text-xl font-semibold tracking-[-0.01em] text-cd-text">A whole day on a schedule</h3>
-                        <p class="mt-4 text-base leading-relaxed text-cd-text-secondary max-w-[62ch] text-pretty">Up to 16 photographs, each with a start time you set on the clock. SpreadPaper writes them into a HEIC dynamic desktop carrying the time metadata macOS reads, so every screen turns over at the same moment.</p>
+                        <h3 class="mt-3 type-h3">A whole day on a schedule</h3>
+                        <p class="mt-4 type-body">Up to 16 photographs, each with a start time you set on the clock. SpreadPaper writes them into a HEIC dynamic desktop carrying the time metadata macOS reads, so every screen turns over at the same moment.</p>
                     </div>
                 </div>
             </div>
-            <div id="types-panel-appearance" data-types-panel class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent">
+            <div id="types-panel-appearance" data-types-panel class="focus-ring">
                 <div class="grid grid-cols-12 gap-x-6 gap-y-8 lg:items-center">
                     <div class="col-span-12 lg:col-span-8 lg:col-start-1 lg:row-start-1">
                         <figure>
@@ -236,7 +236,7 @@ import Icon from '../Icon.astro'
                                 <rect class="rig-frame" x="361" y="101" width="181" height="117" rx="8"/>
                               </g>
                             </svg>
-                            <figcaption class="mt-4 text-sm text-cd-text-secondary">The laptop sits lower than the monitor, so it shows the lower part of the picture, which is what macOS does with a real arrangement. Light half by <a class="cd-inline-link rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent" href="https://unsplash.com/@gkumar2175">Ganapathy Kumar</a>, dark half by <a class="cd-inline-link rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent" href="https://unsplash.com/@m_hampi">Michaela</a>, both on Unsplash.</figcaption>
+                            <figcaption class="mt-4 text-sm text-cd-text-secondary">The laptop sits lower than the monitor, so it shows the lower part of the picture, which is what macOS does with a real arrangement. Light half by <a class="cd-inline-link rounded-sm focus-ring" href="https://unsplash.com/@gkumar2175">Ganapathy Kumar</a>, dark half by <a class="cd-inline-link rounded-sm focus-ring" href="https://unsplash.com/@m_hampi">Michaela</a>, both on Unsplash.</figcaption>
                         </figure>
                         <ul role="list" class="mt-6 grid grid-cols-2 gap-4">
                             <li>
@@ -255,13 +255,13 @@ import Icon from '../Icon.astro'
                         <p class="types-kind flex items-center gap-2.5 text-sm font-semibold text-cd-appearance">
                             <Icon name="circle-half" class="size-5 shrink-0" />Light &amp; Dark, two images
                         </p>
-                        <h3 class="mt-3 text-xl font-semibold tracking-[-0.01em] text-cd-text">A pair that follows the appearance</h3>
-                        <p class="mt-4 text-base leading-relaxed text-cd-text-secondary max-w-[62ch] text-pretty">Hand SpreadPaper two photographs, one for light appearance and one for dark. Switch your Mac yourself and the wallpaper follows on every display at once. Set Appearance to Auto and macOS makes the switch on the same schedule Night Shift runs on.</p>
+                        <h3 class="mt-3 type-h3">A pair that follows the appearance</h3>
+                        <p class="mt-4 type-body">Hand SpreadPaper two photographs, one for light appearance and one for dark. Switch your Mac yourself and the wallpaper follows on every display at once. Set Appearance to Auto and macOS makes the switch on the same schedule Night Shift runs on.</p>
                     </div>
                 </div>
             </div>
 
-            <div id="types-panel-static" data-types-panel class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent">
+            <div id="types-panel-static" data-types-panel class="focus-ring">
                 <div class="grid grid-cols-12 gap-x-6 gap-y-8 lg:items-center">
                     <figure class="col-span-12 lg:col-span-8 lg:col-start-1 lg:row-start-1">
                         <svg class="rig rig-dual" viewBox="0 0 716 236" role="img" aria-label="A beach at sunset in Maui, one photograph carried across two monitors side by side." focusable="false">
@@ -282,14 +282,14 @@ import Icon from '../Icon.astro'
                             <rect class="rig-frame" x="361" y="0" width="355" height="200" rx="10"/>
                           </g>
                         </svg>
-                        <figcaption class="mt-4 text-sm text-cd-text-secondary">Photograph by <a class="cd-inline-link rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent" href="https://unsplash.com/@gkumar2175">Ganapathy Kumar</a> on Unsplash.</figcaption>
+                        <figcaption class="mt-4 text-sm text-cd-text-secondary">Photograph by <a class="cd-inline-link rounded-sm focus-ring" href="https://unsplash.com/@gkumar2175">Ganapathy Kumar</a> on Unsplash.</figcaption>
                     </figure>
                     <div class="col-span-12 lg:col-span-4 lg:col-start-9 lg:row-start-1">
                         <p class="types-kind flex items-center gap-2.5 text-sm font-semibold text-cd-text-secondary">
                             <Icon name="image" class="size-5 shrink-0" />Static, one image
                         </p>
-                        <h3 class="mt-3 text-xl font-semibold tracking-[-0.01em] text-cd-text">One photograph, every display</h3>
-                        <p class="mt-4 text-base leading-relaxed text-cd-text-secondary max-w-[62ch] text-pretty">Drag a wide photograph into place on a canvas that mirrors your real display arrangement, and it goes up as one continuous picture. It stays there until you change it.</p>
+                        <h3 class="mt-3 type-h3">One photograph, every display</h3>
+                        <p class="mt-4 type-body">Drag a wide photograph into place on a canvas that mirrors your real display arrangement, and it goes up as one continuous picture. It stays there until you change it.</p>
                     </div>
                 </div>
             </div>

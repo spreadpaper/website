@@ -270,7 +270,7 @@ const year = new Date().getFullYear()
       <div class="col-span-12 md:col-span-5 lg:col-span-4">
         <div class="flex items-center gap-2.5">
           <img src="/app-icon-256.png" alt="" width="256" height="256" class="h-8 w-8 rounded-lg">
-          <span class="text-[0.9375rem] font-semibold tracking-[-0.01em] text-cd-text">SpreadPaper</span>
+          <span class="text-ui font-semibold tracking-title text-cd-text">SpreadPaper</span>
         </div>
         <p class="mt-4 max-w-[38ch] text-sm leading-relaxed text-pretty text-cd-text-secondary">A native macOS app that spreads one photograph across every display you have. Built for macOS 15 Sequoia, Intel and Apple silicon alike, free and open source under the MIT licence.</p>
       </div>
@@ -280,7 +280,7 @@ const year = new Date().getFullYear()
           <h2 id={column.id} class="cd-eyebrow">{column.title}</h2>
           <ul class="mt-4 flex flex-col gap-2">
             {column.links.map((link) => (
-              <li><a class="footer-link focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href={link.href}>{link.label}</a></li>
+              <li><a class="footer-link focus-ring" href={link.href}>{link.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -289,10 +289,10 @@ const year = new Date().getFullYear()
 
     <div class="mt-12 border-t border-cd-border pt-8">
       <h2 class="cd-eyebrow">Photographs</h2>
-      <p class="mt-4 max-w-[62ch] text-sm leading-relaxed text-pretty text-cd-text-secondary">Every photograph on this site and in the app comes from Unsplash and is used under the <a class="cd-inline-link focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href="https://unsplash.com/license">Unsplash licence</a>. Each one was cropped to a panoramic band so it lines up across the displays.</p>
+      <p class="mt-4 max-w-body text-sm leading-relaxed text-pretty text-cd-text-secondary">Every photograph on this site and in the app comes from Unsplash and is used under the <a class="cd-inline-link focus-ring" href="https://unsplash.com/license">Unsplash licence</a>. Each one was cropped to a panoramic band so it lines up across the displays.</p>
       <div class="mos">
         {photographs.map((photograph) => (
-          <a class="mos-seg focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:-outline-offset-2 " href={photograph.photo} aria-label={`${photograph.subject}, by ${photograph.name} on Unsplash`}>
+          <a class="mos-seg focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:-outline-offset-2" href={photograph.photo} aria-label={`${photograph.subject}, by ${photograph.name} on Unsplash`}>
             <img src={photograph.file} alt="" width="600" height="139" loading="lazy" decoding="async" />
           </a>
         ))}
@@ -301,7 +301,7 @@ const year = new Date().getFullYear()
       <ul class="mos-names">
         {photographs.map((photograph) => (
           <li>
-            <a class="mos-name focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href={photograph.profile}>
+            <a class="mos-name focus-ring" href={photograph.profile}>
               <b>{photograph.name}</b>
               <span>on Unsplash</span>
             </a>
@@ -316,7 +316,7 @@ const year = new Date().getFullYear()
         <ul class="mt-4 flex flex-wrap items-center gap-4">
           {directories.map((directory) => (
             <li>
-              <a class="block opacity-80 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href={directory.href} target="_blank" rel="noopener">
+              <a class="block opacity-80 transition-opacity hover:opacity-100 focus-ring" href={directory.href} target="_blank" rel="noopener">
                 <img src={directory.src} alt={directory.alt} width={directory.width} height={directory.height} loading="lazy" decoding="async" />
               </a>
             </li>
@@ -326,8 +326,8 @@ const year = new Date().getFullYear()
     )}
 
     <div class="base-row mt-10 border-t border-cd-border pt-6">
-      <p class="base-line">Copyright {year} <a class="focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href="https://robinvanbaalen.nl">Robin van Baalen</a>. Released under the <a class="focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href={`${repo}/blob/main/LICENSE`}>MIT licence</a>.</p>
-      <p class="base-line"><a class="focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href="mailto:hello@spreadpaper.app">hello@spreadpaper.app</a></p>
+      <p class="base-line">Copyright {year} <a class="focus-ring" href="https://robinvanbaalen.nl">Robin van Baalen</a>. Released under the <a class="focus-ring" href={`${repo}/blob/main/LICENSE`}>MIT licence</a>.</p>
+      <p class="base-line"><a class="focus-ring" href="mailto:hello@spreadpaper.app">hello@spreadpaper.app</a></p>
     </div>
   </div>
 </footer>
