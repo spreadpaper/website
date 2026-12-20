@@ -192,7 +192,7 @@ const year = new Date().getFullYear()
     padding-right: 0.5rem;
     font-size: 0.75rem;
     line-height: 1.4;
-    color: var(--color-cd-text-tertiary);
+    color: var(--color-cd-text-secondary);
     transition: color 150ms var(--ease-out);
   }
 
@@ -243,11 +243,15 @@ const year = new Date().getFullYear()
   .base-line {
     margin: 0;
     font-size: 0.8125rem;
-    color: var(--color-cd-text-tertiary);
+    color: var(--color-cd-text-secondary);
   }
 
+  /* The line and its links share a colour, so the underline is what marks a
+     link, as on .cd-inline-link. */
   .base-line a {
     color: var(--color-cd-text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
     transition: color 150ms var(--ease-out);
   }
 
