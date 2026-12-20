@@ -86,6 +86,14 @@ const columns = [
   },
 ]
 
+// Mac app directories that list SpreadPaper for free in return for their
+// badge. Home page only: a badge row on every page reads as a link scheme.
+const { listings = false } = Astro.props as { listings?: boolean }
+const directories = [
+  { href: 'https://macpip.com/apps/spreadpaper?ref=badge', src: 'https://macpip.com/badge/spreadpaper.svg', alt: 'Listed on MacPip', width: 204, height: 58 },
+  { href: 'https://www.trymacapps.com', src: 'https://www.trymacapps.com/badge.png', alt: 'Featured on TryMacApps', width: 174, height: 58 },
+]
+
 // Taken from the build rather than typed, so a year never has to be a commit.
 const year = new Date().getFullYear()
 ---
@@ -293,6 +301,21 @@ const year = new Date().getFullYear()
         ))}
       </ul>
     </div>
+
+    {listings && (
+      <div class="mt-10 border-t border-cd-border pt-8">
+        <h2 class="cd-eyebrow">Listed on</h2>
+        <ul class="mt-4 flex flex-wrap items-center gap-4">
+          {directories.map((directory) => (
+            <li>
+              <a class="block opacity-80 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href={directory.href} target="_blank" rel="noopener">
+                <img src={directory.src} alt={directory.alt} width={directory.width} height={directory.height} loading="lazy" decoding="async" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
 
     <div class="base-row mt-10 border-t border-cd-border pt-6">
       <p class="base-line">Copyright {year} <a class="focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href="https://robinvanbaalen.nl">Robin van Baalen</a>. Released under the <a class="focus-visible:outline-2 focus-visible:outline-cd-accent focus-visible:outline-offset-2 " href={`${repo}/blob/main/LICENSE`}>MIT licence</a>.</p>
