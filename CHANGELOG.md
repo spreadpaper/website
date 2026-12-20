@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.12.0](https://github.com/spreadpaper/website/compare/v1.11.0...v1.12.0) (2026-12-20)
+
+
+### Features
+
+* name every design value as a token and use it on every page ([#36](https://github.com/spreadpaper/website/issues/36)) ([3b952d0](https://github.com/spreadpaper/website/commit/3b952d046aa161e9f8455c39018bba9c09dc68e6))
+* show the monitors before the download card on phones ([#40](https://github.com/spreadpaper/website/issues/40)) ([1353a0b](https://github.com/spreadpaper/website/commit/1353a0b44f867ee543626dadebd7ec4cfeb9f245))
+
+
+### Bug Fixes
+
+* keep every page inside a phone screen and give touch controls 44px ([#35](https://github.com/spreadpaper/website/issues/35)) ([d958158](https://github.com/spreadpaper/website/commit/d958158989aebe8efe931e7535d8739f94f71964))
+* make every label and footnote readable at AA contrast ([#39](https://github.com/spreadpaper/website/issues/39)) ([e46f74f](https://github.com/spreadpaper/website/commit/e46f74f29afea440b54e46d5f9de619a6ef95031))
+
+
+### Performance Improvements
+
+* show the first screen sooner on phones ([#38](https://github.com/spreadpaper/website/issues/38)) ([a01e98f](https://github.com/spreadpaper/website/commit/a01e98f7be32c21375d0a60adcc9da1400f2a467))
+
 ## [1.11.0](https://github.com/spreadpaper/website/compare/v1.10.0...v1.11.0) (2026-12-20)
 
 
