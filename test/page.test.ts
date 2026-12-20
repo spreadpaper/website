@@ -395,6 +395,25 @@ for (const file of builtPages) {
 }
 check('no word is glued to an inline tag', glued.length === 0, glued.slice(0, 3).join(' | '))
 
+console.log('\nthe design system holds')
+// Every value the site uses has a token in style.css. An arbitrary value that
+// one already names is drift, and a button with no size class is a height
+// nobody chose. Both read fine in the source and slowly unpick the system.
+const drift: string[] = []
+const unsized: string[] = []
+const named = /\b(?:text-\[0\.9375rem\]|tracking-\[-0\.0(?:1|25|35)em\]|leading-\[(?:0\.95|1\.05)\]|max-w-\[(?:62ch|46ch|76rem|44rem)\]|focus-visible:outline-cd-accent focus-visible:outline-offset-2)/
+for (const file of builtPages) {
+  const page = readFileSync(file, 'utf8')
+  for (const m of page.matchAll(/class="([^"]*)"/g)) {
+    const cls = m[1]
+    if (named.test(cls)) drift.push(`${file.replace(site, '')}: ${cls.slice(0, 80)}`)
+    if (/\bcd-button\b/.test(cls) && !/\bcd-button-(?:sm|md|lg)\b/.test(cls)) unsized.push(`${file.replace(site, '')}: ${cls.slice(0, 80)}`)
+  }
+}
+check('no arbitrary value that a token already names', drift.length === 0, drift.slice(0, 3).join(' | '))
+check('every button takes one of the three sizes', unsized.length === 0, unsized.slice(0, 3).join(' | '))
+check('the type roles compile', ['.type-display', '.type-h2', '.type-h3', '.type-lead', '.type-body', '.focus-ring'].every((c) => styles.includes(c)))
+
 console.log('\nthe layout rules survive compilation')
 // A stray comment fragment in style.css once ate the whole .cd-textpage rule.
 // The build stayed green, astro check passed, and every page still returned 200,

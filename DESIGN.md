@@ -22,17 +22,34 @@ This is the rule the last iteration lacked. It is checkable, so check it.
 4. No `h2` in a column narrower than five of twelve at `lg`. At 48px in a 286px column a heading breaks to four words a line and looks like an accident.
 5. Every section is one composition. Before you commit, ask what the eye lands on first and whether the second thing it finds is related to the first. Two blocks that merely share a `<section>` are not a composition.
 
+## Tokens
+
+The design system is `src/styles/style.css`, and this file is the reasoning behind it. Every value a page needs has a name there, so markup uses the name and never the number.
+
+- Colour: the `--color-cd-*` palette, kept in step with the app's `CoolDarkTheme.swift`, plus the primary button's gradient stops `cd-accent-deep`, `cd-accent-hover` and `cd-accent-hover-deep`.
+- Type: `text-ui` (15px, buttons and the wordmark), `text-prose` (17px, text page body), `tracking-display`, `tracking-heading`, `tracking-title`, `leading-display`, `leading-heading`. Everything else is Tailwind's own scale.
+- Radius: `rounded-card` (14px, cards and text page panels), `rounded-inset` (12px, a command or a note inside one), `rounded-full` on buttons.
+- Width: `max-w-shell` (76rem, the band), `max-w-measure` (44rem, text page prose), `max-w-body` (62ch), `max-w-lead` (46ch).
+- Spacing: Tailwind's scale, plus `.cd-section`'s clamp. There is no spacing token of our own because nothing needed one.
+- Shadow: none. The one shadow on the site is the rig's, and it lives in `rigs.css`.
+- Focus: `focus-ring`, the 2px accent outline at a 2px offset. `.cd-button` carries it already.
+- Buttons: `.cd-button` plus `.cd-button-primary` or `.cd-button-secondary`, sized with `.cd-button-sm` (36px, the nav bar), `.cd-button-md` (44px) or `.cd-button-lg` (48px, a section's main action). No other heights.
+
+An arbitrary value like `text-[0.9375rem]` in markup is a token nobody named yet. Name it in `@theme` or use the one that exists. A one-off that is truly one-off, such as the 7px corner on the nav's app icon, can stay.
+
 ## Type scale
 
-Six sizes on the front page, no others. Contrast between them is the whole design. The text pages run a seventh, their section heading, which is set out under Text pages and exists only there.
+Six roles on the front page, each one a utility in `src/styles/style.css`, and no other sizes. Contrast between them is the whole design. The text pages run a seventh, their section heading, which is set out under Text pages and exists only there.
 
-- h1, hero only, one per page: `text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-[-0.035em] leading-[0.95] text-cd-text`
-- h2, one per section: `text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.05] text-cd-text`
-- h3, inside a section: `text-xl font-semibold tracking-[-0.01em] text-cd-text`
-- Lead, one paragraph under a heading: `text-lg sm:text-xl leading-relaxed text-cd-text-secondary max-w-[46ch]`
-- Body: `text-base leading-relaxed text-cd-text-secondary max-w-[62ch]`
+- `type-display`: h1, hero only, one per page. 48, 60 and 72px at base, `sm` and `lg`, extrabold, `leading-display`, `tracking-display`, balanced.
+- `type-h2`: one per section. 30, 36 and 48px, bold, `leading-heading`, `tracking-heading`, balanced.
+- `type-h3`: inside a section. 20px semibold, `tracking-title`.
+- `type-lead`: one paragraph under a heading. 18px, 20px from `sm`, secondary, capped at `max-w-lead`.
+- `type-body`: 16px relaxed, secondary, capped at `max-w-body`.
 - Meta, captions, credits, labels: `text-sm text-cd-text-secondary`, never tertiary. See the measured table below.
 - Eyebrow: the `.cd-eyebrow` class, never styled by hand
+
+A margin or a colour added beside a role class wins over it, so `mt-4 type-h2` and `type-body text-sm` both work.
 
 Every measure is capped. A paragraph that runs the full 76rem shell is a bug. Headings get `text-balance`, paragraphs get `text-pretty`.
 
