@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/spreadpaper/website/compare/v1.9.0...v1.10.0) (2026-12-20)
+
+
+### Features
+
+* add a triple monitor wallpaper guide ([#31](https://github.com/spreadpaper/website/issues/31)) ([b4318be](https://github.com/spreadpaper/website/commit/b4318be17a5fbc87277c2d65c8508f23444fb41c))
+
 ## [1.9.0](https://github.com/spreadpaper/website/compare/v1.8.0...v1.9.0) (2026-12-17)
 
 
