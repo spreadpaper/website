@@ -110,6 +110,14 @@ const year = new Date().getFullYear()
     transition: color 150ms ease-out;
   }
 
+  /* 28px suits a mouse. A finger gets 44px, so the list does not need
+     precision to hit the right line. */
+  @media (pointer: coarse) {
+    .footer-link {
+      min-height: 2.75rem;
+    }
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .footer-link:hover {
       color: var(--color-cd-text);
