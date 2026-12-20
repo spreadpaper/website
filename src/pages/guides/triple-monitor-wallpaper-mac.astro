@@ -1,0 +1,126 @@
+---
+import Icon from '../../components/Icon.astro'
+import Prose from '../../components/Prose.astro'
+import TextPage from '../../layouts/TextPage.astro'
+---
+
+<TextPage
+  title="Triple monitor wallpaper on a Mac: sizes, sources and setting it up"
+  description="The pixel size a wallpaper needs for three monitors, where to find 5760x1080 and 7680x1440 images, and how to run one picture across three displays on a Mac."
+  socialDescription="What size a three-monitor wallpaper needs, where to find one, and how to run it across all three displays on your Mac."
+  eyebrow="Guide"
+  heading="Triple monitor wallpaper on a Mac"
+  lead="Three monitors in a row make a desktop about five times as wide as it is tall. Here is the size of image that fills it, where to find one, and how to get macOS to show a single picture across all three screens."
+>
+  <Prose>
+    <h2 id="size">What size the image needs to be</h2>
+    <p>
+      Add up the widths of the three displays and take the height of the tallest. Anything smaller gets enlarged and
+      looks soft on the outer screens.
+    </p>
+    <dl class="dl">
+      <div>
+        <dt>Three 1080p monitors</dt>
+        <dd>5760 &times; 1080 (48:9)</dd>
+      </div>
+      <div>
+        <dt>Three 1440p monitors</dt>
+        <dd>7680 &times; 1440 (48:9)</dd>
+      </div>
+      <div>
+        <dt>Three 4K monitors</dt>
+        <dd>11520 &times; 2160 (48:9)</dd>
+      </div>
+      <div>
+        <dt>A MacBook between two external displays</dt>
+        <dd>
+          No standard size. Use the <a href="/wallpaper-size-calculator/">wallpaper size calculator</a> to get the
+          exact canvas for your arrangement.
+        </dd>
+      </div>
+    </dl>
+    <p>
+      An exact match matters less than it sounds. Any photograph that is wide enough and at least as tall as your
+      tallest display will do, because the part you do not see is cropped away.
+    </p>
+
+    <h2 id="where">Where to find three-monitor wallpapers</h2>
+    <dl class="dl">
+      <div>
+        <dt>
+          <a href="https://wallhaven.cc/search?categories=100&amp;purity=100&amp;ratios=48x9&amp;sorting=toplist" rel="nofollow noopener"
+            >Wallhaven, 48:9</a
+          >
+        </dt>
+        <dd>
+          Already filtered to the triple-monitor ratio and sorted by the most popular. Change the ratio filter to find
+          images for other setups.
+        </dd>
+      </div>
+      <div>
+        <dt><a href="https://www.reddit.com/r/multiwall/" rel="nofollow noopener">r/multiwall</a></dt>
+        <dd>Wallpapers posted for two and three monitor setups, usually with the resolution in the title.</dd>
+      </div>
+      <div>
+        <dt><a href="https://unsplash.com/s/photos/panorama" rel="nofollow noopener">Unsplash panoramas</a></dt>
+        <dd>Free panoramic photographs. Download the original size, which is often wide enough for three screens.</dd>
+      </div>
+      <div>
+        <dt>Your own panoramas</dt>
+        <dd>
+          Panorama mode on an iPhone takes pictures more than 10,000 pixels wide, enough for three 1080p displays. A
+          landscape with one long horizon works best.
+        </dd>
+      </div>
+    </dl>
+    <p>Check an image's licence before you share or publish it. For your own desktop, any of these is fine.</p>
+
+    <h2 id="choose">What looks good across three screens</h2>
+    <ul>
+      <li>
+        Put the main subject on the middle screen. The two seams fall a third of the way in from each side, so a
+        subject near the centre of the image stays whole.
+      </li>
+      <li>A horizon, a coastline or a skyline carries the eye from one screen to the next.</li>
+      <li>
+        If your side monitors are turned inwards, keep straight lines away from the outer edges, where the angle makes
+        them look bent.
+      </li>
+    </ul>
+
+    <h2 id="set">Setting it across all three displays</h2>
+    <p>
+      macOS gives each display its own wallpaper. Hand it a 5760 pixel image and every screen shows the whole picture,
+      squeezed or cropped, three times over. To run one picture across the row, each display needs its own third.
+    </p>
+    <p>
+      SpreadPaper is a free, open-source app that cuts those thirds for you. It reads how your displays are arranged in
+      macOS, so you drag the photograph across all three at once, and it allows for the frames between monitors, so a
+      horizon stays straight from screen to screen. Whichever displays you connect, each gets its slice at its own
+      resolution.
+    </p>
+    <div class="actions">
+      <a
+        class="cd-button cd-button-primary h-12 px-6 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cd-accent"
+        href="https://github.com/spreadpaper/SpreadPaper/releases/latest"
+        ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
+      >
+    </div>
+
+    <h2 id="mac">Can your Mac drive three displays?</h2>
+    <p>
+      Not every Mac can. Some MacBook Air models take only one or two external displays, and the number depends on the
+      chip. Apple lists the limits for the <a href="https://support.apple.com/en-us/122212" rel="nofollow noopener"
+        >MacBook Air</a
+      > and the <a href="https://support.apple.com/en-us/101571" rel="nofollow noopener">MacBook Pro</a>. A MacBook with
+      its lid open counts as one of the three screens.
+    </p>
+
+    <p class="see-also">
+      Where to go next: <a href="/guides/bezel-compensation/">bezel compensation</a> lines the picture up across the
+      frames. <a href="/guides/dual-monitor-wallpaper-mac/">Dual monitor wallpapers</a> covers two screens. <a
+        href="/guides/span-wallpaper-across-multiple-monitors-mac/">The spanning guide</a
+      > goes step by step. <a href="/guides/">The guides</a> have the rest.
+    </p>
+  </Prose>
+</TextPage>
