@@ -2,7 +2,7 @@
 
 /* SVG monitor rigs: the drawn displays one photograph is carried across.
    Standalone, so it holds no Tailwind classes and depends on nothing here. */
-@import "./rigs.css";
+@import "./rigs.css" layer(components);
 
 /* Cool Dark, the app's own palette. Kept in step with SpreadPaper/Theme/CoolDarkTheme.swift. */
 @theme {
@@ -29,6 +29,95 @@
      curve: 120ms ease on a button press, 150ms ease-out on a link, 250ms on
      the scroll reveal, and the copy button on a curve nothing else knew. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* The primary button's gradient stops. White on each measures 5.06:1,
+     6.86:1, 5.94:1 and 8.36:1; see DESIGN.md before adding a lighter one. */
+  --color-cd-accent-deep: #4a48c9;
+  --color-cd-accent-hover: #5452d4;
+  --color-cd-accent-hover-deep: #403ead;
+
+  /* Type scale. The sizes come from Tailwind's own scale (text-xl to
+     text-7xl); these are the in-between values the site actually uses, named
+     for their job. The roles that combine them are the type-* utilities below. */
+  --text-ui: 0.9375rem;
+  --text-prose: 1.0625rem;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.025em;
+  --tracking-title: -0.01em;
+  --leading-display: 0.95;
+  --leading-heading: 1.05;
+
+  /* Radii. Cards and text page panels take 14px, insets inside them 12px,
+     buttons are fully round. Nothing else. */
+  --radius-card: 14px;
+  --radius-inset: 12px;
+
+  /* Widths. The shell is the band every page sits in, lead and body are the
+     two reading measures, and measure is the text page's prose column. */
+  --container-shell: 76rem;
+  --container-measure: 44rem;
+  --container-body: 62ch;
+  --container-lead: 46ch;
+}
+
+/* Type roles. One class per role instead of eight utilities repeated by hand,
+   so a heading cannot drift a step off the scale. A utility added beside one
+   (a margin, a colour) still wins, because these sort before single-property
+   utilities. */
+@utility type-display {
+  font-size: var(--text-5xl);
+  line-height: var(--leading-display);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-cd-text);
+  text-wrap: balance;
+  @media (width >= 40rem) { font-size: var(--text-6xl); }
+  @media (width >= 64rem) { font-size: var(--text-7xl); }
+}
+
+@utility type-h2 {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-heading);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-cd-text);
+  text-wrap: balance;
+  @media (width >= 40rem) { font-size: var(--text-4xl); }
+  @media (width >= 64rem) { font-size: var(--text-5xl); }
+}
+
+@utility type-h3 {
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-title);
+  color: var(--color-cd-text);
+}
+
+@utility type-lead {
+  max-width: var(--container-lead);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-cd-text-secondary);
+  text-wrap: pretty;
+  @media (width >= 40rem) { font-size: var(--text-xl); }
+}
+
+@utility type-body {
+  max-width: var(--container-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-cd-text-secondary);
+  text-wrap: pretty;
+}
+
+/* The one focus indicator. An outline, never a ring: it survives forced-colors
+   mode and its offset shows whatever is really behind it. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-cd-accent);
+    outline-offset: 2px;
+  }
 }
 
 html {
@@ -55,7 +144,7 @@ body {
 .cd-card {
   background-color: var(--color-cd-bg-secondary);
   border: 1px solid var(--color-cd-border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
 }
 
 .cd-button {
@@ -77,12 +166,40 @@ body {
   transform: scale(0.97);
 }
 
+/* Three sizes and no others: small for the nav bar, medium beside other
+   controls, large where the button is the point of the section. The focus
+   outline is part of the button, so no call site can forget it. */
+.cd-button:focus-visible {
+  outline: 2px solid var(--color-cd-accent);
+  outline-offset: 2px;
+}
+
+.cd-button-sm {
+  height: 2.25rem;
+  padding-inline: 1rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.cd-button-md {
+  height: 2.75rem;
+  padding-inline: 1.5rem;
+  font-size: var(--text-ui);
+}
+
+.cd-button-lg {
+  height: 3rem;
+  padding-inline: 1.5rem;
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
 
 /* The gradient runs downward into a deeper indigo, never up towards the
    periwinkle: white sits at 5.06:1 on the top stop and 6.86:1 on the bottom,
    while #7c7cff would drop it to 3.39:1 and fail at button size. */
 .cd-button-primary {
-  background-image: linear-gradient(180deg, #5e5ce6 0%, #4a48c9 100%);
+  background-image: linear-gradient(180deg, var(--color-cd-accent) 0%, var(--color-cd-accent-deep) 100%);
   color: #fff;
 }
 
@@ -93,7 +210,7 @@ body {
    leaves it stuck there after the finger has gone. */
 @media (hover: hover) and (pointer: fine) {
   .cd-button-primary:hover {
-    background-image: linear-gradient(180deg, #5452d4 0%, #403ead 100%);
+    background-image: linear-gradient(180deg, var(--color-cd-accent-hover) 0%, var(--color-cd-accent-hover-deep) 100%);
   }
 }
 
@@ -162,7 +279,7 @@ body {
 }
 
 .cd-shell {
-  max-width: 76rem;
+  max-width: var(--container-shell);
   margin-inline: auto;
 }
 
@@ -186,8 +303,8 @@ body {
    a reader can check without scrolling, and a content column inset from the nav
    is a discrepancy they will see. */
 .cd-textpage {
-  --textpage-band: 76rem;
-  --textpage-measure: 44rem;
+  --textpage-band: var(--container-shell);
+  --textpage-measure: var(--container-measure);
 
   max-width: var(--textpage-band);
   margin-inline: auto;

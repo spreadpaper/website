@@ -28,7 +28,7 @@ import Icon from '../Icon.astro'
     #editor .bn-panel {
       background-color: var(--color-cd-bg-secondary);
       border: 1px solid var(--color-cd-border);
-      border-radius: 14px;
+      border-radius: var(--radius-card);
       padding: 1rem;
     }
 
@@ -192,7 +192,7 @@ import Icon from '../Icon.astro'
     #editor .bn-canvas-box {
       position: relative;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
+      border-radius: var(--radius-inset);
       border: 1px solid var(--color-cd-border);
       background-color: var(--color-cd-canvas);
       overflow: hidden;
@@ -221,7 +221,7 @@ import Icon from '../Icon.astro'
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 12px;
+      border-radius: var(--radius-inset);
       border: 2px dashed var(--color-cd-accent);
       background-color: rgb(94 92 230 / 0.10);
       pointer-events: none;
@@ -544,7 +544,7 @@ import Icon from '../Icon.astro'
          beside it that nothing fills. -->
     <div class="max-w-[46rem]" data-reveal>
       <p class="cd-eyebrow">The editor</p>
-      <h2 id="editor-title" class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] leading-[1.05] text-cd-text text-balance">Place the wallpaper exactly where your monitors sit</h2>
+      <h2 id="editor-title" class="mt-4 type-h2">Place the wallpaper exactly where your monitors sit</h2>
       <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-pretty text-cd-text-secondary sm:text-xl">The canvas is your desk: the same sizes, the same order, the same gaps. Drop a wallpaper on it and drag until it sits where you want it.</p>
     </div>
 
@@ -579,16 +579,16 @@ import Icon from '../Icon.astro'
 
     <div class="mt-16 grid grid-cols-12 gap-x-6 gap-y-8">
       <div class="col-span-12 lg:col-span-4" data-reveal>
-        <h3 class="text-xl font-semibold tracking-[-0.01em] text-cd-text">Zoom, fit and flip</h3>
-        <p class="mt-2 text-base leading-relaxed text-cd-text-secondary max-w-[62ch] text-pretty">Zoom between 10 and 300 per cent, fit the wallpaper to the canvas in one click, and mirror it when the composition reads better the other way round.</p>
+        <h3 class="type-h3">Zoom, fit and flip</h3>
+        <p class="mt-2 type-body">Zoom between 10 and 300 per cent, fit the wallpaper to the canvas in one click, and mirror it when the composition reads better the other way round.</p>
       </div>
       <div class="col-span-12 lg:col-span-4" data-reveal>
-        <h3 class="text-xl font-semibold tracking-[-0.01em] text-cd-text">One file for every screen</h3>
-        <p class="mt-2 text-base leading-relaxed text-cd-text-secondary max-w-[62ch] text-pretty">Every display gets its own rendered file, keyed on the display ID rather than the name, so two identical monitors never share one wallpaper.</p>
+        <h3 class="type-h3">One file for every screen</h3>
+        <p class="mt-2 type-body">Every display gets its own rendered file, keyed on the display ID rather than the name, so two identical monitors never share one wallpaper.</p>
       </div>
       <div class="col-span-12 lg:col-span-4" data-reveal>
-        <h3 class="text-xl font-semibold tracking-[-0.01em] text-cd-text">Look before you save</h3>
-        <p class="mt-2 text-base leading-relaxed text-cd-text-secondary max-w-[62ch] text-pretty">Preview puts it on your screens with the editor still open. Save keeps it as a preset, and Save &amp; Apply does both at once.</p>
+        <h3 class="type-h3">Look before you save</h3>
+        <p class="mt-2 type-body">Preview puts it on your screens with the editor still open. Save keeps it as a preset, and Save &amp; Apply does both at once.</p>
       </div>
     </div>
   </div>
