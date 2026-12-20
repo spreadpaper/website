@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/spreadpaper/website/compare/v1.10.0...v1.11.0) (2026-12-20)
+
+
+### Features
+
+* show directory badges on the home page ([#33](https://github.com/spreadpaper/website/issues/33)) ([5a9303d](https://github.com/spreadpaper/website/commit/5a9303d1114d7cbbf4d5c2339c07ee662aff7af8))
+
 ## [1.10.0](https://github.com/spreadpaper/website/compare/v1.9.0...v1.10.0) (2026-12-20)
 
 
