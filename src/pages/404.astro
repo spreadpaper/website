@@ -317,7 +317,6 @@ const destinations: Destination[] = [
     gap: 0.6875rem;
     max-width: 40rem;
     margin-top: 1.75rem;
-    padding-block: 0.8125rem;
     padding-inline: 1rem;
     border: 1px solid var(--color-cd-border-strong);
     border-radius: 12px;
@@ -343,6 +342,8 @@ const destinations: Destination[] = [
     font-family: inherit;
     font-size: 1rem;
     outline: none;
+    /* The field's height lives on the input, so a tap anywhere in it lands. */
+    min-height: 3rem;
   }
 
   .nf-field input::placeholder {

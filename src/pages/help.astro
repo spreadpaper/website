@@ -373,6 +373,13 @@ const breadcrumb = [
     color: var(--color-cd-text);
   }
 
+  /* A finger needs 44px. The mouse keeps the compact button. */
+  @media (pointer: coarse) {
+    .hp-mark {
+      min-height: 2.75rem;
+    }
+  }
+
   .step[data-done] .hp-mark {
     border-color: var(--color-cd-success);
     color: var(--color-cd-success);

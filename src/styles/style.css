@@ -44,6 +44,13 @@ body {
 }
 
 
+/* The primitives live in the components layer, so a Tailwind utility on the
+   same element wins. Unlayered, they beat every utility regardless of
+   specificity, and `hidden md:inline-flex` on a `.cd-button` silently kept the
+   nav's Download button on phones, pushing the menu toggle off a 375px screen.
+   What must not be overridable stays unlayered below: the scroll reveal and
+   the reduced-motion rules. */
+@layer components {
 /* --- Shared furniture --- */
 .cd-card {
   background-color: var(--color-cd-bg-secondary);
@@ -116,29 +123,6 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .cd-inline-link:hover {
     color: var(--color-cd-text);
-  }
-}
-
-/* Scroll reveal, opt in per element with data-reveal. Armed only once the
-   script adds js-reveal, so the page reads fully without JavaScript. */
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 220ms var(--ease-out),
-    transform 220ms var(--ease-out);
-}
-
-.js-reveal [data-reveal].is-revealed {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js-reveal [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
 
@@ -232,6 +216,31 @@ body {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-cd-text-secondary);
+}
+
+}
+
+/* Scroll reveal, opt in per element with data-reveal. Armed only once the
+   script adds js-reveal, so the page reads fully without JavaScript. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.js-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Reduced motion means gentler, not none: opacity and colour still carry the

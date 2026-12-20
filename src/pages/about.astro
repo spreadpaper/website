@@ -214,10 +214,12 @@ const facts = [
 
   .fk {
     font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    font-size: 0.625rem;
+    /* 12px and secondary, the eyebrow's floor. At 10px in the accent it
+       measured 3.57:1 and was the smallest text on the site. */
+    font-size: 0.75rem;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--color-cd-accent);
+    color: var(--color-cd-text-secondary);
   }
 
   .fv {
