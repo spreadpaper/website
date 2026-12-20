@@ -39,10 +39,10 @@ type Photo = { src: string; w: number; h: number; name?: string; bundled: number
    draws rather than a second download. The two the canvas opens on are the
    originals; the other two are half size, which is all a thumbnail needs. */
 const BUNDLED: Photo[] = [
-  { src: '/photos/hero-day-2.jpg', w: 2400, h: 559, name: 'Midday over the peak', bundled: 0 },
-  { src: '/photos/1200/hero-day-4.jpg', w: 1200, h: 279, name: 'The Milky Way', bundled: 1 },
-  { src: '/photos/hero-beach.jpg', w: 2400, h: 559, name: 'Beach at sunset', bundled: 2 },
-  { src: '/photos/1200/hero-day-3.jpg', w: 1200, h: 279, name: 'Evening light', bundled: 3 },
+  { src: '/photos/hero-day-2.webp', w: 2400, h: 559, name: 'Midday over the peak', bundled: 0 },
+  { src: '/photos/1200/hero-day-4.webp', w: 1200, h: 279, name: 'The Milky Way', bundled: 1 },
+  { src: '/photos/hero-beach.webp', w: 2400, h: 559, name: 'Beach at sunset', bundled: 2 },
+  { src: '/photos/1200/hero-day-3.webp', w: 1200, h: 279, name: 'Evening light', bundled: 3 },
 ]
 
 /* Wide enough that a stop is felt on the way past, narrow enough that a

@@ -445,12 +445,12 @@ One size per photograph, for the whole page, whatever rig is showing it.
 
 | Photograph | URL |
 | --- | --- |
-| Beach at sunset | `/photos/hero-beach.jpg` |
-| Beach at night | `/photos/1200/hero-beach-night.jpg` |
-| Sunrise on the ridge | `/photos/1200/hero-day-1.jpg` |
-| Midday over the peak | `/photos/hero-day-2.jpg` |
-| Evening light | `/photos/1200/hero-day-3.jpg` |
-| The Milky Way | `/photos/1200/hero-day-4.jpg` |
+| Beach at sunset | `/photos/hero-beach.webp` |
+| Beach at night | `/photos/1200/hero-beach-night.webp` |
+| Sunrise on the ridge | `/photos/1200/hero-day-1.webp` |
+| Midday over the peak | `/photos/hero-day-2.webp` |
+| Evening light | `/photos/1200/hero-day-3.webp` |
+| The Milky Way | `/photos/1200/hero-day-4.webp` |
 
 `npm run rigs:check` enforces this across every section file, along with the other four rig failures that do not show on the page. It is a rule about photographs, not about rigs, and it is the one thing here most likely to be got wrong, because choosing a size per rig feels like the careful thing to do. It is the opposite. A browser caches per URL, so a thumbnail asking for the 600px copy of a photograph the hero already fetched at 2400 does not save anything, it adds a second download of a picture the page already has. Picking sizes per rig took the page from 636KB of photographs to 1192KB, with four of the six fetched at two or three sizes each.
 
