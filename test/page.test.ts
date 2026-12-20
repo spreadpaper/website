@@ -412,6 +412,15 @@ for (const file of builtPages) {
 }
 check('no arbitrary value that a token already names', drift.length === 0, drift.slice(0, 3).join(' | '))
 check('every button takes one of the three sizes', unsized.length === 0, unsized.slice(0, 3).join(' | '))
+// Tertiary measures 3.59:1 and fails AA for text, so it marks hairlines, list
+// markers and the app replica in the editor bench, never words someone reads.
+const tertiaryText = [...styles.matchAll(/([^{}]+)\{[^}]*(?<![-\w])color:var\(--color-cd-text-tertiary\)/g)]
+  .map((m) => m[1].trim())
+  // Tailwind emits the utility because DESIGN.md names it. Markup using it is
+  // caught below.
+  .filter((sel) => !/#editor|::marker|^\.text-cd-text-tertiary$/.test(sel))
+const tertiaryClass = builtPages.filter((file) => /class="[^"]*\btext-cd-text-tertiary\b/.test(readFileSync(file, 'utf8')))
+check('no readable text is set in tertiary', tertiaryText.length === 0 && tertiaryClass.length === 0, [...tertiaryText, ...tertiaryClass].slice(0, 3).join(' | '))
 check('the type roles compile', ['.type-display', '.type-h2', '.type-h3', '.type-lead', '.type-body', '.focus-ring'].every((c) => styles.includes(c)))
 
 console.log('\nthe layout rules survive compilation')
