@@ -24,9 +24,15 @@ export interface Props {
   breadcrumb?: Crumb[]
   /** Extra JSON-LD nodes for this page alone, such as a FAQPage. Joined into the one `@graph`. */
   schemaNodes?: Record<string, unknown>[]
+  /**
+   * The photograph the first screen shows, fetched ahead of everything else.
+   * Only the homepage has one. Preloading it on every page spent 187KB at high
+   * priority on text pages that never draw it, ahead of their own CSS and font.
+   */
+  heroImage?: string
 }
 
-const { title, description, socialDescription, breadcrumb, schemaNodes = [] } = Astro.props
+const { title, description, socialDescription, breadcrumb, schemaNodes = [], heroImage } = Astro.props
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href
 const ogImage = new URL('/og-image.jpg', Astro.site).href
@@ -159,7 +165,10 @@ const schema = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    <link rel="preload" as="image" href="/photos/hero-beach.jpg" fetchpriority="high" />
+    {/* Wide screens only. On a phone the first screen is the heading and the
+        lead, and a 187KB photograph at high priority held their first paint
+        back behind it. The rig still asks for it as soon as it is parsed. */}
+    {heroImage && <link rel="preload" as="image" href={heroImage} fetchpriority="high" media="(min-width: 40rem)" />}
 
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
 
