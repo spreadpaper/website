@@ -13,7 +13,7 @@
      <ellipse class="rig-glow" cx="358" cy="234" rx="301" ry="10"/>
      <g class="rig-stand"> ... necks and feet ... </g>
      <g clip-path="url(#UNIQUE-ID)">
-       <image class="rig-photo" href="/photos/1200/hero-beach.jpg" x="0" y="0" width="716" height="200" preserveAspectRatio="xMidYMid slice"/>
+       <image class="rig-photo" href="/photos/1200/hero-beach.webp" x="0" y="0" width="716" height="200" preserveAspectRatio="xMidYMid slice"/>
        <rect class="rig-frame" x="0" y="0" width="355" height="200" rx="10"/>
        <rect class="rig-frame" x="361" y="0" width="355" height="200" rx="10"/>
      </g>
@@ -35,7 +35,7 @@
    200 by 355, a 34-inch ultrawide 474 by 203, a 14-inch MacBook Pro 181 by 117.
    True proportions are the only reason a laptop beside a monitor reads as one.
 
-   Write photo paths as /photos/NAME.jpg, never /SpreadPaper/photos/NAME.jpg. Vite
+   Write photo paths as /photos/NAME.webp, never /SpreadPaper/photos/NAME.webp. Vite
    prepends base '/SpreadPaper/' to absolute paths, so the longer form resolves to
    /SpreadPaper/SpreadPaper/ and serves the HTML fallback instead of the image. */
 /* Everything below sits in Tailwind's `components` layer, so a utility class on

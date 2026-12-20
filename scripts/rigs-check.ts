@@ -43,7 +43,7 @@ for (const file of files) {
 
     for (const [, url] of text.matchAll(/(?:href|src)="(\/photos\/[^"]+)"/g)) {
       if (allowed.has(url)) continue
-      const name = url.split('/').pop()!.replace('.jpg', '')
+      const name = url.split('/').pop()!.replace(/\.(?:jpg|webp)$/, '')
       const want = byName.get(name)
       fail(file, line, want ? `${url} should be ${want}` : `${url} is not a photograph the page uses`)
     }

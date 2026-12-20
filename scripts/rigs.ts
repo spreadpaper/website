@@ -59,15 +59,15 @@ export interface Rig {
 // already has rather than a cheaper substitute for it. The beach is the one
 // 2400px original, because the hero draws it at full shell width.
 export const PHOTOS = {
-  'hero-beach': { url: '/photos/hero-beach.jpg', caption: 'Beach at sunset' },
-  'hero-beach-night': { url: '/photos/1200/hero-beach-night.jpg', caption: 'Beach at night' },
-  'hero-day-1': { url: '/photos/1200/hero-day-1.jpg', caption: 'Sunrise on the ridge' },
+  'hero-beach': { url: '/photos/hero-beach.webp', caption: 'Beach at sunset' },
+  'hero-beach-night': { url: '/photos/1200/hero-beach-night.webp', caption: 'Beach at night' },
+  'hero-day-1': { url: '/photos/1200/hero-day-1.webp', caption: 'Sunrise on the ridge' },
   /* The one the editor canvas draws, which is the largest photograph on the
      page after the hero, so it is pinned to the original rather than the half
      size copy. Costs the Types day cycle 44KB it does not need. */
-  'hero-day-2': { url: '/photos/hero-day-2.jpg', caption: 'Midday over the peak' },
-  'hero-day-3': { url: '/photos/1200/hero-day-3.jpg', caption: 'Evening light' },
-  'hero-day-4': { url: '/photos/1200/hero-day-4.jpg', caption: 'The Milky Way' },
+  'hero-day-2': { url: '/photos/hero-day-2.webp', caption: 'Midday over the peak' },
+  'hero-day-3': { url: '/photos/1200/hero-day-3.webp', caption: 'Evening light' },
+  'hero-day-4': { url: '/photos/1200/hero-day-4.webp', caption: 'The Milky Way' },
 } satisfies Record<string, Photo>
 
 // The light each rig throws onto the desk, which is where the page gets its

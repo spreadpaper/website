@@ -165,10 +165,11 @@ const schema = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
-    {/* Wide screens only. On a phone the first screen is the heading and the
-        lead, and a 187KB photograph at high priority held their first paint
-        back behind it. The rig still asks for it as soon as it is parsed. */}
-    {heroImage && <link rel="preload" as="image" href={heroImage} fetchpriority="high" media="(min-width: 40rem)" />}
+    {/* The hero rig's photograph is the largest thing on the first screen at
+        every width, phones included now that the rig comes before the download
+        card there, so it is fetched first. Every hero rig draws the same file,
+        because display:none does not stop an SVG image from loading. */}
+    {heroImage && <link rel="preload" as="image" href={heroImage} fetchpriority="high" />}
 
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
 
