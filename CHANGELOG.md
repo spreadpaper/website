@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.1](https://github.com/spreadpaper/website/compare/v1.12.0...v1.12.1) (2026-12-20)
+
+
+### Performance Improvements
+
+* serve the wallpaper photographs as WebP ([#41](https://github.com/spreadpaper/website/issues/41)) ([04b8be0](https://github.com/spreadpaper/website/commit/04b8be056c0eff3f5e135337aa3ed4eec472b55c))
+
 ## [1.12.0](https://github.com/spreadpaper/website/compare/v1.11.0...v1.12.0) (2026-12-20)
 
 
