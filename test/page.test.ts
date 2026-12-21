@@ -207,20 +207,30 @@ console.log('\nnav menu')
 const toggle = doc.getElementById('nav-toggle')!
 const menu = doc.getElementById('nav-menu')!
 check('menu starts closed', menu.hasAttribute('hidden'))
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 toggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
-check('click opens it', !menu.hasAttribute('hidden'))
+check('click opens it', !menu.hasAttribute('hidden') && menu.hasAttribute('data-open'))
 check('aria-expanded tracks it', toggle.getAttribute('aria-expanded') === 'true')
-check('glyphs swap',
-  doc.querySelector('[data-nav-icon="open"]')!.hasAttribute('hidden') &&
-    !doc.querySelector('[data-nav-icon="close"]')!.hasAttribute('hidden'))
+// The glyphs turn in CSS off aria-expanded, so the script must leave both in place.
+check('both glyphs stay in the markup for the morph',
+  doc.querySelectorAll('#nav-toggle .nav-icon').length === 2 &&
+    !doc.querySelector('#nav-toggle [hidden]'))
 menu.querySelector('a')!.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
-check('following a link closes it', menu.hasAttribute('hidden'))
+// Closing fades first, so a link mid-fade must already be out of reach.
+check('following a link closes it', !menu.hasAttribute('data-open') && menu.inert)
+await wait(260)
+check('and hides it once the fade is over', menu.hasAttribute('hidden'))
 toggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
+check('reopening clears inert', !menu.inert && menu.hasAttribute('data-open'))
 doc.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-check('escape closes it', menu.hasAttribute('hidden'))
-check('and restores the glyphs',
-  !doc.querySelector('[data-nav-icon="open"]')!.hasAttribute('hidden') &&
-    doc.querySelector('[data-nav-icon="close"]')!.hasAttribute('hidden'))
+check('escape closes it', !menu.hasAttribute('data-open') && toggle.getAttribute('aria-expanded') === 'false')
+toggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
+doc.querySelector('main')!.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
+check('a tap on the page beside it closes it', !menu.hasAttribute('data-open'))
+toggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
+toggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))
+await wait(260)
+check('a second tap on the toggle closes it', menu.hasAttribute('hidden'))
 
 console.log('\nthe nav lists destinations')
 // Section anchors here would make every link on a text page a trip home.
