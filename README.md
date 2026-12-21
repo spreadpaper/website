@@ -66,7 +66,7 @@ That needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment
 
 ## Photography
 
-The photographs are from Unsplash under the Unsplash Licence, and are the ones the app itself ships with. Each is credited in place on the page; the full list with sources is in the app repository's `CREDITS.md`.
+The photographs are from Unsplash under the Unsplash Licence, and each is credited in place on the page. The app uses the same ones to illustrate its New Wallpaper dialog and first-run wizard, so the full list with sources is in the app repository's `CREDITS.md`. The app offers none of them as a wallpaper: you bring your own.
 
 ## Licence
 
