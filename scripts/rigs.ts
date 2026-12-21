@@ -178,51 +178,6 @@ export const RIGS: Record<string, Rig> = {
     stands: [],
     hud: { bar: { x: 175, y: 253, w: 172, h: 30, rx: 15 }, glyphs: [191, 233, 275, 317], y: 261, size: 14 },
   },
-  'thumb-pair': {
-    title: 'Gallery thumbnail, two monitors',
-    section: 'gallery cards',
-    viewBox: [230, 64],
-    image: { x: 0, y: 0, w: 230, h: 64 },
-    screens: [
-      { x: 0, y: 0, w: 114, h: 64, rx: 3 },
-      { x: 116, y: 0, w: 114, h: 64, rx: 3 },
-    ],
-    stands: [],
-  },
-  'thumb-portrait': {
-    title: 'Gallery thumbnail, a portrait beside a landscape',
-    section: 'gallery cards',
-    viewBox: [180, 114],
-    image: { x: 0, y: 0, w: 180, h: 114 },
-    screens: [
-      { x: 0, y: 0, w: 64, h: 114, rx: 3 },
-      { x: 66, y: 50, w: 114, h: 64, rx: 3 },
-    ],
-    stands: [],
-  },
-  'thumb-laptop': {
-    title: 'Gallery thumbnail, a monitor and a laptop',
-    section: 'gallery cards',
-    viewBox: [174, 70],
-    image: { x: 0, y: 0, w: 174, h: 70 },
-    screens: [
-      { x: 0, y: 0, w: 114, h: 64, rx: 3 },
-      { x: 116, y: 32, w: 58, h: 37, rx: 2 },
-    ],
-    stands: [],
-  },
-  thumb: {
-    title: 'Gallery thumbnail, three monitors',
-    section: 'gallery cards',
-    viewBox: [346, 64],
-    image: { x: 0, y: 0, w: 346, h: 64 },
-    screens: [
-      { x: 0, y: 0, w: 114, h: 64, rx: 3 },
-      { x: 116, y: 0, w: 114, h: 64, rx: 3 },
-      { x: 232, y: 0, w: 114, h: 64, rx: 3 },
-    ],
-    stands: [],
-  },
 }
 
 /**

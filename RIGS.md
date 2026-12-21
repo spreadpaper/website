@@ -29,7 +29,7 @@ This is not fussiness. A laptop beside a monitor reads as a laptop only because 
 
 ## The four things to change per instance
 
-**The clipPath id.** It must be unique on the page. Two rigs sharing an id is the one failure mode that gives no error: the second rig clips against the first one's screens and comes out wrong or blank. Name it after the section and the instance, like `rig-hero`, `rig-types-static`, `rig-gallery-2`.
+**The clipPath id.** It must be unique on the page. Two rigs sharing an id is the one failure mode that gives no error: the second rig clips against the first one's screens and comes out wrong or blank. Name it after the section and the instance, like `rig-hero`, `rig-types-static`, `rig-types-dynamic`.
 
 **The photo href.** Every photograph has one URL for the whole page, listed under Which file below. Never pick a size to suit your rig. Write it as `/photos/hero-beach.jpg`, never `/SpreadPaper/photos/...`: Vite prepends the base itself, so the longer form resolves to `/SpreadPaper/SpreadPaper/` and serves the HTML fallback instead of an image.
 
@@ -37,7 +37,7 @@ This is not fussiness. A laptop beside a monitor reads as a laptop only because 
 
 **How the photograph is framed,** but only where the default crops badly. `markup()` takes an `align`, which becomes the first half of `preserveAspectRatio` and defaults to `xMidYMid`. Reach for it when a dark or empty part of a picture lands in a screen: `xMidYMax` keeps the bottom of the photograph, `xMinYMid` its left edge, and so on.
 
-Which way a rig crops depends on whether its image box is wider or narrower than the photograph's own 4.29. A box wider than that, like `rig-trio` at 5.16 or `rig-thumb` at 5.41, shows the picture's full width and crops top and bottom, so the outermost screens show the far edges of the photograph and `align` moves the crop vertically. A narrower box crops the sides instead and shows the middle, so `align` moves it horizontally. If a screen is showing an empty corner, the quickest fix is usually a narrower rig rather than a different alignment: `rig-thumb-pair` at 3.59 and `rig-thumb-laptop` at 2.49 both keep to the centre of a picture, where `rig-thumb` reaches its edges.
+Which way a rig crops depends on whether its image box is wider or narrower than the photograph's own 4.29. A box wider than that, like `rig-trio` at 5.16, shows the picture's full width and crops top and bottom, so the outermost screens show the far edges of the photograph and `align` moves the crop vertically. A narrower box crops the sides instead and shows the middle, so `align` moves it horizontally. If a screen is showing an empty corner, the quickest fix is usually a narrower rig rather than a different alignment.
 
 **The `.rig-frame` rects.** Each one repeats the geometry of the clip rect it frames. If you move a screen, move both. They are next to each other in the markup for exactly this reason.
 
@@ -54,10 +54,6 @@ A rig fills its container's width and takes its height from its viewBox, so give
 | `rig-trio` | Three matched monitors | `0 0 1077 236` | 4.56 | the editor bezel comparison |
 | `rig-ultrawide` | One ultrawide | `0 0 474 239` | 1.98 | a single-display beat |
 | `rig-mixed` | The editor canvas | `0 0 728 403` | 1.81 | the editor canvas |
-| `rig-thumb-pair` | Gallery thumbnail, two monitors | `0 0 230 64` | 3.59 | gallery cards |
-| `rig-thumb-portrait` | Gallery thumbnail, a portrait beside a landscape | `0 0 180 114` | 1.58 | gallery cards |
-| `rig-thumb-laptop` | Gallery thumbnail, a monitor and a laptop | `0 0 174 70` | 2.49 | gallery cards |
-| `rig-thumb` | Gallery thumbnail, three monitors | `0 0 346 64` | 5.41 | gallery cards |
 
 At phone widths a rig drops screens rather than height. Swap in a rig with fewer screens: two svgs, the wide one `hidden sm:block` and the narrow one `sm:hidden`. Shortening the box instead squeezes every display into a sliver.
 
@@ -67,7 +63,7 @@ Two things about that swap. It works because every rule in `rigs.css` sits in Ta
 
 | Property | Default | What it does |
 | --- | --- | --- |
-| `--rig-bezel` | `10`, `9` on the two laptop rigs, `4` on the thumbnail | Visible frame width, in viewBox units, so it scales with the rig |
+| `--rig-bezel` | `10`, `9` on the two laptop rigs | Visible frame width, in viewBox units, so it scales with the rig |
 | `--rig-frame-color` | `#1c1c23` | Frame and laptop chin colour |
 | `--rig-stand-color` | `#191920` | Stand, foot and laptop base colour |
 | `--rig-glow-color` | `rgb(255 255 255 / 0.12)` | The light pooling on the desk under the rig |
@@ -295,80 +291,6 @@ The editor canvas rather than a desk: a 34-inch ultrawide beside a 27-inch portr
 
 Natural ratio 1.81. It carries no stands, no desk light and no drop shadow, because it is a view inside the app rather than an object on a desk. Two things to watch. The dimmed `.rig-bleed` image and the clipped one share their geometry exactly, which is what makes the bright part sit inside the dim part rather than beside it, so change the href in both. And the HUD glyphs are `@icon` tokens, which expand only inside files that `index.html` includes, so they work in a section and not in a standalone page. The four glyphs are the ones the app's editor actually shows, read off `EditorView.swift`: zoom out, zoom in, fit to canvas and flip horizontally. Pass `glyphs` to `markup()` to change them rather than editing the output. Pass position and size through the token and nothing else, because the expansion fills every path, so a `stroke` attribute riding along will wreck a glyph.
 
-### rig-thumb
-
-Three screens, no stands, no furniture. Built to survive being 92px tall on a gallery card.
-
-```html
-<svg class="rig rig-thumb" viewBox="0 0 346 64" aria-hidden="true" focusable="false">
-  <defs>
-    <clipPath id="rig-example-thumb">
-      <rect x="0" y="0" width="114" height="64" rx="3"/>
-      <rect x="116" y="0" width="114" height="64" rx="3"/>
-      <rect x="232" y="0" width="114" height="64" rx="3"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#rig-example-thumb)">
-    <image class="rig-photo" href="/photos/hero-beach.jpg" x="0" y="0" width="346" height="64" preserveAspectRatio="xMidYMid slice"/>
-    <rect class="rig-frame" x="0" y="0" width="114" height="64" rx="3"/>
-    <rect class="rig-frame" x="116" y="0" width="114" height="64" rx="3"/>
-    <rect class="rig-frame" x="232" y="0" width="114" height="64" rx="3"/>
-  </g>
-</svg>
-```
-
-Natural ratio 5.41. Three siblings draw the other arrangements a gallery of presets wants: `rig-thumb-pair` at 230 by 64, `rig-thumb-portrait` at 180 by 114, and `rig-thumb-laptop` at 174 by 70, whose lid sits lower than the monitor beside it for the same reason the full-size laptop rig's does. All four take the same thin frames and tight shadow.
-
-```html
-<svg class="rig rig-thumb-pair" viewBox="0 0 230 64" aria-hidden="true" focusable="false">
-  <defs>
-    <clipPath id="rig-example-thumb-pair">
-      <rect x="0" y="0" width="114" height="64" rx="3"/>
-      <rect x="116" y="0" width="114" height="64" rx="3"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#rig-example-thumb-pair)">
-    <image class="rig-photo" href="/photos/1200/hero-day-3.jpg" x="0" y="0" width="230" height="64" preserveAspectRatio="xMidYMid slice"/>
-    <rect class="rig-frame" x="0" y="0" width="114" height="64" rx="3"/>
-    <rect class="rig-frame" x="116" y="0" width="114" height="64" rx="3"/>
-  </g>
-</svg>
-```
-
-```html
-<svg class="rig rig-thumb-portrait" viewBox="0 0 180 114" aria-hidden="true" focusable="false">
-  <defs>
-    <clipPath id="rig-example-thumb-portrait">
-      <rect x="0" y="0" width="64" height="114" rx="3"/>
-      <rect x="66" y="50" width="114" height="64" rx="3"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#rig-example-thumb-portrait)">
-    <image class="rig-photo" href="/photos/1200/hero-day-4.jpg" x="0" y="0" width="180" height="114" preserveAspectRatio="xMidYMid slice"/>
-    <rect class="rig-frame" x="0" y="0" width="64" height="114" rx="3"/>
-    <rect class="rig-frame" x="66" y="50" width="114" height="64" rx="3"/>
-  </g>
-</svg>
-```
-
-```html
-<svg class="rig rig-thumb-laptop" viewBox="0 0 174 70" aria-hidden="true" focusable="false">
-  <defs>
-    <clipPath id="rig-example-thumb-laptop">
-      <rect x="0" y="0" width="114" height="64" rx="3"/>
-      <rect x="116" y="32" width="58" height="37" rx="2"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#rig-example-thumb-laptop)">
-    <image class="rig-photo" href="/photos/1200/hero-beach-night.jpg" x="0" y="0" width="174" height="70" preserveAspectRatio="xMidYMid slice"/>
-    <rect class="rig-frame" x="0" y="0" width="114" height="64" rx="3"/>
-    <rect class="rig-frame" x="116" y="32" width="58" height="37" rx="2"/>
-  </g>
-</svg>
-```
-
-They are the one family meant to be sized by something other than the container width, and they have different natural ratios, so give each a shared tile and let it sit at its own size inside: a rig with more screens then comes out smaller, which is what would happen on a real desk. Put the aspect on the tile and never on the rig. Each is decorative on a card whose heading already names the preset, so it takes `aria-hidden="true"` and no label, and each uses that photograph's one URL like everything else.
-
 ## Worked example: thin against thick frames
 
 The same rig twice, the photograph in the same place both times, only `--rig-bezel` different. The frames are drawn as glass so you can see the picture carrying on behind them, which is the whole argument: the ridgeline still meets across every gap.
@@ -452,11 +374,11 @@ One size per photograph, for the whole page, whatever rig is showing it.
 | Evening light | `/photos/1200/hero-day-3.webp` |
 | The Milky Way | `/photos/1200/hero-day-4.webp` |
 
-`npm run rigs:check` enforces this across every section file, along with the other four rig failures that do not show on the page. It is a rule about photographs, not about rigs, and it is the one thing here most likely to be got wrong, because choosing a size per rig feels like the careful thing to do. It is the opposite. A browser caches per URL, so a thumbnail asking for the 600px copy of a photograph the hero already fetched at 2400 does not save anything, it adds a second download of a picture the page already has. Picking sizes per rig took the page from 636KB of photographs to 1192KB, with four of the six fetched at two or three sizes each.
+`npm run rigs:check` enforces this across every section file, along with the other four rig failures that do not show on the page. It is a rule about photographs, not about rigs, and it is the one thing here most likely to be got wrong, because choosing a size per rig feels like the careful thing to do. It is the opposite. A browser caches per URL, so a small rig asking for the 600px copy of a photograph the hero already fetched at 2400 does not save anything, it adds a second download of a picture the page already has. Picking sizes per rig took the page from 636KB of photographs to 1192KB, with four of the six fetched at two or three sizes each.
 
 Changing a photograph's size is therefore all or nothing, and it is the one edit here that is worse half done. While two sections point at the old URL and one points at the new one, that picture is being fetched twice, which costs more than the migration saves for it. So change every reference to a photograph in the same pass, and check the rendered page rather than the section files, since the sections may be moving while you look.
 
-`hero-beach.jpg` is the page's one 2400px original, because the hero draws it at full shell width and it is the LCP element. Every rig showing that photograph uses the same 2400px file, thumbnails included, and none of them pays anything for it: the hero has already caused the download.
+`hero-beach.jpg` is the page's one 2400px original, because the hero draws it at full shell width and it is the LCP element. Every rig showing that photograph uses the same 2400px file, and none of them pays anything for it: the hero has already caused the download.
 
 Everything else is on the 1200px set. The tall rigs are the honest cost of that. `rig-portrait-trio` scales a panoramic photograph up to cover a tall union of screens, so it asks for roughly 3.8 times its own rendered width in device pixels, which on a Retina display is more than 1200 gives. It is a below-the-fold illustration inside drawn monitors, mid-crossfade much of the time, and 648KB is worth more to this page than the difference. If that ever stops being true, the right fix is a cropped derivative rather than the full-width original: the tall rigs show about half the width of each picture, so a pre-cropped file would be sharper than the 2400px original at a quarter of its weight.
 
