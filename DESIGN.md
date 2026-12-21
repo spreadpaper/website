@@ -59,11 +59,12 @@ Every section is `<section class="cd-section"><div class="cd-shell">`. Inside th
 
 1. nav: sticky, 56px tall, `bg-cd-bg/80 backdrop-blur-md border-b border-cd-border`. Wordmark left, three links and one small primary button right. No logo lockup invention.
 2. hero: a composed header across the full twelve, then the rig full width beneath it. The h1 takes columns 1 to 7. The lead, the two buttons and the licence line take columns 8 to 12, top aligned with the h1. Nothing is beside nothing. The rig then runs the full width of the shell, bleeding to the viewport edge below `sm`. A wide subject deserves a wide visual, so the hero visual stays full width; what changes is that it is now tall enough to be the thing you see. Below `lg`, where the header stacks, the rig comes before the download card: eyebrow, h1, lead, switch, rig, card. A phone cannot install a Mac app, so its first screen goes to the claim, and the card follows the proof. This is a CSS `order` change with `.hero-top` set to `display: contents`, never a second copy of the card, which would double its links.
-3. types: dark band, `bg-cd-canvas`. The header takes the left six columns and a vertical tablist of the three kinds takes the right five, which is what fills the half that used to be air: a control, not decoration. Below it one panel at a time, the rig in seven columns and the kind's copy in four starting at column nine, so the right hand rail runs unbroken from the tabs down into the panel. Without JavaScript the three panels render as a stacked list and nothing is hidden.
-4. editor: `bg-cd-bg`. Two-column header across the full twelve, then the editor rig in columns 1 to 7 with the three sub-features stacked in columns 9 to 12 beside it. The bezel comparison follows as its own full-width row, text in columns 1 to 4 and the two rigs in 6 to 12.
-5. gallery: `bg-cd-bg-secondary`. Two-column header, then four preset cards, three columns each at `lg` and six at `sm`. Four cards filling the row is the gallery window; one large card with a thin rail of text beside it was the old mistake.
-6. download: `bg-cd-canvas`, the quietest section on the page. Header and buttons in columns 1 to 6, the requirements `<dl>` in 8 to 12. The first-launch instructions are a separate full-width row below, not a tail on the left column, or they leave a 900px void under the `<dl>`.
-7. footer: hairline top border, three short columns, photo credits live here.
+3. app: `bg-cd-bg-secondary`, straight after the hero. Two-column header, then a real screenshot of the editor across the full twelve. It is the one place on the page a visitor sees the app as it is, before the drawn rigs and the editor bench explain it, so it is a capture from the app repository's `.github/assets`, never a mockup. Its job differs from the editor section's: this one shows the app, that one shows placement.
+4. types: dark band, `bg-cd-canvas`. The header takes the left six columns and a vertical tablist of the three kinds takes the right five, which is what fills the half that used to be air: a control, not decoration. Below it one panel at a time, the rig in seven columns and the kind's copy in four starting at column nine, so the right hand rail runs unbroken from the tabs down into the panel. Without JavaScript the three panels render as a stacked list and nothing is hidden.
+5. editor: `bg-cd-bg`. Two-column header across the full twelve, then the editor rig in columns 1 to 7 with the three sub-features stacked in columns 9 to 12 beside it. The bezel comparison follows as its own full-width row, text in columns 1 to 4 and the two rigs in 6 to 12.
+6. gallery: `bg-cd-bg-secondary`. Two-column header, then the real gallery window across the full twelve. It replaced four drawn preset cards in December 2026: a drawing of the gallery next to a download button is a promise, and the screenshot is the thing itself.
+7. download: `bg-cd-canvas`, the quietest section on the page. Header and buttons in columns 1 to 6, the requirements `<dl>` in 8 to 12. The first-launch instructions are a separate full-width row below, not a tail on the left column, or they leave a 900px void under the `<dl>`.
+8. footer: hairline top border, three short columns, photo credits live here.
 
 Section backgrounds alternate `bg-cd-bg` and `bg-cd-canvas` or `bg-cd-bg-secondary`. Never two identical backgrounds adjacent, and the seam between two sections stays a hard edge: no gradient bleeding one section into the next.
 
@@ -105,7 +106,7 @@ The rest of the composition law does not apply, with one exception that turns ou
 
 ## The rig
 
-A rig is one photograph shown across a drawn set of monitors. It replaced the bare `.spread` band everywhere on the page, gallery thumbnails included: there the rig simply loses its stand, its foot and its light, which is `rig-thumb`. `.spread` is gone from `src/styles/style.css` and nothing should reintroduce it.
+A rig is one photograph shown across a drawn set of monitors. It replaced the bare `.spread` band everywhere on the page. The gallery used to draw its preset cards with small stand-less rigs; those went when the section took the real gallery screenshot. `.spread` is gone from `src/styles/style.css` and nothing should reintroduce it.
 
 One thing the geometry cannot decide for you, found by looking at the hero rather than at the markup. A screen low and to one side of a rig samples the low, far corner of the photograph, and if that corner is much darker than the rest, the screen reads as a different picture even though the drawing is correct. The hero's laptop did exactly this against a sunset whose bottom left is near black foliage, directly under an h1 claiming one photograph across every monitor. So when a rig mixes screen heights, either put the smaller screen on a riser so it shares the others' vertical band, or choose a photograph with an even horizon. Check it by looking, because the markup will be innocent.
 
@@ -149,7 +150,7 @@ A monitor stand adds about 6 inches under the screen and a foot about 9 inches a
 | types, Dynamic | 27-inch portrait, 27-inch landscape, 27-inch portrait | The tallest rig, which is what this row needs since its text carries a schedule list |
 | editor, canvas | A 34-inch ultrawide beside a 27-inch portrait | Matches the copy, and the mixed pair is what the editor is for |
 | editor, bezels | Three 27-inch monitors, once at a 1-inch gap and once at a 3-inch gap | The comparison is the gap, so nothing else may change between them |
-| gallery | `rig-thumb`, three screens with no stand and no light | A stand at 64px tall is a smudge, but one primitive beats two |
+| app, gallery | No rig: a real screenshot of the app | A picture of the app, not of a desk |
 | download | No visual at all | The quietest section stays quiet |
 
 Photo paths are `/photos/NAME.jpg`, without the prefix. Vite rewrites them to `/SpreadPaper/photos/...` before the browser sees anything, verified by reading the rendered dev output. Do not test this by requesting URLs from the server: that measures what resolves, not what Vite writes into the HTML, and I got it backwards once by doing exactly that. Curl the rendered page and look at the `src` values.
@@ -165,7 +166,7 @@ The page was almost monochrome and read as cold. More colour, placed where it me
 - `text-cd-accent` (#5e5ce6) is the general accent: primary buttons, links, focus rings, and one word of the h1.
 - `text-cd-dynamic` (#f5a524) appears only where the Dynamic kind is the subject. Nowhere else, ever.
 - `text-cd-appearance` (#7c7cff) appears only where the Light and Dark kind is the subject. Nowhere else.
-- `text-cd-success` marks the preset that is currently applied, in the gallery, and nowhere else.
+- `text-cd-success` is kept for the app's own meaning, the preset that is currently applied, and is not used on the page now that the gallery is a screenshot.
 - Body copy is `text-cd-text-secondary`, never `text-cd-text-tertiary` for anything a person must read.
 
 Where colour is now allowed that it was not before:
@@ -173,7 +174,7 @@ Where colour is now allowed that it was not before:
 1. One word of the h1 takes the accent. At 96px extrabold it clears the 3:1 bar that large text is held to, with room to spare.
 2. The primary button fills with a vertical gradient from #5e5ce6 at the top to #4a48c9 at the bottom. White on the light end measures 5.06:1 and on the dark end 6.86:1, so the label clears AA across the whole run. Do not extend the gradient up towards #7c7cff: white on that is 3.40:1, which fails at button size. The old hover colour #6d6bf0 fails too, at 4.19:1, so hover darkens the gradient rather than lightening it: #5452d4 to #403ead, which puts white at 5.94:1 and 8.36:1.
 3. Each rig casts light onto the desk beneath it, as a soft ellipse in the section's own tint: neutral white at 12 per cent for the hero and Static, periwinkle at 14 per cent for Light and Dark, amber at 14 per cent for Dynamic, accent at 12 per cent for the editor. In the types section the light follows the selected kind, so switching tabs changes the temperature of the whole panel rather than recolouring three small marks. That is also how Static gets light without getting a tint it is not entitled to.
-4. The three kind markers in the types section take their own tint, on the icon and the label together, and the same three glyphs and tints mark the gallery card badges.
+4. The three kind markers in the types section take their own tint, on the icon and the label together, the same three glyphs and tints the app's gallery badges carry.
 5. The download section sits on a low wash of accent over `cd-canvas`, 8 to 12 per cent, anchored behind the buttons and falling off to nothing, so the closing section reads as an arrival rather than as the quietest thing on the page.
 6. One word of the download h2 takes the accent, as one word of the h1 does. Two tinted words on a page, one at the top and one at the bottom, is a pattern. A third would be a habit.
 7. A 2px rule at the top of the footer runs indigo to periwinkle to amber, the one place all three kind tints sit together without either claiming to be about its own kind.
@@ -197,7 +198,7 @@ Both kind tints clear AA for normal text, so amber and periwinkle are safe where
 
 The app draws its icons with PhosphorSwift, so the site draws the same set at the same regular weight and the two speak one icon language. Write `<!--@icon name class="..."-->` and the build inlines the real SVG from the package source: about 8KB of markup for the glyphs actually used, against 144KB of woff2 plus a 76KB stylesheet for the 1,512 that are not. An unknown name fails the build. Every icon is `aria-hidden` and sits beside a real text label, never alone as the only name for a thing.
 
-An icon earns its place in exactly two situations, and the list is closed. It marks an affordance, something a person touches, where the glyph does work the word alone does not. Or it names one of the three wallpaper kinds, which recur across the types tablist and the gallery badges: that mark is learned once and read twice, and it is the same glyph the app uses for the same thing.
+An icon earns its place in exactly two situations, and the list is closed. It marks an affordance, something a person touches, where the glyph does work the word alone does not. Or it names one of the three wallpaper kinds, which the types tablist marks with the same glyph the app uses for the same thing.
 
 - The three kinds: image for Static, circle-half for Light and Dark, clock-clockwise for Dynamic, always in that kind's tint.
 - The editor rig's floating control bar, as the app shows it: magnifying-glass-plus, arrows-out, flip-horizontal.
@@ -205,7 +206,7 @@ An icon earns its place in exactly two situations, and the list is closed. It ma
 
 Nowhere else, and never beside an `h2` or an `h3`. An icon next to every heading is its own cliche and it is banned below. If you find yourself reaching for a glyph to fill a space, the space is the problem.
 
-The check on the copy button stays in the button's own text colour. Success green does one job on this page, marking the applied preset in the gallery, and a second use makes it a generic "good" colour rather than a specific meaning.
+The check on the copy button stays in the button's own text colour. Success green means the applied preset, as it does in the app, and any other use makes it a generic "good" colour rather than a specific meaning.
 
 ## Surfaces, borders, shadows
 
@@ -231,7 +232,7 @@ The root carries `touch-action: manipulation`, so two quick taps never zoom the 
 
 Interactivity is rationed to one idea, and the ration is the point. The bezel slider in the editor section is the centrepiece: dragging it widens the frames while the photograph stays put, so the hidden strip grows and the ridgeline still meets on the far side. It earns its place because it is the one thing on this page genuinely better understood by touching it than by reading about it, which two static pictures side by side had proved.
 
-Everything else is deliberately smaller. The types tabs switch a panel, which is navigation rather than a demonstration. The Dynamic loop starts from the reader's real wall clock, as the app's own hero does, so it opens on the photograph that matches their hour instead of an arbitrary one. The gallery cards lighten their border on hover, because the app's cards respond and a card that looks clickable and does nothing is worse than one that plainly does not.
+Everything else is deliberately smaller. The types tabs switch a panel, which is navigation rather than a demonstration. The Dynamic loop starts from the reader's real wall clock, as the app's own hero does, so it opens on the photograph that matches their hour instead of an arbitrary one.
 
 Two things were proposed and ruled out, for the same reason. A second slider for the Dynamic schedule, and filter chips that really filter in the gallery. Both are good ideas in isolation and both steal the bezel slider's moment, because a page with three interactive toys has no centrepiece, only demos. When something new wants to be interactive, the question is not whether it would work; it is whether it is better than the slider, and if it is not, it stays still.
 
@@ -241,7 +242,7 @@ Every interactive element gets `focus-visible:outline-2 focus-visible:outline-of
 
 Two traps go with this, both found the hard way. Converting is a replacement, never an addition: `outline-none` compiles in Tailwind 4 to `outline-style: none` and wins on source order over `outline-2`, so leaving it in place beside the new utilities silently deletes every focus state on the page while the markup still looks correct. And the old ring recipe was not merely ugly, it was broken for keyboard users in Windows forced-colors mode, because `ring-*` renders as a box-shadow and box-shadow is not painted there, so `outline-none` plus a ring left those users with no focus indicator at all. A real outline needs no suppression, which is why the problem cannot recur. Keep `outline-offset-2` everywhere: at 3.6:1 the accent clears the 3:1 focus bar without much room, so the offset is a contrast mechanism and not decoration. Tap targets 44px. Where a control is deliberately compact for a mouse, the footer links and the help page's done button, a `@media (pointer: coarse)` rule gives it 44px under a finger and leaves the desktop look alone. The page must work at 375px with a 20px gutter, which `.cd-section` already gives; nothing may scroll the body sideways. One `<h1>`, landmarks for `nav`, `main`, `footer`, and section headings in document order.
 
-Every rig carries `role="img"` and an `aria-label` describing the setup and the photograph on it, since the `<svg>` replaces what used to be an `<img alt>`. Decorative gallery thumbnails keep `alt=""`.
+Every rig carries `role="img"` and an `aria-label` describing the setup and the photograph on it, since the `<svg>` replaces what used to be an `<img alt>`. The app screenshots carry an `alt` that says what the window shows, because they are content, not decoration.
 
 ## Browser support, checked rather than assumed
 

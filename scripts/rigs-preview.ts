@@ -72,18 +72,6 @@ const parts = [
   one('mixed', { id: 'pv-mixed', photos: [`${P}/hero-day-2.jpg`], label: 'The editor canvas: an ultrawide beside a portrait monitor, the photograph reaching past both.' },
     'The editor canvas. The HUD glyphs are @icon tokens, which only expand inside files index.html includes, so they are blank here and correct in a section.', '40rem'),
 
-  one('thumb', { id: 'pv-thumb', photos: ['/photos/hero-beach.webp'] },
-    'Shown at 92px tall, the size it has to survive.', '520px'),
-
-  block(
-    'The other gallery thumbnails',
-    'Three arrangements beside the plain trio, each at its own size inside a shared tile rather than stretched to fill one.',
-    ['thumb-pair', 'thumb-portrait', 'thumb-laptop']
-      .map((n, i) => markup(n, { id: `pv-${n}`, photos: [`${P}/hero-day-${i + 2}.jpg`], indent: '      ' }))
-      .join('\n    </div><div style="max-width: 520px; margin-top: 1.5rem">'),
-    '520px'
-  ),
-
   block(
     'Thin against thick frames',
     'The same rig twice, one at --rig-bezel 4 and one at 26. The photograph does not move: the frames eat further into it and the ridgeline still lines up across the gap.',
@@ -134,7 +122,6 @@ writeFileSync(
   section { padding-block: 3rem; border-top: 1px solid #2a2a32; }
   h2 { font-size: 1.05rem; font-weight: 600; color: #e8e8ed; }
   p { margin-top: .4rem; margin-bottom: 1.75rem; color: #9e9eaa; font-size: .9rem; max-width: 62ch; }
-  .rig-thumb { height: 92px; width: auto; }
 </style>
 </head>
 <body>

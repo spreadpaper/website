@@ -1,0 +1,45 @@
+---
+// The app itself, as it runs. Every other picture on the page is drawn; this is
+// the one a visitor can hold the download against. The capture comes from the
+// app repository's .github/assets, cropped to the window by its alpha channel.
+const alt = "The SpreadPaper editor with a Mac's built-in display and an external Dell monitor. A beach photograph lies across both displays at their real sizes, the parts that fall outside them dimmed, and the inspector on the right holds the Light and Dark images, zoom, mirroring and bezel widths."
+---
+
+<section id="app" class="cd-section bg-cd-bg-secondary" aria-labelledby="app-title">
+  <style>
+    /* The window keeps its own hairline and rounded corners from the capture, so the
+       figure adds neither: a frame around a frame is the thing DESIGN.md bans. */
+    #app .app-shot {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+
+  <div class="cd-shell">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-6">
+      <div class="col-span-12 lg:col-span-6" data-reveal>
+        <p class="cd-eyebrow">The app</p>
+        <h2 id="app-title" class="mt-4 type-h2">See the cut before it reaches your screens</h2>
+      </div>
+      <div class="col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end" data-reveal>
+        <p class="type-lead">Drop a photograph in and SpreadPaper lays it across your displays at their real sizes, in the order they stand on your desk. Whatever falls outside a screen is dimmed, so you can move and zoom the picture until the part you care about lands where you want it, and only then apply it.</p>
+      </div>
+    </div>
+
+    <figure class="mt-16" data-reveal>
+      <img
+        class="app-shot"
+        src="/app/editor-light-dark.webp"
+        srcset="/app/editor-light-dark-800.webp 800w, /app/editor-light-dark.webp 1450w"
+        sizes="(min-width: 76rem) 76rem, 100vw"
+        width="1450"
+        height="1051"
+        loading="lazy"
+        decoding="async"
+        alt={alt}
+      />
+      <figcaption class="mt-4 text-sm text-cd-text-secondary">SpreadPaper 1.10 on macOS, setting up a Light &amp; Dark wallpaper for a Mac's built-in display and a 27-inch monitor.</figcaption>
+    </figure>
+  </div>
+</section>
