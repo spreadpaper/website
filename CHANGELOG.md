@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.2](https://github.com/spreadpaper/website/compare/v1.14.1...v1.14.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* drop the 16-image Dynamic limit from the site copy ([#49](https://github.com/spreadpaper/website/issues/49)) ([3d27210](https://github.com/spreadpaper/website/commit/3d2721092f3d342b862183ac62fe5e7bbb7f9658))
+* send the hero download button to the install steps ([#50](https://github.com/spreadpaper/website/issues/50)) ([691f42f](https://github.com/spreadpaper/website/commit/691f42f569b7018ccc88b5af02200ef1e2ae755b))
+
 ## [1.14.1](https://github.com/spreadpaper/website/compare/v1.14.0...v1.14.1) (2026-12-21)
 
 
