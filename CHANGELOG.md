@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0](https://github.com/spreadpaper/website/compare/v1.13.0...v1.14.0) (2026-12-21)
+
+
+### Features
+
+* animate the phone menu and stop double-tap zoom ([#45](https://github.com/spreadpaper/website/issues/45)) ([9273e0e](https://github.com/spreadpaper/website/commit/9273e0ed90ec221801502608a46eb43c6b7788fc))
+
 ## [1.13.0](https://github.com/spreadpaper/website/compare/v1.12.1...v1.13.0) (2026-12-21)
 
 
