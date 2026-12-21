@@ -120,9 +120,16 @@
   }
 }
 
+/* `manipulation` keeps panning and pinch-zoom and drops double-tap-to-zoom,
+   so two quick taps on the menu or a tab no longer blow the page up. Never
+   `user-scalable=no` in the viewport tag: that would take pinch-zoom away from
+   anyone who needs the text larger. touch-action is not inherited, but a
+   gesture is allowed only where every ancestor up to the viewport allows it,
+   so the root covers the page. */
 html {
   background-color: var(--color-cd-bg);
   color-scheme: dark;
+  touch-action: manipulation;
 }
 
 body {

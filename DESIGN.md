@@ -225,7 +225,9 @@ Everything in `Prose.astro` is unlayered too, which is the same trap one level d
 
 ## Motion
 
-Opacity and small translate only, 150ms to 250ms, `ease-out`. The only looping animations on the page are the photograph crossfades inside the types rigs. Scroll reveal is a fade with a 12px rise, once, never staggered by more than 60ms. No parallax, no scroll-jacking, no counters, no marquees, no hover lift on cards. Nothing in a rig moves except the photograph behind the screens: the hardware is furniture and furniture does not animate. Under `prefers-reduced-motion` every one of these is absent rather than faster, and new motion goes inside a class the existing rules already reach.
+Opacity and small translate only, 150ms to 250ms, `ease-out`. The only looping animations on the page are the photograph crossfades inside the types rigs. Scroll reveal is a fade with a 12px rise, once, never staggered by more than 60ms. No parallax, no scroll-jacking, no counters, no marquees, no hover lift on cards. Nothing in a rig moves except the photograph behind the screens: the hardware is furniture and furniture does not animate. The phone menu is the one place motion follows a tap: the panel drops 8px out of the bar over a dimmed page, its rows follow 30ms apart, and the three bars turn into the cross, which is the only rotation on the site. Under `prefers-reduced-motion` every one of these is absent rather than faster, and new motion goes inside a class the existing rules already reach.
+
+The root carries `touch-action: manipulation`, so two quick taps never zoom the page while pinch-zoom stays. Never add `user-scalable=no` or `maximum-scale` to the viewport tag.
 
 Interactivity is rationed to one idea, and the ration is the point. The bezel slider in the editor section is the centrepiece: dragging it widens the frames while the photograph stays put, so the hidden strip grows and the ridgeline still meets on the far side. It earns its place because it is the one thing on this page genuinely better understood by touching it than by reading about it, which two static pictures side by side had proved.
 

@@ -2,35 +2,58 @@ import { setupAnalytics } from './analytics'
 import { setupEditorBench } from './bench'
 
 /**
- * Wires the small-width nav menu to its toggle, keeping `aria-expanded` and
- * the icon pair in step. Escape closes it and hands focus back.
+ * Wires the small-width nav menu to its toggle, keeping `aria-expanded` in
+ * step. Escape and a tap anywhere outside the bar close it.
  *
- * Visibility moves through `toggleAttribute` rather than the `hidden`
- * property, which SVG elements do not carry, so the glyphs swap.
+ * The panel animates in Nav.astro. Opening unhides it, forces a layout so
+ * the closed state is on screen, then sets `data-open` to run the transition
+ * from there. Closing drops `data-open`, makes the panel inert at once so a
+ * fading link cannot be tapped, and hides it once the fade is over.
  */
 function setupMobileMenu() {
+  const nav = document.getElementById('site-nav')
   const toggle = document.getElementById('nav-toggle')
   const menu = document.getElementById('nav-menu')
-  if (!toggle || !menu) return
+  if (!nav || !toggle || !menu) return
 
-  const openIcon = toggle.querySelector('[data-nav-icon="open"]')
-  const closeIcon = toggle.querySelector('[data-nav-icon="close"]')
+  // Longest closing transition in Nav.astro, with room to spare.
+  const CLOSE_MS = 200
+  let open = false
+  let hideTimer: number | undefined
 
-  const setOpen = (open: boolean) => {
-    menu.toggleAttribute('hidden', !open)
+  const setOpen = (next: boolean) => {
+    if (next === open) return
+    open = next
     toggle.setAttribute('aria-expanded', String(open))
-    if (openIcon) openIcon.toggleAttribute('hidden', open)
-    if (closeIcon) closeIcon.toggleAttribute('hidden', !open)
+    window.clearTimeout(hideTimer)
+
+    if (open) {
+      menu.inert = false
+      menu.removeAttribute('hidden')
+      void menu.offsetHeight
+      menu.setAttribute('data-open', '')
+    } else {
+      menu.inert = true
+      menu.removeAttribute('data-open')
+      hideTimer = window.setTimeout(() => menu.setAttribute('hidden', ''), CLOSE_MS)
+    }
   }
 
-  toggle.addEventListener('click', () => setOpen(menu.hasAttribute('hidden')))
+  toggle.addEventListener('click', () => setOpen(!open))
 
+  // A tap on the panel itself, rather than on its list, is a tap on the dimmed
+  // page below it, which Nav.astro draws as the panel's ::after.
   menu.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a')) setOpen(false)
+    if (event.target === menu || (event.target as Element).closest('a')) setOpen(false)
+  })
+
+  // The panel lies over the page, so a tap anywhere off the bar means done.
+  document.addEventListener('click', (event) => {
+    if (open && !nav.contains(event.target as Node)) setOpen(false)
   })
 
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || menu.hasAttribute('hidden')) return
+    if (event.key !== 'Escape' || !open) return
     setOpen(false)
     toggle.focus()
   })
