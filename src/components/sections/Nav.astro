@@ -102,8 +102,8 @@ const links = [
      under it jumps. It slides 8px out of the bar and its rows follow 30ms
      apart, which reads as one motion from the bar rather than six. Closing
      is quicker and all at once: on the way out the eye is already elsewhere.
-     main.ts sets data-open a frame after unhiding, so there is a start
-     state to move from, and hides the panel again once this has run. */
+     main.ts forces a layout between unhiding and setting data-open, so the
+     closed state is there to move from, and hides the panel once this ran. */
   #nav-menu {
     opacity: 0;
     transform: translateY(-8px);
