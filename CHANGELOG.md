@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.1](https://github.com/spreadpaper/website/compare/v1.14.0...v1.14.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* stop claiming the app ships with photographs ([#47](https://github.com/spreadpaper/website/issues/47)) ([872859a](https://github.com/spreadpaper/website/commit/872859aa440c6e651a4931980f3dba86f29ac153))
+
 ## [1.14.0](https://github.com/spreadpaper/website/compare/v1.13.0...v1.14.0) (2026-12-21)
 
 
