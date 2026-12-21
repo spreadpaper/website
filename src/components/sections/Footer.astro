@@ -88,10 +88,12 @@ const columns = [
 
 // Mac app directories that list SpreadPaper for free in return for their
 // badge. Home page only: a badge row on every page reads as a link scheme.
+// A directory we would rather not vouch for to search engines gets nofollow.
 const { listings = false } = Astro.props as { listings?: boolean }
 const directories = [
   { href: 'https://macpip.com/apps/spreadpaper?ref=badge', src: 'https://macpip.com/badge/spreadpaper.svg', alt: 'Listed on MacPip', width: 204, height: 58 },
   { href: 'https://www.trymacapps.com', src: 'https://www.trymacapps.com/badge-dark.png', alt: 'Featured on TryMacApps', width: 174, height: 58 },
+  { href: 'https://favtray.com/mac-apps/app/view#spreadpaper', src: 'https://favtray.com/badges/dockyard-listed-dark.svg', alt: 'Listed on Dockyard', width: 200, height: 54, rel: 'nofollow noopener noreferrer' },
 ]
 
 // Taken from the build rather than typed, so a year never has to be a commit.
@@ -320,7 +322,7 @@ const year = new Date().getFullYear()
         <ul class="mt-4 flex flex-wrap items-center gap-4">
           {directories.map((directory) => (
             <li>
-              <a class="block opacity-80 transition-opacity hover:opacity-100 focus-ring" href={directory.href} target="_blank" rel="noopener">
+              <a class="block opacity-80 transition-opacity hover:opacity-100 focus-ring" href={directory.href} target="_blank" rel={directory.rel ?? 'noopener'}>
                 <img src={directory.src} alt={directory.alt} width={directory.width} height={directory.height} loading="lazy" decoding="async" />
               </a>
             </li>
