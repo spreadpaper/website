@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.0](https://github.com/spreadpaper/website/compare/v1.14.2...v1.15.0) (2026-12-21)
+
+
+### Features
+
+* show the real app on the homepage ([#52](https://github.com/spreadpaper/website/issues/52)) ([ea649fb](https://github.com/spreadpaper/website/commit/ea649fb3253de713079fa7d3c8c6f942d8987262))
+
 ## [1.14.2](https://github.com/spreadpaper/website/compare/v1.14.1...v1.14.2) (2026-12-21)
 
 
