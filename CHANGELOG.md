@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.0](https://github.com/spreadpaper/website/compare/v1.15.0...v1.16.0) (2026-12-22)
+
+
+### Features
+
+* show the bezel comparison first and shorten the way to a running app ([#54](https://github.com/spreadpaper/website/issues/54)) ([9cadba9](https://github.com/spreadpaper/website/commit/9cadba99d0c44f2e936e8dc19872331ae3267e25))
+
 ## [1.15.0](https://github.com/spreadpaper/website/compare/v1.14.2...v1.15.0) (2026-12-21)
 
 
