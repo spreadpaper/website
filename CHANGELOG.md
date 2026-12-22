@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.1](https://github.com/spreadpaper/website/compare/v1.16.0...v1.16.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* quote the 4 MB download and drop the note about its old size ([#56](https://github.com/spreadpaper/website/issues/56)) ([6f3fbda](https://github.com/spreadpaper/website/commit/6f3fbdae38ca9b88287aeca0c64ffa90625d382b))
+
 ## [1.16.0](https://github.com/spreadpaper/website/compare/v1.15.0...v1.16.0) (2026-12-22)
 
 
