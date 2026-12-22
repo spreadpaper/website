@@ -132,6 +132,13 @@ const thumbOnLoad = doc.querySelector<HTMLElement>('[data-seg-thumb]')!.style.wi
 const panels0 = panelsBefore
 
 console.log('\nbezel slider')
+// The point of the pair is one seam cut two ways: same photograph, same frames.
+const seams = [...doc.querySelectorAll('#bezels .bz-rig')]
+check('the seam is drawn twice, without and with', seams.length === 2 && !rig.contains(seams[0]) && rig.contains(seams[1]))
+check('both seams draw the same photograph in the same place',
+  new Set(seams.map((seam) => [...seam.querySelectorAll('image')].map((i) => ['href', 'x', 'y', 'width'].map((a) => i.getAttribute(a)).join()).join())).size === 1)
+check('the slider opens where the ridge meets', slider.value === '90')
+check('and starts from no compensation at all', slider.min === '0')
 const startValue = slider.value
 check('control is revealed', !control.hasAttribute('hidden'))
 check('property matches the slider on load', rig.style.getPropertyValue(slider.dataset.bezelProp!) === startValue,
@@ -551,6 +558,11 @@ const fact = (term: string) => cardFacts.find((row) => row[0] === term)?.[1] ?? 
 check('the version is a version, read from the release at build time', /^\d+\.\d+\.\d+$/.test(fact('Version')), fact('Version'))
 check('the size is megabytes, not bytes', /^\d+ MB$/.test(fact('Download')), fact('Download'))
 check('it names the macOS it needs', fact('Requires').includes('macOS'), fact('Requires'))
+check('the card has one filled button', doc.querySelectorAll('#hero .hero-card .cd-button').length === 1)
+check('Homebrew is one tap from it', doc.querySelector('#hero .hero-card a[href="#homebrew"]') !== null && doc.getElementById('homebrew') !== null)
+check('the star is still there, as a link', doc.querySelector('#hero .hero-star [data-stars]') !== null)
+check('and the way past the macOS warning is on the page',
+  doc.querySelectorAll('#download .dl-steps li').length === 3 && doc.getElementById('download')!.textContent!.includes(COMMAND))
 check('and the licence', fact('Licence') === 'MIT', fact('Licence'))
 
 console.log('\nthe editor bench')

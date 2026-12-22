@@ -245,7 +245,8 @@ const links = [
         <span class="sr-only">people have starred SpreadPaper on GitHub</span>
       </a>
 
-      <a href={anchor("download")} class="cd-button cd-button-primary hidden cd-button-sm md:inline-flex"><Icon name="download-simple" class="h-4 w-4" />Download</a>
+      <!-- The hero has the filled Download on the homepage, and one is enough. -->
+      <a href={anchor("download")} class:list={['cd-button hidden cd-button-sm md:inline-flex', isHome ? 'cd-button-secondary' : 'cd-button-primary']}><Icon name="download-simple" class="h-4 w-4" />Download</a>
 
       <button type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-cd-text transition-colors duration-150 ease-out hover:bg-cd-bg-secondary focus-ring md:hidden">
         <span class="relative h-5 w-5" aria-hidden="true">

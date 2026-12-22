@@ -1,14 +1,22 @@
 <!-- Bezel compensation: the one idea on the page that is better dragged than read. -->
 <section id="bezels" class="cd-section bg-cd-canvas" aria-labelledby="bezels-title">
   <style>
-    /* The slider hands over a width in points, the rig wants viewBox units, and the
-       conversion lives here: a 27-inch display is 2560 points across the 355 units the
-       generator draws it at, which puts one point at 0.139 of a unit. Recompute this if
-       `SCREEN.monitor27` in scripts/rigs.ts ever changes. The frame grows into the screen
-       it sits on, which is the whole idea, since the photograph behind it never moves. */
-    #bezels .ed-bezel { --ed-bezel: 60; }
-    #bezels .ed-bezel .rig { --rig-bezel: calc(var(--ed-bezel) * 0.139); }
-    #bezels .ed-bezel .rig-frame { transition: stroke-width 120ms ease-out; }
+    /* One seam between two 27-inch monitors, close up. The hardware never moves; what
+       moves is the slice of the photograph each screen shows. The slider hands over a
+       compensation in points and the rig wants viewBox units: a 27-inch display is 2560
+       points across the 355 units the generator draws it at, so one point is 0.139 of a
+       unit. Recompute this if `SCREEN.monitor27` in scripts/rigs.ts ever changes. From
+       glass to glass this seam is 25 units, two 9.5 frames and a 6 unit gap, which is 90
+       points a side. At 90 the picture is whole. At 0 the screens are cut as if they
+       touched, which is what the first rig shows. */
+    #bezels .bz-rig { overflow: hidden; filter: none; --rig-bezel: 9.5; --ed-bezel: 0; --bz-shift: calc((90 - var(--ed-bezel)) * 0.139px); }
+    #bezels #bezel-rig { --ed-bezel: 90; }
+    #bezels #bezel-rig .bz-rig { --ed-bezel: inherit; }
+    #bezels .bz-left { transform: translateX(calc(var(--bz-shift) * -1)); }
+    #bezels .bz-right { transform: translateX(var(--bz-shift)); }
+
+    /* Follows the ridge under the frames, so the eye has a line to check. */
+    #bezels .bz-line { fill: none; stroke: var(--color-cd-text); stroke-width: 0.8; }
 
     /* The control does nothing without the script that binds it, so it ships hidden and the
        script unhides it. The rule has to be restated: a display utility on the same element
@@ -19,8 +27,7 @@
       appearance: none;
       -webkit-appearance: none;
       width: 100%;
-      max-width: 26rem;
-      height: 2.75rem;
+            height: 2.75rem;
       background: transparent;
       border-radius: 6px;
     }
@@ -57,10 +64,6 @@
       border-radius: 999px;
       background: var(--color-cd-accent);
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      #bezels .ed-bezel .rig-frame { transition: none; }
-    }
   </style>
 
   <div class="cd-shell">
@@ -70,64 +73,73 @@
         <h2 id="bezels-title" class="mt-4 type-h2">The picture carries on behind the monitor bezels</h2>
       </div>
       <div class="col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end" data-reveal>
-        <p class="type-lead">Monitor bezels sit in the middle of a spread photograph. SpreadPaper pushes the displays apart by the width of the bezel between them, so a ridge meets on the far side instead of jumping. Give every display the same width, or each one its own, and monitors of different sizes and resolutions still line up.</p>
+        <p class="type-lead">Cut a photograph where one screen ends and the next begins, and whatever crosses the gap comes out too high or too low. SpreadPaper leaves out the strip your frames cover, so a ridge lands where your eye expects it. Give every display the same width or each one its own, and monitors of different sizes still line up. <a class="cd-inline-link focus-ring" href="/guides/bezel-compensation/">How it works</a></p>
       </div>
     </div>
 
-    <figure class="mt-16" data-reveal>
-      <div class="ed-bezel" id="bezel-rig">
-        <svg class="rig rig-trio rig-glass hidden sm:block" style="--rig-glow-color: rgb(94 92 230 / 0.10)" viewBox="0 0 1077 236" role="img" aria-label="One alpine ridge at sunrise carried across three matched monitors, the frames drawn as glass so the picture can be seen carrying on behind them." focusable="false">
-          <defs>
-            <clipPath id="rig-editor-bezel-three">
-              <rect x="0" y="0" width="355" height="200" rx="10"/>
-              <rect x="361" y="0" width="355" height="200" rx="10"/>
-              <rect x="722" y="0" width="355" height="200" rx="10"/>
-            </clipPath>
-          </defs>
-          <ellipse class="rig-glow" cx="538.5" cy="232" rx="474" ry="18"/>
-          <g class="rig-stand">
-            <rect x="163.5" y="200" width="28" height="28"/><rect x="122.5" y="228" width="110" height="8" rx="4"/>
-            <rect x="524.5" y="200" width="28" height="28"/><rect x="483.5" y="228" width="110" height="8" rx="4"/>
-            <rect x="885.5" y="200" width="28" height="28"/><rect x="844.5" y="228" width="110" height="8" rx="4"/>
-          </g>
-          <g clip-path="url(#rig-editor-bezel-three)">
-            <image class="rig-photo" href="/photos/1200/hero-day-1.webp" x="0" y="0" width="1077" height="200" preserveAspectRatio="xMidYMid slice"/>
-            <rect class="rig-frame" x="0" y="0" width="355" height="200" rx="10"/>
-            <rect class="rig-frame" x="361" y="0" width="355" height="200" rx="10"/>
-            <rect class="rig-frame" x="722" y="0" width="355" height="200" rx="10"/>
-          </g>
-        </svg>
+    <div class="mt-16 grid grid-cols-12 gap-x-6 gap-y-12" data-reveal>
+      <figure class="col-span-12 md:col-span-6">
+        <svg class="rig bz-rig" viewBox="233 -4 250 210" role="img" aria-label="The seam between two monitors without bezel compensation. The ridge leaves the left screen and comes back lower than it should on the right, a visible step." focusable="false">
+            <defs>
+              <clipPath id="bezel-off-left"><rect x="0" y="0" width="355" height="200" rx="10"/></clipPath>
+              <clipPath id="bezel-off-right"><rect x="361" y="0" width="355" height="200" rx="10"/></clipPath>
+              <clipPath id="bezel-off-line-left"><path d="M318 0H358V200H318Z"/></clipPath>
+              <clipPath id="bezel-off-line-right"><path d="M358 0H398V200H358Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#bezel-off-left)">
+              <image class="rig-photo bz-left" href="/photos/bezel-ridge.webp" x="215" y="0" width="286" height="200"/>
+              <rect class="rig-frame" x="0" y="0" width="355" height="200" rx="10"/>
+            </g>
+            <g clip-path="url(#bezel-off-right)">
+              <image class="rig-photo bz-right" href="/photos/bezel-ridge.webp" x="215" y="0" width="286" height="200"/>
+              <rect class="rig-frame" x="361" y="0" width="355" height="200" rx="10"/>
+            </g>
+            <g clip-path="url(#bezel-off-line-left)"><path class="bz-line bz-left" d="M298 98L418 38"/></g>
+            <g clip-path="url(#bezel-off-line-right)"><path class="bz-line bz-right" d="M298 98L418 38"/></g>
+          </svg>
+          <figcaption class="mt-5">
+            <h3 class="type-h3">Without compensation</h3>
+            <p class="mt-2 type-body">The ridge steps down at the frames. The wider they are, the bigger the step.</p>
+          </figcaption>
+      </figure>
 
-        <svg class="rig rig-dual rig-glass sm:hidden" style="--rig-glow-color: rgb(94 92 230 / 0.10)" viewBox="0 0 716 236" role="img" aria-label="One alpine ridge at sunrise carried across two matched monitors, the frames drawn as glass so the picture can be seen carrying on behind them." focusable="false">
-          <defs>
-            <clipPath id="rig-editor-bezel-two">
-              <rect x="0" y="0" width="355" height="200" rx="10"/>
-              <rect x="361" y="0" width="355" height="200" rx="10"/>
-            </clipPath>
-          </defs>
-          <ellipse class="rig-glow" cx="358" cy="232" rx="315" ry="18"/>
-          <g class="rig-stand">
-            <rect x="163.5" y="200" width="28" height="28"/><rect x="122.5" y="228" width="110" height="8" rx="4"/>
-            <rect x="524.5" y="200" width="28" height="28"/><rect x="483.5" y="228" width="110" height="8" rx="4"/>
-          </g>
-          <g clip-path="url(#rig-editor-bezel-two)">
-            <image class="rig-photo" href="/photos/1200/hero-day-1.webp" x="0" y="0" width="716" height="200" preserveAspectRatio="xMidYMid slice"/>
-            <rect class="rig-frame" x="0" y="0" width="355" height="200" rx="10"/>
-            <rect class="rig-frame" x="361" y="0" width="355" height="200" rx="10"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Everything this block says is true only once the script has bound the slider,
-           which is why the sentence about dragging lives here and not in a caption. -->
-      <div class="mt-10" data-bezel-control hidden>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <label class="text-sm font-semibold text-cd-text" for="bezel-width">Frame width, one edge</label>
-          <input class="ed-range grow rounded-md focus-ring" id="bezel-width" type="range" min="0" max="150" step="5" value="60" data-bezel-slider data-bezel-target="bezel-rig" data-bezel-prop="--ed-bezel" data-bezel-unit=" pt" data-bezel-unit-label="points" />
-          <output class="w-14 text-sm font-semibold tabular-nums text-cd-text" for="bezel-width" data-bezel-readout>60 pt</output>
+      <figure class="col-span-12 md:col-span-6">
+        <div id="bezel-rig">
+          <svg class="rig bz-rig" viewBox="233 -4 250 210" role="img" aria-label="The same seam with bezel compensation. The ridge runs in one straight line behind both frames and carries on across the right screen." focusable="false">
+            <defs>
+              <clipPath id="bezel-on-left"><rect x="0" y="0" width="355" height="200" rx="10"/></clipPath>
+              <clipPath id="bezel-on-right"><rect x="361" y="0" width="355" height="200" rx="10"/></clipPath>
+              <clipPath id="bezel-on-line-left"><path d="M318 0H358V200H318Z"/></clipPath>
+              <clipPath id="bezel-on-line-right"><path d="M358 0H398V200H358Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#bezel-on-left)">
+              <image class="rig-photo bz-left" href="/photos/bezel-ridge.webp" x="215" y="0" width="286" height="200"/>
+              <rect class="rig-frame" x="0" y="0" width="355" height="200" rx="10"/>
+            </g>
+            <g clip-path="url(#bezel-on-right)">
+              <image class="rig-photo bz-right" href="/photos/bezel-ridge.webp" x="215" y="0" width="286" height="200"/>
+              <rect class="rig-frame" x="361" y="0" width="355" height="200" rx="10"/>
+            </g>
+            <g clip-path="url(#bezel-on-line-left)"><path class="bz-line bz-left" d="M298 98L418 38"/></g>
+            <g clip-path="url(#bezel-on-line-right)"><path class="bz-line bz-right" d="M298 98L418 38"/></g>
+          </svg>
         </div>
-        <p class="mt-3 type-body">Drag it until the ridge lines up. That is the same judgement you make in the app, so there is nothing to measure.</p>
-      </div>
-    </figure>
+        <figcaption class="mt-5">
+          <h3 class="type-h3">With SpreadPaper</h3>
+          <p class="mt-2 type-body">The ridge runs straight on behind the frames.</p>
+        </figcaption>
+
+        <!-- Everything this block says is true only once the script has bound the slider,
+             which is why the sentence about dragging lives here and not in the caption. -->
+        <div class="mt-4" data-bezel-control hidden>
+          <p class="type-body">Drag it off and back until the line meets again. You make the same judgement in the app, so there is nothing to measure.</p>
+          <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <label class="text-sm font-semibold text-cd-text" for="bezel-width">Frame width</label>
+            <input class="ed-range min-w-0 flex-1 rounded-md focus-ring" id="bezel-width" type="range" min="0" max="180" step="5" value="90" data-bezel-slider data-bezel-target="bezel-rig" data-bezel-prop="--ed-bezel" data-bezel-unit=" pt" data-bezel-unit-label="points" />
+            <output class="w-14 text-sm font-semibold tabular-nums text-cd-text" for="bezel-width" data-bezel-readout>90 pt</output>
+          </div>
+        </div>
+      </figure>
+    </div>
   </div>
 </section>
