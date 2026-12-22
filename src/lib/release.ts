@@ -1,5 +1,5 @@
 /** Stands in when the API is unreachable, so an offline build writes real figures. */
-const FALLBACK: Release = { version: '1.10.1', size: '74 MB' }
+const FALLBACK: Release = { version: '1.11.1', size: '4 MB' }
 
 /** The facts the download card quotes: which build it offers and how big it is. */
 export type Release = {
@@ -16,7 +16,7 @@ let cached: Release | undefined
  * megabytes, since a tenth of one is noise next to a button.
  *
  * @param bytes - Size as GitHub reports it.
- * @returns A string like `74 MB`.
+ * @returns A string like `4 MB`.
  */
 function megabytes(bytes: number): string {
   return `${Math.round(bytes / 1_000_000)} MB`
