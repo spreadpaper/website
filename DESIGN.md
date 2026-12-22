@@ -197,7 +197,7 @@ Both kind tints clear AA for normal text, so amber and periwinkle are safe where
 
 ## Icons
 
-The app draws its icons with PhosphorSwift, so the site draws the same set at the same regular weight and the two speak one icon language. Write `<!--@icon name class="..."-->` and the build inlines the real SVG from the package source: about 8KB of markup for the glyphs actually used, against 144KB of woff2 plus a 76KB stylesheet for the 1,512 that are not. An unknown name fails the build. Every icon is `aria-hidden` and sits beside a real text label, never alone as the only name for a thing.
+The app draws its icons from Phosphor, so the site draws the same set at the same regular weight and the two speak one icon language. Write `<!--@icon name class="..."-->` and the build inlines the real SVG from the package source: about 8KB of markup for the glyphs actually used, against 144KB of woff2 plus a 76KB stylesheet for the 1,512 that are not. An unknown name fails the build. Every icon is `aria-hidden` and sits beside a real text label, never alone as the only name for a thing.
 
 An icon earns its place in exactly two situations, and the list is closed. It marks an affordance, something a person touches, where the glyph does work the word alone does not. Or it names one of the three wallpaper kinds, which the types tablist marks with the same glyph the app uses for the same thing.
 
