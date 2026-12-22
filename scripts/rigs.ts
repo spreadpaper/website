@@ -67,6 +67,9 @@ export const PHOTOS = {
      size copy. Costs the Types day cycle 44KB it does not need. */
   'hero-day-2': { url: '/photos/hero-day-2.webp', caption: 'Midday over the peak' },
   'hero-day-3': { url: '/photos/1200/hero-day-3.webp', caption: 'Evening light' },
+  /* The sunrise ridge again, cropped to where it crosses one seam. Drawn at five
+     times the size of the band, where the half size copy above would blur. */
+  'bezel-ridge': { url: '/photos/bezel-ridge.webp', caption: 'The ridge at the seam' },
   'hero-day-4': { url: '/photos/1200/hero-day-4.webp', caption: 'The Milky Way' },
 } satisfies Record<string, Photo>
 
@@ -151,7 +154,7 @@ export const RIGS: Record<string, Rig> = {
   },
   trio: {
     title: 'Three matched monitors',
-    section: 'the editor bezel comparison',
+    section: 'three matched monitors, not on the page at present',
     viewBox: [1077, 236],
     image: { x: 0, y: 0, w: 1077, h: 200 },
     screens: [m27(0), m27(361), m27(722)],

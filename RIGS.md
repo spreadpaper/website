@@ -51,7 +51,7 @@ A rig fills its container's width and takes its height from its viewBox, so give
 | `rig-dual` | Two matched monitors | `0 0 716 236` | 3.03 | the Static kind |
 | `rig-laptop` | A monitor and a laptop | `0 0 550 236` | 2.33 | the Light and Dark kind |
 | `rig-portrait-trio` | Portrait, landscape, portrait | `0 0 767 391` | 1.96 | the Dynamic kind |
-| `rig-trio` | Three matched monitors | `0 0 1077 236` | 4.56 | the editor bezel comparison |
+| `rig-trio` | Three matched monitors | `0 0 1077 236` | 4.56 | three matched monitors, not on the page at present |
 | `rig-ultrawide` | One ultrawide | `0 0 474 239` | 1.98 | a single-display beat |
 | `rig-mixed` | The editor canvas | `0 0 728 403` | 1.81 | the editor canvas |
 
@@ -85,7 +85,7 @@ Pass the name to `markup()` as `glow: "dynamic"` rather than writing the colour 
 
 Keep the blur under the ellipse's own height if you change either. Blurring a shape by more than it measures spreads the tint until none of it reaches the page, which is how the first version of this came out invisible rather than subtle.
 
-Two modifier classes come with the family. `.rig-glass` makes the frames translucent so the picture can be seen carrying on behind them, which is what the bezel comparison needs. `.rig-crop` is the hairline rectangle marking the area a render keeps, used by the editor canvas.
+Two modifier classes come with the family. `.rig-glass` makes the frames translucent so the picture can be seen carrying on behind them, which the preview page uses to compare frame widths. `.rig-crop` is the hairline rectangle marking the area a render keeps, used by the editor canvas.
 
 ## The rigs
 
@@ -234,7 +234,7 @@ Three matched 27-inch monitors. Two gaps rather than one, so it is the rig that 
 </svg>
 ```
 
-Natural ratio 4.56, which is close to the photographs' own 4.29, so it crops them least of any rig. It is the bezel comparison rig.
+Natural ratio 4.56, which is close to the photographs' own 4.29, so it crops them least of any rig. The bezel comparison used it until December 2026; it now draws one seam close up instead.
 
 ### rig-ultrawide
 
@@ -372,6 +372,7 @@ One size per photograph, for the whole page, whatever rig is showing it.
 | Sunrise on the ridge | `/photos/1200/hero-day-1.webp` |
 | Midday over the peak | `/photos/hero-day-2.webp` |
 | Evening light | `/photos/1200/hero-day-3.webp` |
+| The ridge at the seam | `/photos/bezel-ridge.webp` |
 | The Milky Way | `/photos/1200/hero-day-4.webp` |
 
 `npm run rigs:check` enforces this across every section file, along with the other four rig failures that do not show on the page. It is a rule about photographs, not about rigs, and it is the one thing here most likely to be got wrong, because choosing a size per rig feels like the careful thing to do. It is the opposite. A browser caches per URL, so a small rig asking for the 600px copy of a photograph the hero already fetched at 2400 does not save anything, it adds a second download of a picture the page already has. Picking sizes per rig took the page from 636KB of photographs to 1192KB, with four of the six fetched at two or three sizes each.

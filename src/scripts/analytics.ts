@@ -52,7 +52,7 @@ export function classifyLink(link: HTMLAnchorElement, pageHost: string): [string
     return ['download_click', { placement, target: url.pathname.endsWith('.zip') ? 'zip' : url.pathname.endsWith('.dmg') ? 'dmg' : 'release_page' }]
   }
   if (url.host === 'github.com' && /^\/spreadpaper\/SpreadPaper\/?$/i.test(url.pathname)) {
-    return ['github_click', { placement, star: link.classList.contains('cd-star') }]
+    return ['github_click', { placement, star: link.matches('.cd-star, [data-star]') }]
   }
   return ['outbound_click', { placement, host: url.host, url: url.origin + url.pathname }]
 }

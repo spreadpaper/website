@@ -77,7 +77,7 @@ Pass the name to `markup()` as `glow: "dynamic"` rather than writing the colour 
 
 Keep the blur under the ellipse's own height if you change either. Blurring a shape by more than it measures spreads the tint until none of it reaches the page, which is how the first version of this came out invisible rather than subtle.
 
-Two modifier classes come with the family. `.rig-glass` makes the frames translucent so the picture can be seen carrying on behind them, which is what the bezel comparison needs. `.rig-crop` is the hairline rectangle marking the area a render keeps, used by the editor canvas.
+Two modifier classes come with the family. `.rig-glass` makes the frames translucent so the picture can be seen carrying on behind them, which the preview page uses to compare frame widths. `.rig-crop` is the hairline rectangle marking the area a render keeps, used by the editor canvas.
 
 ## The rigs
 
@@ -119,7 +119,7 @@ Three matched 27-inch monitors. Two gaps rather than one, so it is the rig that 
 
 @rig trio {"id": "rig-example-trio-row", "photos": ["/photos/1200/hero-day-1.jpg"], "label": "An alpine ridge at sunrise carried across three matched monitors."}
 
-Natural ratio 4.56, which is close to the photographs' own 4.29, so it crops them least of any rig. It is the bezel comparison rig.
+Natural ratio 4.56, which is close to the photographs' own 4.29, so it crops them least of any rig. The bezel comparison used it until December 2026; it now draws one seam close up instead.
 
 ### rig-ultrawide
 
