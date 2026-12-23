@@ -2,9 +2,8 @@
 import CopyButton from '../components/CopyButton.astro'
 import Prose from '../components/Prose.astro'
 import TextPage from '../layouts/TextPage.astro'
-import { latestRelease } from '../lib/release'
+import { DMG_URL, latestRelease } from '../lib/release'
 
-const REPO = 'https://github.com/spreadpaper/SpreadPaper'
 const BREW = 'brew install --cask spreadpaper/tap/spreadpaper'
 const release = await latestRelease()
 ---
@@ -33,7 +32,7 @@ const release = await latestRelease()
     <h2 id="dmg">From the download</h2>
     <ol>
       <li>
-        <a href={`${REPO}/releases/latest`}>Download SpreadPaper {release.version}</a> from GitHub, the DMG at {release.size}.
+        <a href={DMG_URL} rel="nofollow" data-event="download_click" data-event-target="dmg">Download SpreadPaper {release.version}</a>, a {release.size} DMG.
       </li>
       <li>Open the DMG and drag SpreadPaper into Applications.</li>
       <li>Open SpreadPaper from Applications.</li>

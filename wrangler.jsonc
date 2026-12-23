@@ -6,13 +6,13 @@
   // Off, or the page is also indexable at spreadpaper-website.<subdomain>.workers.dev.
   "workers_dev": false,
 
-  // The script only proxies analytics: `run_worker_first` limits it to
-  // `/ingest/*`, and every other path is a static asset served without it.
+  // The script proxies analytics and redirects the download: `run_worker_first`
+  // limits it to those two, and every other path is a static asset.
   "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist/",
     "binding": "ASSETS",
-    "run_worker_first": ["/ingest/*"],
+    "run_worker_first": ["/ingest/*", "/download/*"],
     "html_handling": "auto-trailing-slash",
     // Defaults to "none", which serves no 404 page at all.
     "not_found_handling": "404-page"

@@ -1,8 +1,13 @@
+import { downloadTarget } from './download.ts'
+
 /**
  * Forwards `/ingest/*` to PostHog's US cloud, so the site's analytics travel
  * as first-party requests. Everything else is a static asset that Cloudflare
  * serves before this script runs: `run_worker_first` in `wrangler.jsonc` sends
- * only `/ingest/*` here, so page views of the site itself never invoke it.
+ * only `/ingest/*` and the download here, so page views of the site itself
+ * never invoke it.
+ *
+ * `/download/SpreadPaper.dmg` redirects to the newest DMG on GitHub.
  *
  * Cloudflare adds `CF-Connecting-IP`; it is passed on as `X-Forwarded-For` so
  * PostHog can derive its daily cookieless hash and country, then drop the IP
@@ -19,6 +24,12 @@ interface Env {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
+    if (url.pathname === '/download/SpreadPaper.dmg') {
+      return new Response(null, {
+        status: 302,
+        headers: { location: await downloadTarget(), 'cache-control': 'no-store' },
+      })
+    }
     if (!url.pathname.startsWith('/ingest/')) return env.ASSETS.fetch(request)
 
     const path = url.pathname.slice('/ingest'.length)

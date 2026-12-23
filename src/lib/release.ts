@@ -9,6 +9,9 @@ export type Release = {
   size: string
 }
 
+/** Always the newest disk image. The Worker redirects it to GitHub, see `worker/download.ts`. */
+export const DMG_URL = '/download/SpreadPaper.dmg'
+
 let cached: Release | undefined
 
 /**
