@@ -64,6 +64,21 @@ const columns = [
       { href: '/terms/', label: 'Terms of Service' },
     ],
   },
+  // Straight to each guide, so a reader on any page is one click from the one
+  // that fits their desk. "This site" keeps the overview.
+  {
+    id: 'footer-guides',
+    title: 'Guides',
+    links: [
+      { href: '/guides/span-wallpaper-across-multiple-monitors-mac/', label: 'Span one wallpaper' },
+      { href: '/guides/dual-monitor-wallpaper-mac/', label: 'Dual monitor' },
+      { href: '/guides/triple-monitor-wallpaper-mac/', label: 'Triple monitor' },
+      { href: '/guides/ultrawide-wallpaper-mac/', label: 'Ultrawide' },
+      { href: '/guides/vertical-monitor-wallpaper-mac/', label: 'Vertical monitor' },
+      { href: '/guides/dynamic-wallpaper-mac/', label: 'Dynamic wallpaper' },
+      { href: '/guides/bezel-compensation/', label: 'Bezel compensation' },
+    ],
+  },
   {
     id: 'footer-code',
     title: 'The code',
@@ -273,7 +288,7 @@ const year = new Date().getFullYear()
 <footer id="site-footer" class="bg-cd-bg px-5 py-14">
   <div class="cd-shell">
     <div class="grid grid-cols-12 gap-x-6 gap-y-10">
-      <div class="col-span-12 md:col-span-5 lg:col-span-4">
+      <div class="col-span-12 lg:col-span-4">
         <div class="flex items-center gap-2.5">
           <img src="/app-icon-64.png" alt="" width="64" height="64" class="h-8 w-8 rounded-lg">
           <span class="text-ui font-semibold tracking-title text-cd-text">SpreadPaper</span>
@@ -282,7 +297,7 @@ const year = new Date().getFullYear()
       </div>
 
       {columns.map((column, index) => (
-        <nav aria-labelledby={column.id} class:list={['col-span-6 md:col-span-4 lg:col-span-2', index === 0 && 'lg:col-start-7']}>
+        <nav aria-labelledby={column.id} class:list={['col-span-6 md:col-span-3 lg:col-span-2', index === 0 && 'lg:col-start-5']}>
           <h2 id={column.id} class="cd-eyebrow">{column.title}</h2>
           <ul class="mt-4 flex flex-col gap-2">
             {column.links.map((link) => (
