@@ -6,7 +6,7 @@ import Icon from '../Icon.astro'
 const BREW = 'brew install --cask spreadpaper/tap/spreadpaper'
 const QUARANTINE = 'xattr -dr com.apple.quarantine /Applications/SpreadPaper.app'
 
-const { size, version } = await latestRelease()
+const { size } = await latestRelease()
 ---
 
 <style>
@@ -76,7 +76,7 @@ const { size, version } = await latestRelease()
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a href={DMG_URL} class="cd-button cd-button-primary cd-button-md">
             <Icon name="download-simple" width="18" height="18" />
-            Download SpreadPaper {version}
+            Download for macOS
           </a>
           <a href="https://github.com/spreadpaper/SpreadPaper" class="cd-button cd-button-secondary cd-button-md">View the source</a>
         </div>
