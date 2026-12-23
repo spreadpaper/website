@@ -1,12 +1,12 @@
 ---
 import CopyButton from '../CopyButton.astro'
-import { latestRelease } from '../../lib/release'
+import { DMG_URL, latestRelease } from '../../lib/release'
 import Icon from '../Icon.astro'
 
 const BREW = 'brew install --cask spreadpaper/tap/spreadpaper'
 const QUARANTINE = 'xattr -dr com.apple.quarantine /Applications/SpreadPaper.app'
 
-const { size } = await latestRelease()
+const { size, version } = await latestRelease()
 ---
 
 <style>
@@ -74,12 +74,14 @@ const { size } = await latestRelease()
         <p class="mt-5 type-lead">SpreadPaper is a native macOS app released under the MIT licence. Every version ships from GitHub as a DMG and a ZIP, with no account to make and nothing to pay for.</p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="https://github.com/spreadpaper/SpreadPaper/releases/latest" class="cd-button cd-button-primary cd-button-md">
+          <a href={DMG_URL} class="cd-button cd-button-primary cd-button-md">
             <Icon name="download-simple" width="18" height="18" />
-            Download the latest release
+            Download SpreadPaper {version}
           </a>
           <a href="https://github.com/spreadpaper/SpreadPaper" class="cd-button cd-button-secondary cd-button-md">View the source</a>
         </div>
+
+        <p class="mt-4 text-sm text-cd-text-secondary">Need the ZIP or an older version? <a class="cd-inline-link focus-ring" href="https://github.com/spreadpaper/SpreadPaper/releases">Every release is on GitHub</a>.</p>
 
         <p id="homebrew" class="mt-10 scroll-mt-24 text-sm text-cd-text-secondary">Or install with Homebrew, and <code class="cd-code">brew upgrade</code> brings each new version.</p>
         <div class="brew mt-3 flex max-w-[34rem] flex-col gap-3 p-3 sm:flex-row sm:items-center">
