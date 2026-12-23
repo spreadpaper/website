@@ -27,6 +27,7 @@ import { JSDOM } from 'jsdom'
 import { people } from '../src/lib/count.ts'
 import { DISPLAY_GAP } from '../src/lib/displays.ts'
 import { PRESETS, ratioLabel, wallpaperSize } from '../src/lib/wallpaperSize.ts'
+import { downloadTarget } from '../worker/download.ts'
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const html = readFileSync(join(site, 'index.html'), 'utf8')
@@ -1366,6 +1367,22 @@ const redirecting = builtPages.flatMap((file) =>
 )
 check('every internal link ends where the page lives', redirecting.length === 0,
   [...new Set(redirecting)].join(', '))
+
+console.log('\nthe download redirect')
+const DMG = 'https://github.com/spreadpaper/SpreadPaper/releases/download/v9.9.9/SpreadPaper.dmg'
+const RELEASE_PAGE = 'https://github.com/spreadpaper/SpreadPaper/releases'
+/** GitHub's two answers: `latest` names a file, and the file is there or not. */
+const github = (stored: number): typeof fetch => async (input) =>
+  String(input).includes('/latest/')
+    ? new Response(null, { status: 302, headers: { location: DMG } })
+    : new Response(null, { status: stored })
+check('a published DMG downloads straight away', (await downloadTarget(github(302))) === DMG)
+check('a release still waiting for its DMG gets the release page', (await downloadTarget(github(404))) === RELEASE_PAGE)
+check('and so does GitHub being out of reach',
+  (await downloadTarget(async () => { throw new Error('offline') })) === RELEASE_PAGE)
+const downloadButton = doc.querySelector('#download .cd-button-primary')!
+check('the homepage button takes that route and is counted',
+  downloadButton.getAttribute('href') === '/download/SpreadPaper.dmg' && downloadButton.getAttribute('data-event') === 'download_click')
 
 console.log('\nthe wallpaper size calculator')
 const preset = (id: string, portrait = false) => ({ ...PRESETS.find((p) => p.id === id)!, portrait })
