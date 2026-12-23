@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.1](https://github.com/spreadpaper/website/compare/v1.17.0...v1.17.1) (2026-12-23)
+
+
+### Miscellaneous Chores
+
+* stop tracking wrangler's temporary files ([#61](https://github.com/spreadpaper/website/issues/61)) ([b20b230](https://github.com/spreadpaper/website/commit/b20b230df84389efbcc495b9311fd1efe644a7f5))
+
 ## [1.17.0](https://github.com/spreadpaper/website/compare/v1.16.1...v1.17.0) (2026-12-23)
 
 
