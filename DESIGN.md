@@ -65,7 +65,7 @@ Every section is `<section class="cd-section"><div class="cd-shell">`. Inside th
 6. editor: `bg-cd-bg`. Two-column header across the full twelve, then the editor rig in columns 1 to 7 with the three sub-features stacked in columns 9 to 12 beside it.
 7. gallery: `bg-cd-bg-secondary`. Two-column header, then the real gallery window across the full twelve. It replaced four drawn preset cards in December 2026: a drawing of the gallery next to a download button is a promise, and the screenshot is the thing itself.
 8. download: `bg-cd-canvas`, the quietest section on the page. Header, button and Homebrew command in columns 1 to 6, the first-launch steps beside them in 8 to 12, so nobody has to leave the page to get past the macOS warning. Below a hairline, why macOS warns takes 1 to 6 and the requirements `<dl>` takes 8 to 12.
-9. footer: hairline top border, three short columns, photo credits live here, and on the homepage the invitation to share a desk beside the directory badges. A desk goes on the page only with its owner's permission and credit.
+9. footer: hairline top border, four short columns (this site, the guides, the code, around it), photo credits live here, and on the homepage the invitation to share a desk beside the directory badges. A desk goes on the page only with its owner's permission and credit.
 
 Section backgrounds alternate `bg-cd-bg` and `bg-cd-canvas` or `bg-cd-bg-secondary`. Never two identical backgrounds adjacent, and the seam between two sections stays a hard edge: no gradient bleeding one section into the next.
 

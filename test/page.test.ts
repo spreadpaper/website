@@ -489,16 +489,20 @@ check('and the licence is linked once',
   doc.querySelectorAll('#site-footer a[href="https://unsplash.com/license"]').length === 1)
 
 console.log('\nthe footer columns')
+// Every guide gets a link from every page, so a new one has to be added here.
+const guidePages = readdirSync('src/pages/guides')
+  .filter((file) => file !== 'index.astro')
+  .map((file) => `/guides/${file.replace('.astro', '')}/`)
 // Once the top nav has taken its four, these pages are reachable from nowhere
 // else, so a column that drifts back to all GitHub orphans them.
 const footerHrefs = [...doc.querySelectorAll('#site-footer a')].map((a) => a.getAttribute('href')!)
-for (const href of ['/help/', '/guides/', '/about/', '/alternatives/', '/privacy/', '/terms/']) {
+for (const href of ['/help/', '/guides/', '/about/', '/alternatives/', '/privacy/', '/terms/', ...guidePages]) {
   const hits = footerHrefs.filter((candidate) => candidate === href).length
   check(`${href} is linked from the footer exactly once`, hits === 1, `${hits} links`)
 }
 
 const headings = [...doc.querySelectorAll('#site-footer nav[aria-labelledby] h2')].map((h) => h.textContent!.trim())
-check('three named columns', headings.length === 3, headings.join(' / '))
+check('four named columns', headings.length === 4, headings.join(' / '))
 check('every column heading has the id its nav points at',
   [...doc.querySelectorAll('#site-footer nav[aria-labelledby]')].every((nav) =>
     nav.querySelector(`#${nav.getAttribute('aria-labelledby')}`) !== null))
