@@ -32,3 +32,6 @@ Thumbs.db
 
 # Agent worktrees
 .claude/
+
+# Output of `wrangler dev`
+.wrangler/
