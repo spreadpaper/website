@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.17.0](https://github.com/spreadpaper/website/compare/v1.16.1...v1.17.0) (2026-12-23)
+
+
+### Features
+
+* link every guide from the footer ([#59](https://github.com/spreadpaper/website/issues/59)) ([f768d1f](https://github.com/spreadpaper/website/commit/f768d1ff3933d81cba6d4c5608b91557e9a1b0a9))
+* start the download from the button ([#58](https://github.com/spreadpaper/website/issues/58)) ([6c259d7](https://github.com/spreadpaper/website/commit/6c259d79a0954ef4b378130b40876df184a8c4d8))
+
 ## [1.16.1](https://github.com/spreadpaper/website/compare/v1.16.0...v1.16.1) (2026-12-22)
 
 
