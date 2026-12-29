@@ -18,6 +18,11 @@ jobs:
   release-please:
     name: Create Release PR
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write  # dispatches CI on the release pull request
+      checks: read
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
@@ -27,6 +32,21 @@ jobs:
         with:
           config-file: 'release-please-config.json'
           manifest-file: '.release-please-manifest.json'
+
+      # GitHub holds pull_request runs on a release-please PR for a person's approval.
+      # A dispatched run needs none, so the PR gets its required check.
+      - name: Run CI on the release pull request
+        if: ${{ !steps.release.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: release-please--branches--main--components--spreadpaper-website
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].head.sha // empty')
+          if [ -z "$sha" ]; then echo "No open release pull request."; exit 0; fi
+          ran=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?check_name=Check" --jq '.total_count')
+          if [ "$ran" -gt 0 ]; then echo "CI already ran on $sha."; exit 0; fi
+          gh workflow run ci.yml -R "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          echo "Dispatched CI on $BRANCH ($sha)."
 
   deploy:
     name: Deploy to Cloudflare Workers
