@@ -59,12 +59,12 @@ const groups: { title: string; entries: Entry[] }[] = [
       {
         id: 'running',
         q: 'Does SpreadPaper have to stay open?',
-        a: 'No. It renders the wallpaper once and hands the files to macOS, so you can quit it. Light and Dark pairs and Dynamic wallpapers are switched by macOS itself, with nothing of SpreadPaper running in the background.',
+        a: 'No. It renders the wallpaper once and hands the files to macOS, so you can quit it. Light and Dark pairs and Dynamic wallpapers are switched by macOS itself, with nothing of SpreadPaper running in the background. The one exception is a setting you turn on yourself: to put a wallpaper on all your Spaces, the app stays open until each one has it.',
       },
       {
         id: 'spaces',
         q: 'Why is the wallpaper missing on my other Spaces?',
-        a: `macOS keeps a separate wallpaper for every Space, and no app can set them all at once. Switch to each Space and press Apply there once. SpreadPaper keeps a copy for each, so they stay put. <a href="${REPO}/issues/114">The issue has the details</a>.`,
+        a: `macOS keeps a separate wallpaper for every Space, and no app can set them all at once. In SpreadPaper 1.13 or later, turn on <strong>Set the wallpaper on every desktop</strong> in Settings and apply your wallpaper. Each other Space then gets it the first time you switch there, in place of the one it had. SpreadPaper has to stay open until they are all done, and then quits if its window is closed. If you leave the setting off, switch to each Space and press Apply there once.`,
       },
       {
         id: 'dynamic-limit',
