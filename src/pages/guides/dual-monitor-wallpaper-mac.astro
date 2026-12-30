@@ -2,6 +2,7 @@
 import Icon from '../../components/Icon.astro'
 import Prose from '../../components/Prose.astro'
 import TextPage from '../../layouts/TextPage.astro'
+import { DMG_URL } from '../../lib/release'
 ---
 
 <TextPage
@@ -109,10 +110,16 @@ import TextPage from '../../layouts/TextPage.astro'
     <div class="actions">
       <a
         class="cd-button cd-button-primary cd-button-lg"
-        href="https://github.com/spreadpaper/SpreadPaper/releases/latest"
+        href={DMG_URL}
+        rel="nofollow"
+        data-event="download_click"
+        data-event-target="dmg"
         ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
       >
     </div>
+    <p>
+      macOS stops the app the first time you open it. The <a href="/help/">help page</a> shows how to let it through.
+    </p>
     <p>
       The <a href="/guides/span-wallpaper-across-multiple-monitors-mac/#steps">step-by-step guide</a
       > goes through it, including how to do it by hand in an image editor.
