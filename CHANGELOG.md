@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.24.0](https://github.com/spreadpaper/website/compare/v1.23.0...v1.24.0) (2026-12-30)
+
+
+### Features
+
+* explain how to spread Tahoe and moving landscapes ([#88](https://github.com/spreadpaper/website/issues/88)) ([5c63c43](https://github.com/spreadpaper/website/commit/5c63c435648a36dbe3879d97f45f20ec1c474197))
+
 ## [1.23.0](https://github.com/spreadpaper/website/compare/v1.22.0...v1.23.0) (2026-12-30)
 
 
