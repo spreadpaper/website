@@ -20,13 +20,16 @@
  * `offsetWidth` and `offsetLeft` below, and the canvas box in the drag section.
  * Each stub carries one browser rule and nothing else.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { JSDOM } from 'jsdom'
 import { people } from '../src/lib/count.ts'
 import { DISPLAY_GAP } from '../src/lib/displays.ts'
 import { imageSearchUrl, PRESETS, ratioLabel, wallpaperSize } from '../src/lib/wallpaperSize.ts'
+import { layoutDesk, splitCrops, stretch, zipFiles } from '../src/lib/wallpaperSplit.ts'
 import { downloadTarget } from '../worker/download.ts'
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -1109,7 +1112,7 @@ const altHtml = readFileSync(join(site, 'alternatives', 'index.html'), 'utf8')
 const altDoc = new JSDOM(altHtml).window.document
 
 const apps = [...altDoc.querySelectorAll('th[scope="col"]')].map((th) => th.textContent!.trim())
-check('six apps are compared', apps.length === 6, apps.join(', '))
+check('seven apps are compared', apps.length === 7, apps.join(', '))
 const rows = [...altDoc.querySelectorAll('th[scope="row"]')].map((th) => th.textContent!.trim())
 check('platform is one of the rows', rows.includes('Platform'), rows.join(' / '))
 
@@ -1151,7 +1154,7 @@ const notFoundDoc = new JSDOM(notFoundHtml).window.document
 // Rendered at build time for two reasons: Astro's scoped styles never reach
 // markup a script builds, and the list has to work with no JavaScript.
 const destinations = [...notFoundDoc.querySelectorAll('.nf-row')]
-check('every destination ships in the markup', destinations.length === 11, String(destinations.length))
+check('every destination ships in the markup', destinations.length === 12, String(destinations.length))
 check('each carries the words it is searched by',
   [...notFoundDoc.querySelectorAll('.nf-slot')].every((slot) => (slot.getAttribute('data-hay') ?? '').length > 0))
 check('the field waits for the script', notFoundDoc.getElementById('nf-field')!.hasAttribute('hidden'))
@@ -1402,6 +1405,40 @@ check('two 4K monitors stacked want 3840 by 4320', stacked?.width === 3840 && st
 check('no displays, no answer', wallpaperSize([]) === null)
 check('the photo search asks for the size worked out',
   new URL(imageSearchUrl(mixed!)).searchParams.get('search') === 'panorama filew:>10240 fileh:>2880', imageSearchUrl(mixed!))
+
+console.log('\nthe wallpaper splitter')
+const screen = (id: string, portrait = false) => ({ ...PRESETS.find((p) => p.id === id)!, portrait })
+const near = (a: number, b: number) => Math.abs(a - b) < 0.01
+const pair = layoutDesk([screen('qhd27'), screen('qhd27')])!
+const halves = splitCrops(pair, 5120, 1440, { zoom: 1, x: 0.5, y: 0.5 })
+check('two equal monitors take half the picture each',
+  near(halves[0].w, 2560) && near(halves[1].x, 2560) && near(halves[1].h, 1440), JSON.stringify(halves))
+check('and at that size nothing is stretched', near(stretch(pair, halves), 1))
+const spaced = layoutDesk([screen('qhd27'), screen('qhd27')], 'row', 'middle', 20)!
+const gapped = splitCrops(spaced, 8000, 2000, { zoom: 1, x: 0.5, y: 0.5 })
+const perMm = gapped[0].w / spaced.screens[0].w
+check('the gap is left out of both files', near(gapped[1].x - (gapped[0].x + gapped[0].w), 20 * perMm))
+const unlike = layoutDesk([screen('mbp14'), screen('qhd27')])!
+const uneven = splitCrops(unlike, 6000, 3000, { zoom: 1.5, x: 1, y: 0 })
+check('unlike screens show the picture at one physical size',
+  near(uneven[0].w / unlike.screens[0].w, uneven[1].w / unlike.screens[1].w))
+check('no screen reaches past the picture',
+  uneven.every((c) => c.x >= -0.01 && c.y >= -0.01 && c.x + c.w <= 6000.01 && c.y + c.h <= 3000.01), JSON.stringify(uneven))
+const onEnd = layoutDesk([screen('qhd27', true)])!
+check('a screen on its end gets a portrait file', onEnd.screens[0].pixelsW === 1440 && onEnd.screens[0].pixelsH === 2560)
+const column = layoutDesk([screen('qhd27'), screen('fhd24')], 'stack', 'end')!
+check('a stack runs down and lines up on the right',
+  column.screens[1].y > 0 && near(column.screens[1].x + column.screens[1].w, column.w))
+check('a screen without a size gives no desk', layoutDesk([{ pixelsW: 0, pixelsH: 1440, inches: 27, portrait: false }]) === null)
+
+const zipDir = mkdtempSync(join(tmpdir(), 'splitter-'))
+writeFileSync(join(zipDir, 'w.zip'), zipFiles([
+  { name: 'a.png', bytes: new TextEncoder().encode('first') },
+  { name: 'b.png', bytes: new TextEncoder().encode('second file') },
+]))
+const unzipped = spawnSync('unzip', ['-p', join(zipDir, 'w.zip')], { encoding: 'utf8' })
+check('unzip reads the archive back', unzipped.status === 0 && unzipped.stdout === 'firstsecond file', unzipped.stderr)
+rmSync(zipDir, { recursive: true })
 
 console.log('\nmenus')
 const unstyled = readdirSync(site, { recursive: true, encoding: 'utf8' })

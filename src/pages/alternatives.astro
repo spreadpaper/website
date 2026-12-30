@@ -5,11 +5,11 @@ import { latestRelease } from '../lib/release'
 
 const { version } = await latestRelease()
 
-/* Checked on 15 September 2026 against each app's own site, its Mac App Store
+/* Checked on 30 December 2026 for SplitWall and 15 September 2026 for the rest, against each app's own site, its Mac App Store
    record, or its repository. `unverified` is used wherever a primary source
    does not settle the question, because a confident guess about somebody
    else's software is worse than an empty cell. */
-const CHECKED = '15 September 2026'
+const CHECKED = '15 September 2026, and SplitWall on 30 December 2026,'
 
 /** What a source says about one capability: stated, absent, or left open. */
 type Mark = 'yes' | 'no' | 'unverified'
@@ -87,6 +87,20 @@ const apps: App[] = [
     updated: 'September 2026',
   },
   {
+    name: 'SplitWall',
+    group: 'free',
+    href: 'https://splitwall.app/',
+    spans: 'yes',
+    bezels: 'no',
+    pair: 'no',
+    schedule: 'no',
+    platform: 'Any browser',
+    price: 'Free',
+    where: 'In a browser',
+    source: 'Closed',
+    updated: 'November 2025',
+  },
+  {
     name: 'MultiScape',
     group: 'free',
     href: 'https://github.com/robbiet480/multiscape',
@@ -145,17 +159,17 @@ const perDisplay = [
 
 <TextPage
   title="Multi-monitor wallpaper apps for macOS, compared | SpreadPaper"
-  description="Four apps genuinely spread one image across several Mac displays. A checked comparison of cost, source, and which allow for the gaps between monitors."
-  socialDescription="Four Mac apps genuinely span one wallpaper across displays. Here is the comparison, checked against each app's own sources."
+  description="Apps and web tools that spread one image across several Mac displays, compared on cost, source and whether they allow for the gaps between monitors."
+  socialDescription="Apps and web tools that span one wallpaper across Mac displays, checked against each one's own sources."
   eyebrow="Alternatives"
   heading="Mac apps that span one wallpaper across displays"
-  lead="Most apps filed under multi monitor wallpapers put a different picture on each screen. Four spread one picture across all of them, which is a different thing, and this is how they compare."
+  lead="Most apps filed under multi monitor wallpapers put a different picture on each screen. The ones here spread one picture across all of them, and this is how they compare."
 >
   <Prose>
     <h2 id="compare">The ones that span</h2>
     <p>
-      Four you can still get and one you cannot. Of the four, one is a paid subscription, one runs
-      in a browser rather than on your Mac, and one you compile yourself. Read down an app to weigh
+      Beside SpreadPaper, one is a paid subscription, two run in your browser, two you compile yourself and one has been
+      withdrawn. Read down an app to weigh
       it, or across a row for the thing you care about.
     </p>
 
@@ -226,8 +240,13 @@ const perDisplay = [
     <p>
       <a href="https://spanright.com" rel="nofollow noopener">Spanright</a> is a web page rather than an app. It cuts your
       photograph per monitor, allows for the borders in millimetres, and hands you the files to set
-      yourself. For a desk you arrange once it is the quickest route on this page, and it is the
-      only one here with activity in 2026.
+      yourself. That is quick for a desk you arrange once.
+    </p>
+    <p>
+      <a href="https://splitwall.app/" rel="nofollow noopener">SplitWall</a> is a web page too. You drag your monitors
+      over the picture and it saves a WebP file for each. When we dragged the monitors apart in it, the files still joined
+      edge to edge, so the frames are not allowed for. <a href="/compare/splitwall/">SplitWall and SpreadPaper compared</a>. SpreadPaper has a <a
+        href="/wallpaper-splitter/">wallpaper splitter for the browser</a> as well, for when you cannot install an app.
     </p>
     <p>
       <a href="https://github.com/robbiet480/multiscape" rel="nofollow noopener">MultiScape</a> spans, and its repository
@@ -257,6 +276,10 @@ const perDisplay = [
     <p>
       Came here looking for Wallpaper Engine? It has no Mac version, and the apps that do moving wallpapers on a Mac are
       on <a href="/compare/wallpaper-engine-mac/">Wallpaper Engine for Mac</a>.
+    </p>
+    <p>
+      MultiWall is a name you may know from Windows. <a href="/compare/multiwall/">MultiWall for Mac</a> covers what to
+      use in its place.
     </p>
     <h2 id="behind">Where SpreadPaper is behind</h2>
     <p>

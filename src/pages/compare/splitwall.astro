@@ -1,0 +1,99 @@
+---
+import Icon from '../../components/Icon.astro'
+import Prose from '../../components/Prose.astro'
+import TextPage from '../../layouts/TextPage.astro'
+
+// Checked by using splitwall.app in a browser on 30 December 2026.
+const CHECKED = '30 December 2026'
+---
+
+<TextPage
+  title="SplitWall alternative for Mac and for any browser | SpreadPaper"
+  description="SplitWall cuts one wallpaper into a file per monitor in your browser. How it compares with SpreadPaper's own splitter, and with the Mac app that sets every screen for you."
+  socialDescription="SplitWall gives you a wallpaper file per monitor. Here is how it compares with SpreadPaper's splitter and its Mac app."
+  eyebrow="Compare"
+  heading="A SplitWall alternative for multi-monitor wallpapers"
+  lead="SplitWall is a free web page that cuts one picture into a wallpaper for each monitor. SpreadPaper has a web page that does the same job, and a free Mac app that saves you from doing it by hand."
+  updated={CHECKED}
+  breadcrumb={[
+    { name: 'Alternatives', path: '/alternatives/' },
+    { name: 'SplitWall alternative', path: '/compare/splitwall/' },
+  ]}
+>
+  <Prose>
+    <h2 id="splitwall">What SplitWall does</h2>
+    <p>
+      You give <a href="https://splitwall.app/" rel="nofollow noopener">SplitWall</a> a picture, enter the resolution and size
+      of each monitor, and drag the monitors into place over it. It saves one WebP file per monitor. Everything
+      happens in your browser, so the picture is not uploaded, and it costs nothing. You then set each file yourself in
+      System Settings on a Mac or in Settings on Windows.
+    </p>
+    <p>
+      The name also belongs to a company at splitwall.com that sells paywall software for mobile apps. It has
+      nothing to do with wallpapers.
+    </p>
+
+    <h2 id="splitter">SplitWall and the SpreadPaper splitter</h2>
+    <p>
+      The <a href="/wallpaper-splitter/">SpreadPaper wallpaper splitter</a> is also free, runs in any browser and uploads
+      nothing.
+    </p>
+    <dl class="dl">
+      <div>
+        <dt>The files you get</dt>
+        <dd>SplitWall saves WebP. The SpreadPaper splitter saves PNG, one at a time or all together in a ZIP.</dd>
+      </div>
+      <div>
+        <dt>The gap between monitors</dt>
+        <dd>
+          The SpreadPaper splitter leaves out the strip behind the frames, in millimetres you measure with a ruler. SplitWall
+          shows a gap between the monitors, but when we dragged them apart the files still joined edge to edge.
+        </dd>
+      </div>
+      <div>
+        <dt>Uneven desks</dt>
+        <dd>
+          SplitWall lets you put each monitor anywhere, which suits a desk where every screen sits at its own height.
+          The SpreadPaper splitter lines screens up in one row or one stack.
+        </dd>
+      </div>
+      <div>
+        <dt>One monitor used as two</dt>
+        <dd>SplitWall can divide a single ultrawide into two or three virtual monitors. The SpreadPaper splitter cannot.</dd>
+      </div>
+      <div>
+        <dt>Photos that are too small</dt>
+        <dd>The SpreadPaper splitter tells you before you save when a file will look soft. We saw no such warning in SplitWall.</dd>
+      </div>
+    </dl>
+
+    <h2 id="app">What changes with the Mac app</h2>
+    <p>
+      With either web page, every new photo means cutting the files again and setting them screen by screen. The SpreadPaper app takes
+      your arrangement from macOS, cuts the picture for each display and sets it on all of them at once. Your
+      wallpapers stay saved, so you can go back to one or move it a little later on.
+    </p>
+    <p>
+      The app also makes wallpapers that switch with Light and Dark mode or through the day. A set of loose image files
+      cannot do that. It is open source, needs macOS 15 or later, and macOS asks you to allow it once the first time you open it.
+      The <a href="/install/">install page</a> shows how.
+    </p>
+
+    <h2 id="pick">Which one to use</h2>
+    <p>
+      On Windows or Linux, use a web page. Take SplitWall if your monitors sit at odd heights or you divide an ultrawide,
+      and the <a href="/wallpaper-splitter/">SpreadPaper splitter</a> if you want a measured gap or PNG files. On a Mac with
+      macOS 15 or later, the app is less work from the second wallpaper on.
+    </p>
+    <div class="actions">
+      <a class="cd-button cd-button-primary cd-button-lg" href="/download/SpreadPaper.dmg" rel="nofollow" data-event="download_click" data-event-target="dmg"
+        ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
+      >
+      <a class="cd-button cd-button-secondary cd-button-lg" href="/wallpaper-splitter/">Split a wallpaper online</a>
+    </div>
+    <p class="see-also">
+      Spot something out of date? <a href="https://github.com/spreadpaper/website/issues">Open an issue</a> and it gets
+      fixed. More apps that span a wallpaper are on the <a href="/alternatives/">alternatives page</a>.
+    </p>
+  </Prose>
+</TextPage>
