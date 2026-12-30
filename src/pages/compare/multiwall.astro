@@ -1,0 +1,79 @@
+---
+import Icon from '../../components/Icon.astro'
+import Prose from '../../components/Prose.astro'
+import TextPage from '../../layouts/TextPage.astro'
+
+// Checked on 30 December 2026 against the Microsoft Store listing (9PG5WKTZ54ZW) and windowbox.me/multiwall.
+const CHECKED = '30 December 2026'
+---
+
+<TextPage
+  title="MultiWall for Mac: what to use instead | SpreadPaper"
+  description="MultiWall is Windows only, and two different apps share the name. What each one does, what it costs, and how to get one wallpaper across your monitors on a Mac."
+  socialDescription="There is no MultiWall for Mac. Here is what the two Windows apps called MultiWall do, and what does the job on a Mac."
+  eyebrow="Compare"
+  heading="MultiWall for Mac"
+  lead="There is no Mac version of MultiWall. Two Windows apps use that name, and what you can use on a Mac depends on which one you had in mind."
+  updated={CHECKED}
+  breadcrumb={[
+    { name: 'Alternatives', path: '/alternatives/' },
+    { name: 'MultiWall for Mac', path: '/compare/multiwall/' },
+  ]}
+>
+  <Prose>
+    <h2 id="which">The two apps called MultiWall</h2>
+    <dl class="dl">
+      <div>
+        <dt>MultiWall in the Microsoft Store</dt>
+        <dd>
+          A <a href="https://apps.microsoft.com/detail/9pg5wktz54zw" rel="nofollow noopener">2026 app by Sakura.Chiak</a>,
+          1.09 USD in the US store. It divides a screen into areas, gives each area its own folder of pictures and runs a
+          slideshow in each at its own pace. Its listing does not mention running one picture across several monitors.
+        </dd>
+      </div>
+      <div>
+        <dt>MultiWall from windowbox.me</dt>
+        <dd>
+          <a href="https://windowbox.me/multiwall/" rel="nofollow noopener">A free, older app by Sumeet Patel</a>, at version
+          1.0.38. It spans one picture or sets a different one per screen, adjusts for bezels, and can crop, rotate and
+          filter the picture first.
+        </dd>
+      </div>
+    </dl>
+
+    <h2 id="span">If you want one picture across every screen</h2>
+    <p>
+      SpreadPaper does this on a Mac. It reads your arrangement from macOS, you drag and zoom the photo over your
+      displays, and each one gets its own part. You can set how wide the frames between your monitors are,
+      so a horizon runs straight through. It is free and open source, and needs macOS 15 or later.
+    </p>
+    <p>
+      It leaves out some of what the windowbox.me app has: no filters, no rotation and no pictures fetched from websites. In
+      return you can have a photo for Light mode and another for Dark mode, or a set that changes with the time of day.
+    </p>
+    <div class="actions">
+      <a class="cd-button cd-button-primary cd-button-lg" href="/download/SpreadPaper.dmg" rel="nofollow" data-event="download_click" data-event-target="dmg"
+        ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
+      >
+    </div>
+
+    <h2 id="slideshow">If you want a slideshow on each screen</h2>
+    <p>
+      SpreadPaper has no slideshow, and macOS already covers most of this. Open System Settings, choose Wallpaper, pick a
+      display, then add a folder and let it shuffle. Each display can have its own folder. Dividing one
+      screen into several areas, as the Store app does, is not something macOS or SpreadPaper offers.
+    </p>
+
+    <h2 id="windows">If you are on Windows</h2>
+    <p>
+      The SpreadPaper app does not run on Windows. Windows can span a picture by itself: open Settings, Personalization,
+      Background and set the fit to Span. That works well when your monitors match. If they differ in size, or you want the
+      gap between them left out, the <a href="/wallpaper-splitter/">wallpaper splitter</a> gives you a file for each
+      monitor in your browser.
+    </p>
+    <p class="see-also">
+      Spot something out of date? <a href="https://github.com/spreadpaper/website/issues">Open an issue</a> and it gets
+      fixed. More apps for the Mac are on the <a href="/alternatives/">alternatives page</a>.
+    </p>
+  </Prose>
+</TextPage>

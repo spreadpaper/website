@@ -70,6 +70,12 @@ function extraProperties(link: HTMLElement): Properties {
 
 /** Counts link clicks, and presses of buttons tagged `data-event`, through one listener on the document. */
 function setupLinkTracking() {
+  // A page's own script raises `cd:track` for what is not a click on a link, so
+  // it need not import this file and pull it out of the shared bundle.
+  document.addEventListener('cd:track', (event) => {
+    const { event: name, properties } = (event as CustomEvent<{ event: string; properties?: Properties }>).detail
+    track(name, properties)
+  })
   document.addEventListener(
     'click',
     (event) => {

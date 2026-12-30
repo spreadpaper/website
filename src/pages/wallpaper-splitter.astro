@@ -1,0 +1,810 @@
+---
+import Icon from '../components/Icon.astro'
+import Prose from '../components/Prose.astro'
+import TextPage from '../layouts/TextPage.astro'
+import { PRESETS } from '../lib/wallpaperSize'
+
+// The desk the page opens on, and all a reader without JavaScript sees.
+const start = ['qhd27', 'qhd27'].map((id) => PRESETS.find((p) => p.id === id)!)
+const groups = [...new Set(PRESETS.map((p) => p.group))]
+const url = 'https://spreadpaper.app/wallpaper-splitter/'
+---
+
+<TextPage
+  title="Wallpaper splitter: cut one image for two or more monitors"
+  description="Free wallpaper splitter for dual, triple and mixed monitors. Get one PNG per screen at its own resolution, with the bezel gap left out. Your picture never leaves your browser."
+  socialDescription="Cut one picture into a wallpaper for each of your monitors, with the gap between them left out. Free, and nothing is uploaded."
+  eyebrow="Free tool"
+  heading="Wallpaper splitter for two or more monitors"
+  lead="Turn one picture into a separate wallpaper for each screen, so it carries on from one monitor to the next. It works on Mac, Windows and Linux, and your picture stays on your computer."
+  breadcrumb={[{ name: 'Wallpaper splitter', path: '/wallpaper-splitter/' }]}
+  schemaNodes={[
+    {
+      '@type': 'WebApplication',
+      '@id': `${url}#tool`,
+      name: 'SpreadPaper wallpaper splitter',
+      url,
+      description: 'Cuts one picture into a wallpaper file for each monitor, in the browser.',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': 'https://github.com/spreadpaper#organization' },
+    },
+  ]}
+>
+  <section class="split" id="splitter" aria-labelledby="split-heading" data-split>
+    <h2 id="split-heading" class="sr-only">Split a wallpaper</h2>
+    <noscript><p class="split-note">The splitter runs in your browser, so it needs JavaScript switched on.</p></noscript>
+
+    <div class="split-mac" data-mac hidden>
+      <p>
+        <strong>On a Mac, the free SpreadPaper app does this for you.</strong> It sets every screen at once and remembers
+        your wallpapers, so you never cut a file by hand. Needs macOS 15 or later.
+      </p>
+      <a class="cd-button cd-button-primary cd-button-md" href="/download/SpreadPaper.dmg" rel="nofollow" data-event="download_click" data-event-target="dmg"
+        ><Icon name="download-simple" width="16" height="16" />Download for macOS</a
+      >
+    </div>
+
+    <div class="split-stage" data-stage>
+      <canvas
+        data-canvas
+        width="1200"
+        height="400"
+        tabindex="0"
+        role="img"
+        aria-label="Your picture behind your screens. Drag it, or use the arrow keys, to choose what each screen shows."
+      ></canvas>
+    </div>
+
+    <div class="split-bar">
+      <label class="cd-button cd-button-primary cd-button-md split-pick">
+        <Icon name="image" width="18" height="18" /><span data-out="pick">Choose your picture</span>
+        <input type="file" accept="image/*" class="sr-only" data-file />
+      </label>
+      <label class="split-zoom">
+        <span>Zoom</span>
+        <input type="range" min="1" max="4" step="0.01" value="1" data-zoom />
+      </label>
+    </div>
+    <p class="split-note" role="status" data-out="status">This is a sample. Choose your own picture, or drop it on the screens above.</p>
+
+    <h3 class="split-title">Your screens</h3>
+    <ol class="split-list" data-list>
+      {
+        start.map((screen, index) => (
+          <li class="split-row" data-row>
+            <span class="split-num">{index + 1}</span>
+            <label class="split-field split-model">
+              <span>Screen</span>
+              <select class="cd-select" data-field="preset">
+                <button><selectedcontent></selectedcontent></button>
+                {groups.map((group) => (
+                  <optgroup label={group}>
+                    {PRESETS.filter((p) => p.group === group).map((p) => (
+                      <option value={p.id} selected={p.id === screen.id} data-pixels-w={p.pixelsW} data-pixels-h={p.pixelsH} data-inches={p.inches}>{p.name}</option>
+                    ))}
+                  </optgroup>
+                ))}
+                <hr />
+                <option value="custom">Other</option>
+              </select>
+            </label>
+            <label class="split-field">
+              <span>Pixels</span>
+              <span class="split-pair">
+                <input data-field="pixelsW" inputmode="numeric" value={screen.pixelsW} aria-label="Pixel width" />
+                <span aria-hidden="true">×</span>
+                <input data-field="pixelsH" inputmode="numeric" value={screen.pixelsH} aria-label="Pixel height" />
+              </span>
+            </label>
+            <label class="split-field">
+              <span>Inches</span>
+              <input data-field="inches" inputmode="decimal" value={screen.inches} />
+            </label>
+            <label class="split-check"><input type="checkbox" data-field="portrait" /> On its end</label>
+            <button type="button" class="split-remove" data-remove hidden aria-label={`Remove screen ${index + 1}`}>
+              <Icon name="x" width="16" height="16" />
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="split-desk">
+      <button type="button" class="cd-button cd-button-secondary cd-button-md" data-add>
+        <Icon name="plus" width="16" height="16" />Add a screen
+      </button>
+      <label class="split-field">
+        <span>Arrangement</span>
+        <select class="cd-select" data-arrangement>
+          <button><selectedcontent></selectedcontent></button>
+          <option value="row" selected>Side by side</option>
+          <option value="stack">Stacked</option>
+        </select>
+      </label>
+      <label class="split-field">
+        <span>Line up</span>
+        <select class="cd-select" data-align>
+          <button><selectedcontent></selectedcontent></button>
+          <option value="start">Top or left edges</option>
+          <option value="middle" selected>Middles</option>
+          <option value="end">Bottom or right edges</option>
+        </select>
+      </label>
+      <label class="split-field">
+        <span>Gap between pictures (mm)</span>
+        <input data-gap inputmode="decimal" value="16" />
+      </label>
+    </div>
+
+    <div class="split-result">
+      <button type="button" class="cd-button cd-button-primary cd-button-lg" data-save disabled>
+        <Icon name="download-simple" width="18" height="18" />Save all wallpapers
+      </button>
+      <ul class="split-files" data-files></ul>
+      <p class="split-note" role="status" data-out="done"></p>
+    </div>
+  </section>
+
+  <Prose>
+    <h2 id="set">Setting the files on your screens</h2>
+    <p>
+      The files are numbered from left to right, or top to bottom if your screens are stacked. Each is a PNG at the exact
+      size of its screen, so nothing gets scaled a second time.
+    </p>
+    <dl class="dl">
+      <div>
+        <dt>On a Mac</dt>
+        <dd>
+          Open System Settings, choose Wallpaper and pick a display at the top. Add its file, then do the same for the
+          next display.
+        </dd>
+      </div>
+      <div>
+        <dt>On Windows 11</dt>
+        <dd>
+          Open Settings, Personalization, Background and browse for the files. Right-click each picture under recent
+          images and choose the monitor it belongs to.
+        </dd>
+      </div>
+    </dl>
+
+    <h2 id="gap">Measuring the gap</h2>
+    <p>
+      Measure from the edge of the lit picture on one screen to the edge on the next, frames included. The splitter drops
+      that strip from your photo. A horizon or a bridge then runs behind the frames instead of jumping
+      sideways at the join. Two monitors with slim frames, pushed together, are usually 10 to 20 mm apart. <a href="/guides/bezel-compensation/">How bezel compensation works</a> shows the difference.
+    </p>
+
+    <h2 id="mixed">Screens of different sizes</h2>
+    <p>
+      The inches matter as much as the pixels. A 14-inch laptop packs its pixels much closer together than a 27-inch monitor,
+      so cutting by pixels alone makes everything on the laptop look small. The splitter works in real
+      millimetres, which keeps a tree the same height on both. If a file has to stretch your photo to fill its screen, you
+      see a warning before you save. The <a href="/wallpaper-size-calculator/">size calculator</a> tells you
+      how big a picture to look for.
+    </p>
+
+    <h2 id="mac">On a Mac, you can skip the files</h2>
+    <p>
+      Move a monitor or swap the photo and you have to cut and set every file again. SpreadPaper is a free Mac app that
+      reads your arrangement from macOS and sets every screen for you. It can also switch pictures with Light and Dark mode or
+      the time of day, which separate PNG files cannot do. It needs macOS 15 or later.
+    </p>
+    <div class="actions">
+      <a class="cd-button cd-button-primary cd-button-lg" href="/download/SpreadPaper.dmg" rel="nofollow" data-event="download_click" data-event-target="dmg"
+        ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
+      >
+    </div>
+    <p class="see-also">
+      Where to go next: <a href="/install/">what to expect the first time you open the app</a>, <a
+        href="/compare/splitwall/">how this compares with SplitWall</a> and <a
+        href="/guides/span-wallpaper-across-multiple-monitors-mac/">spanning a wallpaper on a Mac</a>.
+    </p>
+  </Prose>
+</TextPage>
+
+<script>
+  import { deskCrop, layoutDesk, splitCrops, stretch, zipFiles, type Align, type Desk, type Screen, type SplitArrangement, type View } from '../lib/wallpaperSplit'
+
+  const SAMPLE = '/photos/1200/hero-beach.webp'
+  const MAX_SCREENS = 6
+  /** Wide enough for a sharp preview, small enough to redraw on every drag. */
+  const PREVIEW_WIDTH = 2000
+
+  /** Heard by `scripts/analytics.ts`, which every page already runs. */
+  const count = (event: string, properties = {}) =>
+    document.dispatchEvent(new CustomEvent('cd:track', { detail: { event, properties } }))
+
+  const root = document.querySelector<HTMLElement>('[data-split]')
+  if (root) setup(root)
+
+  function setup(root: HTMLElement) {
+    const find = <T extends Element>(selector: string) => root.querySelector<T>(selector)!
+    const canvas = find<HTMLCanvasElement>('[data-canvas]')
+    const stage = find<HTMLElement>('[data-stage]')
+    const list = find<HTMLOListElement>('[data-list]')
+    const zoom = find<HTMLInputElement>('[data-zoom]')
+    const files = find<HTMLUListElement>('[data-files]')
+    const save = find<HTMLButtonElement>('[data-save]')
+    const add = find<HTMLButtonElement>('[data-add]')
+    const file = find<HTMLInputElement>('[data-file]')
+    const say = (name: string, text: string) => {
+      const line = find<HTMLElement>(`[data-out="${name}"]`)
+      if (line.textContent !== text) line.textContent = text
+    }
+
+    // The app only helps on a Mac. An iPad calls itself one too, and gives itself away by its touch points.
+    find<HTMLElement>('[data-mac]').hidden = !(/Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2)
+
+    let picture: ImageBitmap | HTMLImageElement | null = null
+    let preview: CanvasImageSource | null = null
+    let size = { w: 0, h: 0 }
+    let own = false
+    let busy = false
+    let desk: Desk | null = null
+    let view: View = { zoom: 1, x: 0.5, y: 0.5 }
+
+    const rows = () => [...list.querySelectorAll<HTMLElement>('[data-row]')]
+    const field = (row: Element, name: string) => row.querySelector<HTMLInputElement>(`[data-field="${name}"]`)!
+    const number = (input: HTMLInputElement) => Number(input.value.trim().replace(',', '.'))
+
+    const screens = (): Screen[] =>
+      rows().map((row) => ({
+        pixelsW: Math.round(number(field(row, 'pixelsW'))),
+        pixelsH: Math.round(number(field(row, 'pixelsH'))),
+        inches: number(field(row, 'inches')),
+        portrait: field(row, 'portrait').checked,
+      }))
+
+    function draw() {
+      const width = stage.clientWidth
+      if (!width) return
+      const ratio = Math.min(2, window.devicePixelRatio || 1)
+      const pad = 16
+      const deskW = desk?.w ?? 1200
+      const deskH = desk?.h ?? 340
+      const maxH = Math.max(220, Math.min(460, window.innerHeight * 0.55))
+      const scale = Math.min((width - pad * 2) / deskW, (maxH - pad * 2) / deskH)
+      const height = Math.round(deskH * scale + pad * 2)
+      canvas.width = Math.round(width * ratio)
+      canvas.height = Math.round(height * ratio)
+      canvas.style.height = `${height}px`
+      const ctx = canvas.getContext('2d')
+      if (!ctx || !desk || !preview) return
+      ctx.scale(ratio, ratio)
+      const left = (width - deskW * scale) / 2
+
+      const all = deskCrop(desk, size.w, size.h, view)
+      const perPixel = (deskW * scale) / all.w
+      const place = () =>
+        ctx.drawImage(preview!, left - all.x * perPixel, pad - all.y * perPixel, size.w * perPixel, size.h * perPixel)
+
+      ctx.globalAlpha = 0.25
+      place()
+      ctx.globalAlpha = 1
+      desk.screens.forEach((s, i) => {
+        const box = [left + s.x * scale, pad + s.y * scale, s.w * scale, s.h * scale] as const
+        ctx.save()
+        ctx.beginPath()
+        ctx.roundRect(...box, 5)
+        ctx.clip()
+        place()
+        ctx.restore()
+        ctx.beginPath()
+        ctx.roundRect(...box, 5)
+        ctx.lineWidth = 2
+        ctx.strokeStyle = '#e8e8ed'
+        ctx.stroke()
+        ctx.beginPath()
+        ctx.arc(box[0] + 20, box[1] + 20, 12, 0, Math.PI * 2)
+        ctx.fillStyle = '#16161acc'
+        ctx.fill()
+        ctx.fillStyle = '#e8e8ed'
+        ctx.font = '600 13px Inter Variable, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.fillText(String(i + 1), box[0] + 20, box[1] + 21)
+      })
+    }
+
+    function render() {
+      const wanted = screens()
+      const arrangement = find<HTMLSelectElement>('[data-arrangement]').value as SplitArrangement
+      const align = find<HTMLSelectElement>('[data-align]').value as Align
+      desk = layoutDesk(wanted, arrangement, align, number(find<HTMLInputElement>('[data-gap]')))
+
+      rows().forEach((row, index) => {
+        row.querySelector('.split-num')!.textContent = String(index + 1)
+        const remove = row.querySelector('[data-remove]')!
+        remove.toggleAttribute('hidden', wanted.length < 2)
+        remove.setAttribute('aria-label', `Remove screen ${index + 1}`)
+      })
+      add.hidden = wanted.length >= MAX_SCREENS
+      save.disabled = busy || !own || !desk
+
+      files.replaceChildren(
+        ...(own && desk
+          ? desk.screens.map((s, i) => {
+              const item = document.createElement('li')
+              const button = document.createElement('button')
+              button.type = 'button'
+              button.className = 'cd-button cd-button-secondary cd-button-md'
+              button.dataset.one = String(i)
+              button.disabled = busy
+              button.textContent = `Screen ${i + 1}, ${s.pixelsW} × ${s.pixelsH}`
+              item.append(button)
+              return item
+            })
+          : []),
+      )
+      note()
+      draw()
+    }
+
+    function note() {
+      if (!own) return
+      if (!desk) return say('status', 'Fill in the pixels and inches of every screen to carry on.')
+      const factor = stretch(desk, splitCrops(desk, size.w, size.h, view))
+      say(
+        'status',
+        factor > 1.05
+          ? `Your picture is ${size.w} × ${size.h}, so it gets stretched ${factor.toFixed(1)} times and may look soft. A larger picture or less zoom fixes that.`
+          : `Your picture is ${size.w} × ${size.h}, sharp on every screen.`,
+      )
+    }
+
+    function show(next: ImageBitmap | HTMLImageElement, w: number, h: number, isOwn: boolean) {
+      if (picture instanceof ImageBitmap) picture.close()
+      picture = next
+      size = { w, h }
+      own = isOwn
+      view = { zoom: 1, x: 0.5, y: 0.5 }
+      zoom.value = '1'
+      const small = document.createElement('canvas')
+      small.width = Math.min(PREVIEW_WIDTH, w)
+      small.height = Math.max(1, Math.round((h * small.width) / w))
+      const ctx = small.getContext('2d')!
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(next, 0, 0, small.width, small.height)
+      preview = small
+      render()
+    }
+
+    async function open(chosen: File | undefined) {
+      if (!chosen || busy) return
+      try {
+        const bitmap = await createImageBitmap(chosen)
+        show(bitmap, bitmap.width, bitmap.height, true)
+        say('pick', 'Choose another picture')
+        say('done', '')
+        count('splitter_open')
+      } catch {
+        say('status', 'Your browser cannot read that file. Try a JPEG, PNG or WebP.')
+      }
+    }
+
+    /** Cuts one screen's file. A canvas past the browser's limit gives no blob, which counts as a failure. */
+    async function cut(index: number): Promise<Blob> {
+      const s = desk!.screens[index]
+      const crop = splitCrops(desk!, size.w, size.h, view)[index]
+      const out = document.createElement('canvas')
+      out.width = s.pixelsW
+      out.height = s.pixelsH
+      const ctx = out.getContext('2d')
+      if (!ctx) throw new Error('no canvas')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(picture!, crop.x, crop.y, crop.w, crop.h, 0, 0, s.pixelsW, s.pixelsH)
+      const blob = await new Promise<Blob | null>((done) => out.toBlob(done, 'image/png'))
+      out.width = 0
+      if (!blob) throw new Error('no file')
+      return blob
+    }
+
+    const nameOf = (index: number) => {
+      const s = desk!.screens[index]
+      return `wallpaper-${index + 1}-${s.pixelsW}x${s.pixelsH}.png`
+    }
+
+    function hand(blob: Blob, name: string) {
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(blob)
+      link.download = name
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 60_000)
+    }
+
+    async function exporting(work: () => Promise<string>) {
+      if (busy || !own || !desk) return
+      busy = true
+      const total = desk.screens.length
+      render()
+      say('done', 'Cutting your picture.')
+      try {
+        say('done', await work())
+        count('splitter_save', { screens: total })
+      } catch {
+        say('done', 'That did not work. Your browser may be out of memory: try a smaller picture, or save one screen at a time.')
+      }
+      busy = false
+      render()
+    }
+
+    save.addEventListener('click', () =>
+      exporting(async () => {
+        const parts = []
+        for (let i = 0; i < desk!.screens.length; i++) {
+          parts.push({ name: nameOf(i), bytes: new Uint8Array(await (await cut(i)).arrayBuffer()) })
+        }
+        if (parts.length === 1) hand(new Blob([parts[0].bytes], { type: 'image/png' }), parts[0].name)
+        else hand(new Blob([zipFiles(parts)], { type: 'application/zip' }), 'wallpapers.zip')
+        return 'Saved to your downloads. Set each file on the screen with the same number.'
+      }),
+    )
+    files.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-one]')
+      if (!button) return
+      const index = Number(button.dataset.one)
+      exporting(async () => {
+        hand(await cut(index), nameOf(index))
+        return `Saved the wallpaper for screen ${index + 1} to your downloads.`
+      })
+    })
+
+    root.addEventListener('input', (event) => {
+      if (busy) return
+      const target = event.target as HTMLElement
+      if (target === file) return
+      if (target === zoom) {
+        view.zoom = Number(zoom.value)
+        note()
+        return draw()
+      }
+      const row = target.closest('[data-row]')
+      if (row && target.matches('[data-field="preset"]')) {
+        const preset = (target as HTMLSelectElement).selectedOptions[0]?.dataset
+        for (const name of ['pixelsW', 'pixelsH', 'inches']) if (preset?.[name]) field(row, name).value = preset[name]
+      } else if (row && !target.matches('[type="checkbox"]')) {
+        row.querySelector<HTMLSelectElement>('[data-field="preset"]')!.value = 'custom'
+      }
+      render()
+    })
+    file.addEventListener('change', () => {
+      open(file.files?.[0])
+      file.value = ''
+    })
+
+    list.addEventListener('click', (event) => {
+      const remove = (event.target as Element).closest('[data-remove]')
+      if (!remove || busy || rows().length < 2) return
+      remove.closest('[data-row]')!.remove()
+      render()
+      add.focus()
+    })
+    add.addEventListener('click', () => {
+      if (busy) return
+      const last = rows().at(-1)!
+      const copy = last.cloneNode(true) as HTMLElement
+      list.append(copy)
+      // cloneNode keeps attribute values but not what a reader typed or picked.
+      const twins = copy.querySelectorAll<HTMLInputElement>('[data-field]')
+      last.querySelectorAll<HTMLInputElement>('[data-field]').forEach((source, i) => {
+        if (source.type === 'checkbox') twins[i].checked = source.checked
+        else twins[i].value = source.value
+      })
+      render()
+    })
+
+    /** Moves the picture by a distance on the page, as far as it has room to go. */
+    function move(dx: number, dy: number) {
+      if (!desk || !size.w) return
+      const all = deskCrop(desk, size.w, size.h, view)
+      const pad = 16
+      const perPixel = Math.min((canvas.clientWidth - pad * 2) / desk.w, (canvas.clientHeight - pad * 2) / desk.h) * (desk.w / all.w)
+      const clamp = (n: number) => Math.min(1, Math.max(0, n))
+      if (size.w - all.w > 0.5) view.x = clamp(view.x - dx / perPixel / (size.w - all.w))
+      if (size.h - all.h > 0.5) view.y = clamp(view.y - dy / perPixel / (size.h - all.h))
+      draw()
+    }
+    let from: { x: number; y: number } | null = null
+    canvas.addEventListener('pointerdown', (event) => {
+      if (busy) return
+      from = { x: event.clientX, y: event.clientY }
+      canvas.setPointerCapture(event.pointerId)
+    })
+    canvas.addEventListener('pointermove', (event) => {
+      if (!from) return
+      move(event.clientX - from.x, event.clientY - from.y)
+      from = { x: event.clientX, y: event.clientY }
+    })
+    for (const end of ['pointerup', 'pointercancel']) canvas.addEventListener(end, () => (from = null))
+    canvas.addEventListener('keydown', (event) => {
+      const step = event.shiftKey ? 40 : 8
+      const by = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[event.key]
+      if (!by || busy) return
+      event.preventDefault()
+      move(by[0], by[1])
+    })
+
+    // Anywhere on the tool, so a file that misses the preview does not replace the page.
+    root.addEventListener('dragover', (event) => {
+      event.preventDefault()
+      stage.dataset.over = ''
+    })
+    root.addEventListener('dragleave', () => delete stage.dataset.over)
+    root.addEventListener('drop', (event) => {
+      event.preventDefault()
+      delete stage.dataset.over
+      open(event.dataTransfer?.files[0])
+    })
+
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(draw).observe(stage)
+    render()
+    const sample = new Image()
+    sample.addEventListener('load', () => {
+      if (!own) show(sample, sample.naturalWidth, sample.naturalHeight, false)
+    })
+    sample.src = SAMPLE
+  }
+</script>
+
+<style is:global>
+  .split {
+    margin-bottom: 4rem;
+  }
+
+  .split-mac {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    border: 1px solid var(--color-cd-border);
+    border-radius: var(--radius-inset);
+    background: var(--color-cd-bg-secondary);
+  }
+
+  .split-mac[hidden] {
+    display: none;
+  }
+
+  .split-mac p {
+    flex: 1 1 24rem;
+    max-width: 62ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .split-mac strong {
+    font-weight: 600;
+    color: var(--color-cd-text);
+  }
+
+  .split-stage {
+    border: 1px solid var(--color-cd-border);
+    border-radius: var(--radius-inset);
+    background: var(--color-cd-canvas);
+    overflow: hidden;
+  }
+
+  .split-stage[data-over] {
+    border-color: var(--color-cd-accent);
+  }
+
+  .split-stage canvas {
+    display: block;
+    width: 100%;
+    cursor: grab;
+    /* A sideways drag moves the picture and an upward one still scrolls a phone. */
+    touch-action: pan-y;
+  }
+
+  .split-stage canvas:active {
+    cursor: grabbing;
+  }
+
+  .split-stage canvas:focus-visible {
+    outline: 2px solid var(--color-cd-accent);
+    outline-offset: -2px;
+  }
+
+  .split-bar {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .split-pick {
+    cursor: pointer;
+  }
+
+  .split-pick:focus-within {
+    outline: 2px solid var(--color-cd-accent);
+    outline-offset: 2px;
+  }
+
+  .split-zoom {
+    flex: 1 1 14rem;
+    max-width: 24rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-cd-text);
+  }
+
+  .split-zoom input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    accent-color: var(--color-cd-accent);
+  }
+
+  .split-note {
+    margin-top: 0.75rem;
+    max-width: 62ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .split-title {
+    margin-top: 2rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-cd-text);
+  }
+
+  .split-list {
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+    border-top: 1px solid var(--color-cd-border);
+  }
+
+  .split-row {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(12rem, 1.6fr) minmax(10rem, 1fr) 6rem auto 2.75rem;
+    gap: 0.75rem 1rem;
+    align-items: end;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-cd-border);
+  }
+
+  @media (max-width: 60rem) {
+    .split-row {
+      grid-template-columns: 1.5rem 1fr 2.75rem;
+    }
+
+    .split-row > .split-field,
+    .split-row > .split-check {
+      grid-column: 2;
+    }
+
+    .split-row > .split-num {
+      grid-area: 1 / 1;
+    }
+
+    .split-row > .split-remove {
+      grid-area: 1 / 3;
+    }
+  }
+
+  .split-num {
+    padding-bottom: 0.6rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .split-field {
+    display: grid;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .split-pair {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .split input[inputmode] {
+    width: 100%;
+    min-width: 0;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--color-cd-border-strong);
+    border-radius: 8px;
+    background: var(--color-cd-canvas);
+    color: var(--color-cd-text);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The size of .cd-select under a finger, and 16px so iOS leaves the zoom alone. */
+  @media (pointer: coarse) {
+    .split input[inputmode] {
+      height: 2.75rem;
+      font-size: 1rem;
+    }
+  }
+
+  .split input[inputmode]:focus-visible,
+  .split-check input:focus-visible,
+  .split-zoom input:focus-visible,
+  .split-remove:focus-visible {
+    outline: 2px solid var(--color-cd-accent);
+    outline-offset: 2px;
+  }
+
+  .split-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    font-size: 0.875rem;
+    color: var(--color-cd-text);
+    cursor: pointer;
+  }
+
+  .split-check input {
+    accent-color: var(--color-cd-accent);
+  }
+
+  .split-remove {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 8px;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .split-remove[hidden] {
+    display: none;
+  }
+
+  .split-remove:hover {
+    color: var(--color-cd-text);
+  }
+
+  .split-desk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem;
+  }
+
+  .split-result {
+    margin-top: 2rem;
+  }
+
+  .split-result button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .split-files {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .split-files:empty {
+    display: none;
+  }
+</style>
