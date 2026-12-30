@@ -108,3 +108,13 @@ export function ratioLabel(ratio: number): string {
   const match = common.find(([, value]) => Math.abs(value - ratio) / value < 0.02)
   return match ? match[0] : `${ratio.toFixed(2)}:1`
 }
+
+/**
+ * A Wikimedia Commons search for photographs at least this big. Every file
+ * there states its licence. `filew:>N` means N or more, not strictly more.
+ */
+export function imageSearchUrl({ width, height, ratio }: WallpaperSize): string {
+  const subject = ratio >= 2 ? 'panorama' : 'landscape'
+  const query = new URLSearchParams({ search: `${subject} filew:>${width} fileh:>${height}`, ns6: '1' })
+  return `https://commons.wikimedia.org/w/index.php?${query}`
+}

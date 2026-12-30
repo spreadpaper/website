@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.4](https://github.com/spreadpaper/website/compare/v1.17.3...v1.17.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* send visitors to licensed photos and drop links to app directories ([#69](https://github.com/spreadpaper/website/issues/69)) ([6e845e1](https://github.com/spreadpaper/website/commit/6e845e150ff1079248572b35f838cd31246fdb53))
+
 ## [1.17.3](https://github.com/spreadpaper/website/compare/v1.17.2...v1.17.3) (2026-12-30)
 
 

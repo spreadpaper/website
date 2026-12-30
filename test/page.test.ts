@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 import { JSDOM } from 'jsdom'
 import { people } from '../src/lib/count.ts'
 import { DISPLAY_GAP } from '../src/lib/displays.ts'
-import { PRESETS, ratioLabel, wallpaperSize } from '../src/lib/wallpaperSize.ts'
+import { imageSearchUrl, PRESETS, ratioLabel, wallpaperSize } from '../src/lib/wallpaperSize.ts'
 import { downloadTarget } from '../worker/download.ts'
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -1400,6 +1400,8 @@ check('a portrait 1440p beside a landscape one wants 4000 by 2560', tall?.width 
 const stacked = wallpaperSize([preset('uhd27'), preset('uhd27')], 'stack')
 check('two 4K monitors stacked want 3840 by 4320', stacked?.width === 3840 && stacked?.height === 4320, JSON.stringify(stacked))
 check('no displays, no answer', wallpaperSize([]) === null)
+check('the photo search asks for the size worked out',
+  new URL(imageSearchUrl(mixed!)).searchParams.get('search') === 'panorama filew:>10240 fileh:>2880', imageSearchUrl(mixed!))
 
 console.log('\nmenus')
 const unstyled = readdirSync(site, { recursive: true, encoding: 'utf8' })
