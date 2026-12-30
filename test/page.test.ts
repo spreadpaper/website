@@ -1390,6 +1390,9 @@ check('and so does GitHub being out of reach',
 const downloadButton = doc.querySelector('#download .cd-button-primary')!
 check('the homepage button takes that route and is counted',
   downloadButton.getAttribute('href') === '/download/SpreadPaper.dmg' && downloadButton.getAttribute('data-event') === 'download_click')
+const detours = builtPages.filter((file) => /<a[^>]*class="[^"]*cd-button-primary[^>]*href="https:\/\/github\.com\/[^"]*\/releases/.test(readFileSync(file, 'utf8')))
+check('no main button on any page sends people to the release page', detours.length === 0,
+  detours.map((file) => file.slice(site.length)).join(', '))
 
 console.log('\nthe wallpaper size calculator')
 const preset = (id: string, portrait = false) => ({ ...PRESETS.find((p) => p.id === id)!, portrait })
