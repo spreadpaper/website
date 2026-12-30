@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.0](https://github.com/spreadpaper/website/compare/v1.17.4...v1.18.0) (2026-12-30)
+
+
+### Features
+
+* add a wallpaper splitter and compare SplitWall and MultiWall ([#72](https://github.com/spreadpaper/website/issues/72)) ([0d223d4](https://github.com/spreadpaper/website/commit/0d223d47c13d081ad5a3867746031a73f2fa6821))
+
 ## [1.17.4](https://github.com/spreadpaper/website/compare/v1.17.3...v1.17.4) (2026-12-30)
 
 
