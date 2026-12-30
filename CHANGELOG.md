@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.20.0](https://github.com/spreadpaper/website/compare/v1.19.0...v1.20.0) (2026-12-30)
+
+
+### Features
+
+* offer the app at the top of the multi-monitor guides ([#76](https://github.com/spreadpaper/website/issues/76)) ([cb21b15](https://github.com/spreadpaper/website/commit/cb21b15f7321ab4433b89fa0ff2997c318d40306))
+
+
+### Bug Fixes
+
+* keep the dual monitor guide to two screens ([#79](https://github.com/spreadpaper/website/issues/79)) ([b885ae7](https://github.com/spreadpaper/website/commit/b885ae7b55b1c1ddd1345fd3c30c70bc739ba1e6))
+* start the download from every guide and comparison page ([#77](https://github.com/spreadpaper/website/issues/77)) ([b271ba0](https://github.com/spreadpaper/website/commit/b271ba02feb6d9f4e1fec9613cd628f11a9610de))
+* tell searchers the spanning guide has a quick way and a manual way ([#78](https://github.com/spreadpaper/website/issues/78)) ([5b48aaf](https://github.com/spreadpaper/website/commit/5b48aaf70101368f7e211fd5651ca1a12f7c52ee))
+
 ## [1.19.0](https://github.com/spreadpaper/website/compare/v1.18.0...v1.19.0) (2026-12-30)
 
 
