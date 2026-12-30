@@ -30,7 +30,7 @@ const updatedLabel = '30 December 2026'
 
     <h2>The app checks for updates</h2>
     <p>
-      When you open it, it asks GitHub whether a newer version exists. GitHub sees your IP address and the app's
+      When you open it, and once a day while it stays open, it asks GitHub whether a newer version exists. GitHub sees your IP address and the app's
       version, the same as every web server you have ever met. Block <code class="cd-code"
         >api.github.com</code
       > and the check stops. It lives in <a
@@ -52,6 +52,13 @@ const updatedLabel = '30 December 2026'
       your Mac, which is not tied to your name, your Apple account or your hardware. They go to <a
         href="https://posthog.com/">PostHog</a
       > in the United States, which is set not to store your IP address or look up where you are.
+    </p>
+    <p>
+      Version 1.15.0 and older send them straight to <code class="cd-code">us.i.posthog.com</code>. Newer
+      versions send them to <code class="cd-code">spreadpaper.app</code>, and this site's server at
+      Cloudflare passes them on to PostHog, so a firewall on your Mac asks about an address you
+      recognize. Cloudflare and PostHog both receive your IP address with each request, as any server does.
+      Block the address your version uses and nothing is counted. The app works the same without it.
     </p>
     <p>
       To stop them, open Settings, General and turn off <strong>Share anonymous usage data</strong>.

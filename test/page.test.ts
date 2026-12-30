@@ -29,9 +29,10 @@ import { JSDOM } from 'jsdom'
 import { people } from '../src/lib/count.ts'
 import { DISPLAY_GAP } from '../src/lib/displays.ts'
 import { imageSearchUrl, PRESETS, ratioLabel, wallpaperSize } from '../src/lib/wallpaperSize.ts'
-import { layoutDesk, splitCrops, stretch, zipFiles } from '../src/lib/wallpaperSplit.ts'
+import { layoutDesk, missingSizes, splitCrops, stretch, zipFiles } from '../src/lib/wallpaperSplit.ts'
 import { downloadTarget } from '../worker/download.ts'
 import { photos } from '../worker/photos.ts'
+import worker from '../worker/index.ts'
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const html = readFileSync(join(site, 'index.html'), 'utf8')
@@ -1482,6 +1483,9 @@ check('a screen on its end gets a portrait file', onEnd.screens[0].pixelsW === 1
 const column = layoutDesk([screen('qhd27'), screen('fhd24')], 'stack', 'end')!
 check('a stack runs down and lines up on the right',
   column.screens[1].y > 0 && near(column.screens[1].x + column.screens[1].w, column.w))
+check('the sizes still to fill in come in page order',
+  JSON.stringify(missingSizes([{ pixelsW: 2560, pixelsH: NaN, inches: 0, portrait: false }, screen('qhd27'), { ...screen('qhd27'), pixelsW: -1 }])
+    .map((m) => `${m.index} ${m.field}`)) === '["0 pixelsH","0 inches","2 pixelsW"]')
 check('a screen without a size gives no desk', layoutDesk([{ pixelsW: 0, pixelsH: 1440, inches: 27, portrait: false }]) === null)
 
 const zipDir = mkdtempSync(join(tmpdir(), 'splitter-'))
@@ -1492,6 +1496,27 @@ writeFileSync(join(zipDir, 'w.zip'), zipFiles([
 const unzipped = spawnSync('unzip', ['-p', join(zipDir, 'w.zip')], { encoding: 'utf8' })
 check('unzip reads the archive back', unzipped.status === 0 && unzipped.stdout === 'firstsecond file', unzipped.stderr)
 rmSync(zipDir, { recursive: true })
+
+console.log('\nusage counts from the app')
+// Installed copies of the app keep posting to this address, so it can never move.
+const sent: { url: string; init: RequestInit }[] = []
+const realFetch = globalThis.fetch
+globalThis.fetch = async (url, init) => {
+  sent.push({ url: String(url), init: init! })
+  return new Response('{"status":"Ok"}')
+}
+const counted = await worker.fetch(new Request('https://spreadpaper.app/ingest/i/v0/e/', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: '{"event":"app_opened"}',
+}), { ASSETS: { fetch: async () => new Response(null, { status: 404 }) } })
+globalThis.fetch = realFetch
+check('a count from the app reaches PostHog unchanged',
+  counted.status === 200 && sent.length === 1 && sent[0].url === 'https://us.i.posthog.com/i/v0/e/'
+    && sent[0].init.method === 'POST' && await new Response(sent[0].init.body).text() === '{"event":"app_opened"}',
+  JSON.stringify(sent.map((s) => s.url)))
+check('Cloudflare runs the worker for that address',
+  readFileSync(join(site, '..', 'wrangler.jsonc'), 'utf8').includes('"/ingest/*"'))
 
 console.log('\nmenus')
 const unstyled = readdirSync(site, { recursive: true, encoding: 'utf8' })

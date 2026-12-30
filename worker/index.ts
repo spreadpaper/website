@@ -3,7 +3,9 @@ import { photos, type PhotosEnv } from './photos.ts'
 
 /**
  * Forwards `/ingest/*` to PostHog's US cloud, so the site's analytics travel
- * as first-party requests. Everything else is a static asset that Cloudflare
+ * as first-party requests. The Mac app posts its usage counts to
+ * `/ingest/i/v0/e/` too, and copies already installed keep that address for
+ * good: never move or drop it. Everything else is a static asset that Cloudflare
  * serves before this script runs: `run_worker_first` in `wrangler.jsonc` sends
  * only `/ingest/*`, the download and `/api/*` here, so page views of the site itself
  * never invoke it.

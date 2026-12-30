@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.22.0](https://github.com/spreadpaper/website/compare/v1.21.0...v1.22.0) (2026-12-30)
+
+
+### Features
+
+* walk through the wallpaper splitter in three steps ([#84](https://github.com/spreadpaper/website/issues/84)) ([a90003a](https://github.com/spreadpaper/website/commit/a90003aff58c79b6c57b5eedc3c400d4f2be7a68))
+
+## [1.21.0](https://github.com/spreadpaper/website/compare/v1.20.0...v1.21.0) (2026-12-30)
+
+
+### Features
+
+* show how to update SpreadPaper and why the old version can stay ([#82](https://github.com/spreadpaper/website/issues/82)) ([2a1ec99](https://github.com/spreadpaper/website/commit/2a1ec99f51e96abf317565788ce05b587cd92b4e))
+
 ## [1.20.0](https://github.com/spreadpaper/website/compare/v1.19.0...v1.20.0) (2026-12-30)
 
 
