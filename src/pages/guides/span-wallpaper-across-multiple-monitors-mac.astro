@@ -1,4 +1,5 @@
 ---
+import GuideDownload from '../../components/GuideDownload.astro'
 import Icon from '../../components/Icon.astro'
 import Prose from '../../components/Prose.astro'
 import TextPage from '../../layouts/TextPage.astro'
@@ -13,6 +14,8 @@ import TextPage from '../../layouts/TextPage.astro'
   lead="macOS gives each display its own wallpaper. This is the whole job of running one image across all of them, from sizing the photograph to lining the picture up across the gaps between the screens."
 >
   <Prose>
+    <GuideDownload />
+
     <h2 id="macos">How macOS handles wallpaper</h2>
     <p>
       Each display takes its own image. System Settings sets one image per display, and macOS runs
