@@ -5,7 +5,7 @@ import TextPage from '../layouts/TextPage.astro'
 /**
  * Short on purpose. With no account and no database, a long policy is padding
  * around a few true sentences. What survives is only what a reader could be
- * surprised by: the update check, the app's usage counts, the visit count, the
+ * surprised by: the update check, the app's usage counts, its photo search, the visit count, the
  * third parties this page touches, and email. The usage counts have to match
  * Analytics.swift in the app and the Privacy section of its README.
  */
@@ -68,6 +68,16 @@ const updatedLabel = '30 December 2026'
         href="https://github.com/spreadpaper/SpreadPaper/blob/main/SpreadPaper/Services/Analytics.swift"
         >Analytics.swift</a
       >.
+    </p>
+
+    <h2>Looking for a photo online</h2>
+    <p>
+      Since version 1.16, the app can search Unsplash for a free photo. Your search words go to <code class="cd-code"
+        >spreadpaper.app</code
+      >, where this site's server asks Unsplash and keeps the results for up to 30 days, without noting who searched.
+      The photos load from Unsplash itself, which then gets your IP address, and it hears which photo you used, so the
+      photographer sees it counted. Its <a href="https://unsplash.com/privacy">privacy policy</a> covers the rest. Leave
+      the search closed and none of this happens.
     </p>
 
     <h2>This website</h2>
