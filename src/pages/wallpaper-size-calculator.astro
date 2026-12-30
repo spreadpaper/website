@@ -2,13 +2,12 @@
 import Icon from '../components/Icon.astro'
 import Prose from '../components/Prose.astro'
 import TextPage from '../layouts/TextPage.astro'
-import { PRESETS, ratioLabel, wallpaperSize } from '../lib/wallpaperSize'
+import { imageSearchUrl, PRESETS, ratioLabel, wallpaperSize } from '../lib/wallpaperSize'
 
 // What the page shows before the script runs, and all a reader without JavaScript gets.
 const start = ['qhd27', 'qhd27']
 const groups = [...new Set(PRESETS.map((p) => p.group))]
 const startSize = wallpaperSize(start.map((id) => ({ ...PRESETS.find((p) => p.id === id)!, portrait: false })))!
-const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast=${w}x${h}&sorting=toplist`
 ---
 
 <TextPage
@@ -17,7 +16,7 @@ const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast
   socialDescription="How big does a wallpaper have to be for your monitors? Pick your displays and get the pixel size, Retina screens and portrait monitors included."
   eyebrow="Calculator"
   heading="How big a wallpaper your displays need"
-  lead="Add the displays on your desk. You get the smallest image that covers all of them without going soft, and a search link for wallpapers at that size."
+  lead="Add the displays on your desk. You get the smallest image that covers all of them without going soft, and a link to photos that are big enough."
   breadcrumb={[{ name: 'Wallpaper size calculator', path: '/wallpaper-size-calculator/' }]}
 >
   <section class="calc" aria-labelledby="calc-heading" data-calc>
@@ -81,7 +80,7 @@ const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast
       <p class="cd-eyebrow">Your wallpaper needs at least</p>
       <p class="calc-size"><span data-out="size">{startSize.width.toLocaleString('en-US')} × {startSize.height.toLocaleString('en-US')}</span> pixels</p>
       <p class="calc-meta">
-        Aspect ratio <span data-out="ratio">{ratioLabel(startSize.ratio)}</span>. <a href={wallhaven(startSize.width, startSize.height)} data-out="search" rel="nofollow noopener">Find wallpapers this size on Wallhaven</a>
+        Aspect ratio <span data-out="ratio">{ratioLabel(startSize.ratio)}</span>. <a href={imageSearchUrl(startSize)} data-out="search" rel="nofollow noopener">Find photos this size on Wikimedia Commons</a>
       </p>
       <p class="calc-meta" data-out="retina" hidden>
         A Retina display doubles the pixels the whole image needs, so every screen stays as sharp as the sharpest one.
@@ -136,7 +135,7 @@ const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast
 </TextPage>
 
 <script>
-  import { PRESETS, ratioLabel, wallpaperSize, type Arrangement, type DisplaySpec } from '../lib/wallpaperSize'
+  import { imageSearchUrl, PRESETS, ratioLabel, wallpaperSize, type Arrangement, type DisplaySpec } from '../lib/wallpaperSize'
 
   const root = document.querySelector<HTMLElement>('[data-calc]')
   const list = root?.querySelector<HTMLOListElement>('[data-calc-list]')
@@ -166,7 +165,7 @@ const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast
     if (size) {
       out('size')!.textContent = `${size.width.toLocaleString('en-US')} × ${size.height.toLocaleString('en-US')}`
       out('ratio')!.textContent = ratioLabel(size.ratio)
-      out('search')!.setAttribute('href', `https://wallhaven.cc/search?atleast=${size.width}x${size.height}&sorting=toplist`)
+      out('search')!.setAttribute('href', imageSearchUrl(size))
       out('retina')!.hidden = size.scale < 1.5 || displays.length < 2
     } else {
       out('size')!.textContent = '—'
