@@ -36,7 +36,15 @@ export type View = { zoom: number; x: number; y: number }
 
 const MM_PER_INCH = 25.4
 
-const usable = (s: Screen) => [s.pixelsW, s.pixelsH, s.inches].every((n) => Number.isFinite(n) && n > 0)
+export type SizeField = 'pixelsW' | 'pixelsH' | 'inches'
+
+const SIZE_FIELDS: SizeField[] = ['pixelsW', 'pixelsH', 'inches']
+
+/** Every size still to fill in, in the order the fields stand on the page. */
+export const missingSizes = (screens: Screen[]): { index: number; field: SizeField }[] =>
+  screens.flatMap((s, index) =>
+    SIZE_FIELDS.filter((field) => !(Number.isFinite(s[field]) && s[field] > 0)).map((field) => ({ index, field })),
+  )
 
 /**
  * Puts the screens on a desk with `gap` millimetres between each pair.
@@ -44,7 +52,7 @@ const usable = (s: Screen) => [s.pixelsW, s.pixelsH, s.inches].every((n) => Numb
  * @returns null when a screen has no usable size, or there are none.
  */
 export function layoutDesk(screens: Screen[], arrangement: SplitArrangement = 'row', align: Align = 'middle', gap = 0): Desk | null {
-  if (!screens.length || !screens.every(usable)) return null
+  if (!screens.length || missingSizes(screens).length) return null
   const space = Number.isFinite(gap) && gap > 0 ? gap : 0
 
   const sized = screens.map((s) => {

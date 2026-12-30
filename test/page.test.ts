@@ -29,7 +29,7 @@ import { JSDOM } from 'jsdom'
 import { people } from '../src/lib/count.ts'
 import { DISPLAY_GAP } from '../src/lib/displays.ts'
 import { imageSearchUrl, PRESETS, ratioLabel, wallpaperSize } from '../src/lib/wallpaperSize.ts'
-import { layoutDesk, splitCrops, stretch, zipFiles } from '../src/lib/wallpaperSplit.ts'
+import { layoutDesk, missingSizes, splitCrops, stretch, zipFiles } from '../src/lib/wallpaperSplit.ts'
 import { downloadTarget } from '../worker/download.ts'
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -1432,6 +1432,9 @@ check('a screen on its end gets a portrait file', onEnd.screens[0].pixelsW === 1
 const column = layoutDesk([screen('qhd27'), screen('fhd24')], 'stack', 'end')!
 check('a stack runs down and lines up on the right',
   column.screens[1].y > 0 && near(column.screens[1].x + column.screens[1].w, column.w))
+check('the sizes still to fill in come in page order',
+  JSON.stringify(missingSizes([{ pixelsW: 2560, pixelsH: NaN, inches: 0, portrait: false }, screen('qhd27'), { ...screen('qhd27'), pixelsW: -1 }])
+    .map((m) => `${m.index} ${m.field}`)) === '["0 pixelsH","0 inches","2 pixelsW"]')
 check('a screen without a size gives no desk', layoutDesk([{ pixelsW: 0, pixelsH: 1440, inches: 27, portrait: false }]) === null)
 
 const zipDir = mkdtempSync(join(tmpdir(), 'splitter-'))
