@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.23.0](https://github.com/spreadpaper/website/compare/v1.22.0...v1.23.0) (2026-12-30)
+
+
+### Features
+
+* explain that the app's usage counts travel through this site ([#86](https://github.com/spreadpaper/website/issues/86)) ([ce38379](https://github.com/spreadpaper/website/commit/ce38379f4f37ee0d2fa14b6ce0b5318f2b93b6f7))
+
 ## [1.22.0](https://github.com/spreadpaper/website/compare/v1.21.0...v1.22.0) (2026-12-30)
 
 
