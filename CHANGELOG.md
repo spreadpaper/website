@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.2](https://github.com/spreadpaper/website/compare/v1.17.1...v1.17.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* make the display menu on the size calculator easier to read and use ([#65](https://github.com/spreadpaper/website/issues/65)) ([4daed11](https://github.com/spreadpaper/website/commit/4daed11f6d70b050c1c9bb3163e8a48ce87365c4))
+
 ## [1.17.1](https://github.com/spreadpaper/website/compare/v1.17.0...v1.17.1) (2026-12-29)
 
 
