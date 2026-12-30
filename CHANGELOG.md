@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.0](https://github.com/spreadpaper/website/compare/v1.21.0...v1.22.0) (2026-12-30)
+
+
+### Features
+
+* walk through the wallpaper splitter in three steps ([#84](https://github.com/spreadpaper/website/issues/84)) ([a90003a](https://github.com/spreadpaper/website/commit/a90003aff58c79b6c57b5eedc3c400d4f2be7a68))
+
 ## [1.21.0](https://github.com/spreadpaper/website/compare/v1.20.0...v1.21.0) (2026-12-30)
 
 
