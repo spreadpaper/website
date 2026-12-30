@@ -89,7 +89,12 @@ const groups: { title: string; entries: Entry[] }[] = [
       {
         id: 'updates',
         q: 'How do I get updates?',
-        a: 'The Updates tab in Settings tells you when a new version is out and links to it. With Homebrew, <code class="cd-code">brew upgrade</code> installs it for you.',
+        a: 'SpreadPaper tells you when a new version is out and shows the steps, which take about a minute. With Homebrew, <code class="cd-code">brew upgrade</code> installs it for you. <a href="/install/#update">How to update</a>.',
+      },
+      {
+        id: 'old-version',
+        q: 'I updated. Why do I still see the old version?',
+        a: 'Either the app was still open, so Finder could not replace it, or there is an older copy in another folder and Spotlight opened that one. Quit SpreadPaper with ⌘Q, replace it in Applications and open it from there. From version 1.15, an old copy that finds a newer one in Applications offers to switch.',
       },
       {
         id: 'data',

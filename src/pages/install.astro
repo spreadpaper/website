@@ -37,14 +37,30 @@ const release = await latestRelease()
       <li>Open the DMG and drag SpreadPaper into Applications.</li>
       <li>Open SpreadPaper from Applications.</li>
     </ol>
-    <p>The Updates tab in its Settings tells you when a newer version is out.</p>
 
     <h2 id="first-launch">The first time you open it</h2>
     <p>
       Either way, macOS warns that it cannot verify the app, because SpreadPaper is not signed with a paid
-      Apple Developer ID. You allow it once and macOS stops asking. <a href="/help/">The help page shows both ways to
+      Apple Developer ID. You allow it once for each version you install. <a href="/help/">The help page shows both ways to
       allow it</a>, with screenshots.
     </p>
+    <p>
+      A short setup then helps you put up your first wallpaper. To look around first, click <strong>Skip for now</strong>
+      and start without an image.
+    </p>
+
+    <h2 id="update">Update to a new version</h2>
+    <p>
+      SpreadPaper tells you when a new version is out. Your wallpapers and settings stay as they are. If you
+      installed it with Homebrew, run <code class="cd-code">brew update && brew upgrade --cask spreadpaper/tap/spreadpaper</code>.
+      With the DMG:
+    </p>
+    <ol>
+      <li>Click <strong>Update</strong> in SpreadPaper, then <strong>Download and Quit</strong>. In version 1.14 or older, download the DMG and press ⌘Q yourself, because closing the window leaves the app open and Finder can't replace an app that is open.</li>
+      <li>Open the DMG, drag SpreadPaper into Applications and choose <strong>Replace</strong>.</li>
+      <li>Open SpreadPaper from Applications and <a href="/help/">allow it</a> as you did the first time.</li>
+    </ol>
+    <p>When the new version opens for the first time, it tells you which version you have now.</p>
 
     <h2 id="requirements">What it needs</h2>
     <p>
