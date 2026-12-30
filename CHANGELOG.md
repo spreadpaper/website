@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.22.0](https://github.com/spreadpaper/website/compare/v1.21.0...v1.22.0) (2026-12-30)
+
+
+### Features
+
+* walk through the wallpaper splitter in three steps ([#84](https://github.com/spreadpaper/website/issues/84)) ([a90003a](https://github.com/spreadpaper/website/commit/a90003aff58c79b6c57b5eedc3c400d4f2be7a68))
+
+## [1.21.0](https://github.com/spreadpaper/website/compare/v1.20.0...v1.21.0) (2026-12-30)
+
+
+### Features
+
+* show how to update SpreadPaper and why the old version can stay ([#82](https://github.com/spreadpaper/website/issues/82)) ([2a1ec99](https://github.com/spreadpaper/website/commit/2a1ec99f51e96abf317565788ce05b587cd92b4e))
+
+## [1.20.0](https://github.com/spreadpaper/website/compare/v1.19.0...v1.20.0) (2026-12-30)
+
+
+### Features
+
+* offer the app at the top of the multi-monitor guides ([#76](https://github.com/spreadpaper/website/issues/76)) ([cb21b15](https://github.com/spreadpaper/website/commit/cb21b15f7321ab4433b89fa0ff2997c318d40306))
+
+
+### Bug Fixes
+
+* keep the dual monitor guide to two screens ([#79](https://github.com/spreadpaper/website/issues/79)) ([b885ae7](https://github.com/spreadpaper/website/commit/b885ae7b55b1c1ddd1345fd3c30c70bc739ba1e6))
+* start the download from every guide and comparison page ([#77](https://github.com/spreadpaper/website/issues/77)) ([b271ba0](https://github.com/spreadpaper/website/commit/b271ba02feb6d9f4e1fec9613cd628f11a9610de))
+* tell searchers the spanning guide has a quick way and a manual way ([#78](https://github.com/spreadpaper/website/issues/78)) ([5b48aaf](https://github.com/spreadpaper/website/commit/5b48aaf70101368f7e211fd5651ca1a12f7c52ee))
+
 ## [1.19.0](https://github.com/spreadpaper/website/compare/v1.18.0...v1.19.0) (2026-12-30)
 
 

@@ -1,18 +1,22 @@
 ---
+import GuideDownload from '../../components/GuideDownload.astro'
 import Icon from '../../components/Icon.astro'
 import Prose from '../../components/Prose.astro'
 import TextPage from '../../layouts/TextPage.astro'
+import { DMG_URL } from '../../lib/release'
 ---
 
 <TextPage
   title="How to span a wallpaper across multiple monitors on a Mac"
-  description="macOS gives each display its own wallpaper. To run one image across all of them, size it to your layout, slice it per display and allow for the bezel gap."
+  description="macOS sets one wallpaper per display. A free Mac app spreads one image across all of them and lines it up over the bezels. Or do it by hand: both ways here."
   socialDescription="One photograph across every monitor on your Mac: size the image to your layout, slice it for each display and line the join up across the bezels."
   eyebrow="Guide"
   heading="How to span a wallpaper across multiple monitors on a Mac"
   lead="macOS gives each display its own wallpaper. This is the whole job of running one image across all of them, from sizing the photograph to lining the picture up across the gaps between the screens."
 >
   <Prose>
+    <GuideDownload />
+
     <h2 id="macos">How macOS handles wallpaper</h2>
     <p>
       Each display takes its own image. System Settings sets one image per display, and macOS runs
@@ -144,10 +148,16 @@ import TextPage from '../../layouts/TextPage.astro'
     <div class="actions">
       <a
         class="cd-button cd-button-primary cd-button-lg"
-        href="https://github.com/spreadpaper/SpreadPaper/releases/latest"
+        href={DMG_URL}
+        rel="nofollow"
+        data-event="download_click"
+        data-event-target="dmg"
         ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
       >
     </div>
+    <p>
+      macOS stops the app the first time you open it. The <a href="/help/">help page</a> shows how to let it through.
+    </p>
 
     <h2 id="setups">Two, three or more monitors, portrait and mixed sizes</h2>
     <p>

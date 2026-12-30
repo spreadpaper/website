@@ -1,0 +1,32 @@
+---
+import { DMG_URL } from '../lib/release'
+import Icon from './Icon.astro'
+
+/**
+ * The quick way out at the top of a guide about several monitors: the app that
+ * does the job, before the page explains how the job is done. It goes first
+ * inside `<Prose>`, on guides whose whole subject the app covers. A guide about
+ * a single screen keeps its one button further down.
+ */
+---
+
+<div class="note note-accent" data-section="guide-top">
+  <p>
+    <strong>SpreadPaper is a free Mac app that does this for you.</strong> It puts one image across all your displays
+    and lines it up over the gaps between them. Needs macOS 15 or later.
+  </p>
+  <div class="actions">
+    <a
+      class="cd-button cd-button-primary cd-button-md"
+      href={DMG_URL}
+      rel="nofollow"
+      data-event="download_click"
+      data-event-target="dmg"
+      ><Icon name="download-simple" width="16" height="16" />Download for macOS</a
+    >
+  </div>
+  <p>
+    macOS stops the app the first time you open it. The <a href="/help/">help page</a> shows how to let it through. Not
+    on a Mac? The <a href="/wallpaper-splitter/">wallpaper splitter</a> cuts your image into a file per monitor.
+  </p>
+</div>

@@ -1,7 +1,9 @@
 ---
+import GuideDownload from '../../components/GuideDownload.astro'
 import Icon from '../../components/Icon.astro'
 import Prose from '../../components/Prose.astro'
 import TextPage from '../../layouts/TextPage.astro'
+import { DMG_URL } from '../../lib/release'
 ---
 
 <TextPage
@@ -13,6 +15,8 @@ import TextPage from '../../layouts/TextPage.astro'
   lead="Three monitors in a row make a desktop about five times as wide as it is tall. Here is the size of image that fills it, where to find one, and how to get macOS to show a single picture across all three screens."
 >
   <Prose>
+    <GuideDownload />
+
     <h2 id="size">What size the image needs to be</h2>
     <p>
       Add up the widths of the three displays and take the height of the tallest. Anything smaller gets enlarged and
@@ -102,10 +106,16 @@ import TextPage from '../../layouts/TextPage.astro'
     <div class="actions">
       <a
         class="cd-button cd-button-primary cd-button-lg"
-        href="https://github.com/spreadpaper/SpreadPaper/releases/latest"
+        href={DMG_URL}
+        rel="nofollow"
+        data-event="download_click"
+        data-event-target="dmg"
         ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
       >
     </div>
+    <p>
+      macOS stops the app the first time you open it. The <a href="/help/">help page</a> shows how to let it through.
+    </p>
 
     <h2 id="mac">Can your Mac drive three displays?</h2>
     <p>

@@ -40,15 +40,32 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
 
     <div class="split-mac" data-mac hidden>
       <p>
-        <strong>On a Mac, the free SpreadPaper app does this for you.</strong> It sets every screen at once and remembers
-        your wallpapers, so you never cut a file by hand. Needs macOS 15 or later.
+        <strong>On a Mac, the free SpreadPaper app does this for you.</strong> It sets every screen at once,
+        so you never cut a file by hand. Needs macOS 15 or later.
       </p>
-      <a class="cd-button cd-button-primary cd-button-md" href="/download/SpreadPaper.dmg" rel="nofollow" data-event="download_click" data-event-target="dmg"
+      <a class="cd-button cd-button-secondary cd-button-md" href="/download/SpreadPaper.dmg" rel="nofollow" data-event="download_click" data-event-target="dmg"
         ><Icon name="download-simple" width="16" height="16" />Download for macOS</a
       >
     </div>
 
-    <div class="split-stage" data-stage>
+    <ol class="split-steps">
+      {
+        ['Picture', 'Screens', 'Position'].map((name, index) => (
+          <li>
+            <button type="button" data-go={index + 1} aria-current={index === 0 ? 'step' : undefined} disabled={index > 0}>
+              <span class="split-count" aria-hidden="true">{index + 1}</span>{name}
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="split-head">
+      <h3 class="split-title" tabindex="-1" data-out="title">Which picture do you want on your screens?</h3>
+      <p class="split-note" data-out="lead">A wide photo works best. It stays on your computer.</p>
+    </div>
+
+    <div class="split-stage" data-stage hidden>
       <canvas
         data-canvas
         width="1200"
@@ -59,19 +76,16 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
       ></canvas>
     </div>
 
-    <div class="split-bar">
-      <label class="cd-button cd-button-primary cd-button-md split-pick">
+    <div class="split-drop" data-step="1">
+      <p class="split-chosen" data-out="chosen"></p>
+      <label class="cd-button cd-button-primary cd-button-lg split-pick" data-pick>
         <Icon name="image" width="18" height="18" /><span data-out="pick">Choose your picture</span>
         <input type="file" accept="image/*" class="sr-only" data-file />
       </label>
-      <label class="split-zoom">
-        <span>Zoom</span>
-        <input type="range" min="1" max="4" step="0.01" value="1" data-zoom />
-      </label>
+      <p class="split-hint">or drop it here</p>
     </div>
-    <p class="split-note" role="status" data-out="status">This is a sample. Choose your own picture, or drop it on the screens above.</p>
 
-    <h3 class="split-title">Your screens</h3>
+    <div data-step="2" hidden>
     <ol class="split-list" data-list>
       {
         start.map((screen, index) => (
@@ -108,6 +122,7 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
             <button type="button" class="split-remove" data-remove hidden aria-label={`Remove screen ${index + 1}`}>
               <Icon name="x" width="16" height="16" />
             </button>
+            <p class="split-missing" data-missing-note></p>
           </li>
         ))
       }
@@ -140,12 +155,27 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
       </label>
     </div>
 
-    <div class="split-result">
-      <button type="button" class="cd-button cd-button-primary cd-button-lg" data-save disabled>
-        <Icon name="download-simple" width="18" height="18" />Save all wallpapers
+    </div>
+
+    <div data-step="3" hidden>
+      <label class="split-zoom">
+        <span>Zoom</span>
+        <input type="range" min="1" max="4" step="0.01" value="1" data-zoom />
+      </label>
+      <p class="split-note" role="status" data-out="sharp"></p>
+    </div>
+
+    <p class="split-status" role="status" data-out="status"></p>
+    <div class="split-actions" data-actions hidden>
+      <button type="button" class="cd-button cd-button-secondary cd-button-lg" data-back>Back</button>
+      <button type="button" class="cd-button cd-button-primary cd-button-lg" data-next>Continue</button>
+      <button type="button" class="cd-button cd-button-primary cd-button-lg" data-save hidden>
+        <Icon name="download-simple" width="18" height="18" /><span data-out="save">Save all wallpapers</span>
       </button>
+    </div>
+    <div class="split-single" data-single hidden>
+      <p class="split-hint">Or save one screen</p>
       <ul class="split-files" data-files></ul>
-      <p class="split-note" role="status" data-out="done"></p>
     </div>
   </section>
 
@@ -195,7 +225,7 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
       the time of day, which separate PNG files cannot do. It needs macOS 15 or later.
     </p>
     <div class="actions">
-      <a class="cd-button cd-button-primary cd-button-lg" href="/download/SpreadPaper.dmg" rel="nofollow" data-event="download_click" data-event-target="dmg"
+      <a class="cd-button cd-button-secondary cd-button-lg" href="/download/SpreadPaper.dmg" rel="nofollow" data-event="download_click" data-event-target="dmg"
         ><Icon name="download-simple" width="18" height="18" />Download for macOS</a
       >
     </div>
@@ -208,9 +238,14 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
 </TextPage>
 
 <script>
-  import { deskCrop, layoutDesk, splitCrops, stretch, zipFiles, type Align, type Desk, type Screen, type SplitArrangement, type View } from '../lib/wallpaperSplit'
+  import { deskCrop, layoutDesk, missingSizes, splitCrops, stretch, zipFiles, type Align, type Desk, type Screen, type SplitArrangement, type View } from '../lib/wallpaperSplit'
 
-  const SAMPLE = '/photos/1200/hero-beach.webp'
+  const STEPS = [
+    { title: 'Which picture do you want on your screens?', lead: 'A wide photo works best. It stays on your computer.' },
+    { title: 'Which screens do you have?', lead: 'Pick each screen from the list, or type its size, so the picture lines up across all of them.' },
+    { title: 'What should each screen show?', lead: 'Drag the picture until every screen shows the part you want, then save your wallpapers.' },
+  ]
+  const MISSING = { pixelsW: 'its width in pixels', pixelsH: 'its height in pixels', inches: 'its size in inches' }
   const MAX_SCREENS = 6
   /** Wide enough for a sharp preview, small enough to redraw on every drag. */
   const PREVIEW_WIDTH = 2000
@@ -231,6 +266,8 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     const files = find<HTMLUListElement>('[data-files]')
     const save = find<HTMLButtonElement>('[data-save]')
     const add = find<HTMLButtonElement>('[data-add]')
+    const next = find<HTMLButtonElement>('[data-next]')
+    const pick = find<HTMLElement>('[data-pick]')
     const file = find<HTMLInputElement>('[data-file]')
     const say = (name: string, text: string) => {
       const line = find<HTMLElement>(`[data-out="${name}"]`)
@@ -240,11 +277,14 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     // The app only helps on a Mac. An iPad calls itself one too, and gives itself away by its touch points.
     find<HTMLElement>('[data-mac]').hidden = !(/Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2)
 
-    let picture: ImageBitmap | HTMLImageElement | null = null
+    let picture: ImageBitmap | null = null
     let preview: CanvasImageSource | null = null
+    let step = 1
+    /** The last thing that happened, such as a save or a file that would not open. */
+    let news = ''
     let size = { w: 0, h: 0 }
-    let own = false
     let busy = false
+    /** Kept from before while a size is being retyped, so the preview holds still. */
     let desk: Desk | null = null
     let view: View = { zoom: 1, x: 0.5, y: 0.5 }
 
@@ -315,20 +355,52 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
       const wanted = screens()
       const arrangement = find<HTMLSelectElement>('[data-arrangement]').value as SplitArrangement
       const align = find<HTMLSelectElement>('[data-align]').value as Align
-      desk = layoutDesk(wanted, arrangement, align, number(find<HTMLInputElement>('[data-gap]')))
+      const missing = missingSizes(wanted)
+      desk = layoutDesk(wanted, arrangement, align, number(find<HTMLInputElement>('[data-gap]'))) ?? desk
 
       rows().forEach((row, index) => {
         row.querySelector('.split-num')!.textContent = String(index + 1)
         const remove = row.querySelector('[data-remove]')!
         remove.toggleAttribute('hidden', wanted.length < 2)
         remove.setAttribute('aria-label', `Remove screen ${index + 1}`)
+        const lacks = missing.find((m) => m.index === index)
+        row.querySelector('[data-missing-note]')!.textContent = lacks ? `Fill in ${MISSING[lacks.field]}.` : ''
+        for (const name of Object.keys(MISSING)) {
+          const wrong = missing.some((m) => m.index === index && m.field === name)
+          field(row, name).toggleAttribute('data-missing', wrong)
+          field(row, name).setAttribute('aria-invalid', String(wrong))
+        }
       })
       add.hidden = wanted.length >= MAX_SCREENS
-      save.disabled = busy || !own || !desk
 
+      root.querySelectorAll<HTMLElement>('[data-step]').forEach((panel) => (panel.hidden = panel.dataset.step !== String(step)))
+      root.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((button) => {
+        const to = Number(button.dataset.go)
+        button.disabled = busy || (to > 1 && !picture) || (to > 2 && missing.length > 0)
+        if (to === step) button.setAttribute('aria-current', 'step')
+        else button.removeAttribute('aria-current')
+      })
+      say('title', STEPS[step - 1].title)
+      say('lead', STEPS[step - 1].lead)
+      stage.hidden = step === 1
+
+      // With a picture in hand the way forward is Continue, so choosing another steps back.
+      pick.classList.toggle('cd-button-primary', !picture)
+      pick.classList.toggle('cd-button-secondary', !!picture)
+      say('pick', picture ? 'Choose another picture' : 'Choose your picture')
+
+      find<HTMLElement>('[data-actions]').hidden = !picture
+      find<HTMLElement>('[data-back]').hidden = step === 1
+      next.hidden = step === 3
+      save.hidden = step !== 3
+      save.disabled = busy
+      say('save', wanted.length > 1 ? 'Save all wallpapers' : 'Save your wallpaper')
+
+      const single = step === 3 && !!desk && wanted.length > 1
+      find<HTMLElement>('[data-single]').hidden = !single
       files.replaceChildren(
-        ...(own && desk
-          ? desk.screens.map((s, i) => {
+        ...(single
+          ? desk!.screens.map((s, i) => {
               const item = document.createElement('li')
               const button = document.createElement('button')
               button.type = 'button'
@@ -341,27 +413,48 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
             })
           : []),
       )
-      note()
+
+      const first = missing[0]
+      say('status', step === 2 && first ? `Screen ${first.index + 1} needs ${MISSING[first.field]} before you can continue.` : news)
+      sharpness()
       draw()
     }
 
-    function note() {
-      if (!own) return
-      if (!desk) return say('status', 'Fill in the pixels and inches of every screen to carry on.')
+    function sharpness() {
+      if (!picture || !desk) return
       const factor = stretch(desk, splitCrops(desk, size.w, size.h, view))
       say(
-        'status',
+        'sharp',
         factor > 1.05
           ? `Your picture is ${size.w} × ${size.h}, so it gets stretched ${factor.toFixed(1)} times and may look soft. A larger picture or less zoom fixes that.`
           : `Your picture is ${size.w} × ${size.h}, sharp on every screen.`,
       )
     }
 
-    function show(next: ImageBitmap | HTMLImageElement, w: number, h: number, isOwn: boolean) {
-      if (picture instanceof ImageBitmap) picture.close()
+    /** Opens a step, or shows what the current one still needs. */
+    function go(to: number) {
+      if (busy || (to > 1 && !picture)) return
+      const first = missingSizes(screens())[0]
+      if (to > 2 && first) {
+        const input = field(rows()[first.index], first.field)
+        input.focus({ preventScroll: true })
+        input.scrollIntoView({ block: 'center', behavior: 'instant' })
+        return
+      }
+      step = to
+      news = ''
+      render()
+      find<HTMLElement>('[data-out="title"]').focus({ preventScroll: true })
+      const steps = find<HTMLElement>('.split-steps')
+      const top = steps.getBoundingClientRect().top
+      if (top < 0 || top > window.innerHeight / 2) steps.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+
+    function show(next: ImageBitmap) {
+      picture?.close()
       picture = next
+      const { width: w, height: h } = next
       size = { w, h }
-      own = isOwn
       view = { zoom: 1, x: 0.5, y: 0.5 }
       zoom.value = '1'
       const small = document.createElement('canvas')
@@ -371,20 +464,25 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
       ctx.imageSmoothingQuality = 'high'
       ctx.drawImage(next, 0, 0, small.width, small.height)
       preview = small
-      render()
     }
 
     async function open(chosen: File | undefined) {
       if (!chosen || busy) return
-      try {
-        const bitmap = await createImageBitmap(chosen)
-        show(bitmap, bitmap.width, bitmap.height, true)
-        say('pick', 'Choose another picture')
-        say('done', '')
-        count('splitter_open')
-      } catch {
-        say('status', 'Your browser cannot read that file. Try a JPEG, PNG or WebP.')
+      busy = true
+      news = 'Opening your picture.'
+      render()
+      const bitmap = await createImageBitmap(chosen).catch(() => null)
+      busy = false
+      if (!bitmap) {
+        news = `Your browser cannot read that file${picture ? ', so your last picture is still here' : ''}. Try a JPEG, PNG or WebP.`
+        return render()
       }
+      show(bitmap)
+      say('chosen', `${chosen.name}, ${bitmap.width} × ${bitmap.height}`)
+      count('splitter_open')
+      if (step === 1) return go(2)
+      news = ''
+      render()
     }
 
     /** Cuts one screen's file. A canvas past the browser's limit gives no blob, which counts as a failure. */
@@ -418,16 +516,16 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     }
 
     async function exporting(work: () => Promise<string>) {
-      if (busy || !own || !desk) return
+      if (busy || !picture || !desk) return
       busy = true
       const total = desk.screens.length
+      news = 'Cutting your picture.'
       render()
-      say('done', 'Cutting your picture.')
       try {
-        say('done', await work())
+        news = await work()
         count('splitter_save', { screens: total })
       } catch {
-        say('done', 'That did not work. Your browser may be out of memory: try a smaller picture, or save one screen at a time.')
+        news = 'That did not work. Your browser may be out of memory: try a smaller picture, or save one screen at a time.'
       }
       busy = false
       render()
@@ -460,7 +558,7 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
       if (target === file) return
       if (target === zoom) {
         view.zoom = Number(zoom.value)
-        note()
+        sharpness()
         return draw()
       }
       const row = target.closest('[data-row]')
@@ -476,6 +574,12 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
       open(file.files?.[0])
       file.value = ''
     })
+
+    next.addEventListener('click', () => go(step + 1))
+    find('[data-back]').addEventListener('click', () => go(step - 1))
+    root.querySelectorAll<HTMLElement>('[data-go]').forEach((button) =>
+      button.addEventListener('click', () => go(Number(button.dataset.go))),
+    )
 
     list.addEventListener('click', (event) => {
       const remove = (event.target as Element).closest('[data-remove]')
@@ -532,22 +636,17 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     // Anywhere on the tool, so a file that misses the preview does not replace the page.
     root.addEventListener('dragover', (event) => {
       event.preventDefault()
-      stage.dataset.over = ''
+      root.dataset.over = ''
     })
-    root.addEventListener('dragleave', () => delete stage.dataset.over)
+    root.addEventListener('dragleave', () => delete root.dataset.over)
     root.addEventListener('drop', (event) => {
       event.preventDefault()
-      delete stage.dataset.over
+      delete root.dataset.over
       open(event.dataTransfer?.files[0])
     })
 
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(draw).observe(stage)
     render()
-    const sample = new Image()
-    sample.addEventListener('load', () => {
-      if (!own) show(sample, sample.naturalWidth, sample.naturalHeight, false)
-    })
-    sample.src = SAMPLE
   }
 </script>
 
@@ -557,8 +656,8 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
   }
 
   .split-mac {
-    margin-bottom: 1.5rem;
-    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -574,8 +673,7 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
   }
 
   .split-mac p {
-    flex: 1 1 24rem;
-    max-width: 62ch;
+    flex: 1 1 20rem;
     font-size: 0.9375rem;
     line-height: 1.6;
     color: var(--color-cd-text-secondary);
@@ -593,7 +691,126 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     overflow: hidden;
   }
 
-  .split-stage[data-over] {
+  .split-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 0.5rem 2rem;
+    scroll-margin-top: 6rem;
+  }
+
+  @media (max-width: 30rem) {
+    .split-steps {
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  }
+
+  .split-steps button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .split-steps button:not(:disabled):hover,
+  .split-steps [aria-current] {
+    color: var(--color-cd-text);
+  }
+
+  .split-steps [aria-current] {
+    font-weight: 600;
+  }
+
+  .split-steps button:focus-visible {
+    outline: 2px solid var(--color-cd-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  .split-count {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--color-cd-border-strong);
+    border-radius: 50%;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .split-steps [aria-current] .split-count {
+    border-color: var(--color-cd-text);
+  }
+
+  .split-head {
+    margin-block: 1.5rem;
+  }
+
+  .split-drop {
+    padding: 2rem 1.5rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    border: 1px dashed var(--color-cd-border-strong);
+    border-radius: var(--radius-inset);
+    background: var(--color-cd-canvas);
+    text-align: center;
+  }
+
+  .split-drop[hidden] {
+    display: none;
+  }
+
+  .split-hint,
+  .split-chosen {
+    font-size: 0.9375rem;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .split-chosen {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--color-cd-text);
+  }
+
+  .split-chosen:empty,
+  .split-status:empty {
+    display: none;
+  }
+
+  .split-status {
+    margin-top: 1.5rem;
+    max-width: 62ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-cd-text);
+  }
+
+  .split-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .split-actions[hidden] {
+    display: none;
+  }
+
+  .split-single {
+    margin-top: 2rem;
+  }
+
+  .split input[data-missing] {
+    border-color: var(--color-cd-danger);
+  }
+
+  .split[data-over] .split-drop,
+  .split[data-over] .split-stage {
     border-color: var(--color-cd-accent);
   }
 
@@ -614,14 +831,6 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     outline-offset: -2px;
   }
 
-  .split-bar {
-    margin-top: 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.5rem;
-  }
-
   .split-pick {
     cursor: pointer;
   }
@@ -632,7 +841,7 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
   }
 
   .split-zoom {
-    flex: 1 1 14rem;
+    margin-top: 1rem;
     max-width: 24rem;
     display: flex;
     align-items: center;
@@ -656,9 +865,12 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     color: var(--color-cd-text-secondary);
   }
 
+  .split-title:focus {
+    outline: none;
+  }
+
   .split-title {
-    margin-top: 2rem;
-    font-size: 1.125rem;
+    font-size: 1.375rem;
     font-weight: 600;
     color: var(--color-cd-text);
   }
@@ -696,6 +908,16 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     .split-row > .split-remove {
       grid-area: 1 / 3;
     }
+  }
+
+  .split-missing {
+    grid-column: 2 / -1;
+    font-size: 0.875rem;
+    color: var(--color-cd-text);
+  }
+
+  .split-missing:empty {
+    display: none;
   }
 
   .split-num {
@@ -786,25 +1008,18 @@ const url = 'https://spreadpaper.app/wallpaper-splitter/'
     gap: 1rem;
   }
 
-  .split-result {
-    margin-top: 2rem;
-  }
-
-  .split-result button:disabled {
+  .split-actions button:disabled,
+  .split-single button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
 
   .split-files {
-    margin: 1rem 0 0;
+    margin: 0.75rem 0 0;
     padding: 0;
     list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-  }
-
-  .split-files:empty {
-    display: none;
   }
 </style>
