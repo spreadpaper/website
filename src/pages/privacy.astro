@@ -5,19 +5,20 @@ import TextPage from '../layouts/TextPage.astro'
 /**
  * Short on purpose. With no account and no database, a long policy is padding
  * around a few true sentences. What survives is only what a reader could be
- * surprised by: the update check, the visit count, the third parties this page
- * touches, and email.
+ * surprised by: the update check, the app's usage counts, the visit count, the
+ * third parties this page touches, and email. The usage counts have to match
+ * Analytics.swift in the app and the Privacy section of its README.
  */
-const updatedLabel = '17 December 2026'
+const updatedLabel = '30 December 2026'
 ---
 
 <TextPage
   title="Privacy Policy | SpreadPaper"
-  description="Your wallpapers are rendered on your Mac and stay there. This site counts visits without cookies, and the app only asks GitHub about updates."
-  socialDescription="Your wallpapers are rendered on your Mac, to your own disk. The app contacts GitHub once, to check for updates. The shortest privacy policy you will read today."
+  description="Your wallpapers are rendered on your Mac and stay there. The app sends a few anonymous usage counts you can turn off, and this site counts visits without cookies."
+  socialDescription="Your wallpapers are rendered on your Mac, to your own disk. The app checks GitHub for updates and sends anonymous usage counts, which you can turn off."
   eyebrow="Privacy"
-  heading="There is nothing to see here"
-  lead="Everything happens on your Mac. The app asks GitHub about updates. This site counts visits without cookies and keeps no profile of you."
+  heading="Your pictures stay on your Mac"
+  lead="The app checks GitHub for updates and sends a few anonymous usage counts, which you can turn off. This site counts visits without cookies. Neither keeps a profile of you."
   updated={updatedLabel}
 >
   <Prose>
@@ -27,15 +28,39 @@ const updatedLabel = '17 December 2026'
       rendered on your Mac, to your own disk.
     </p>
 
-    <h2>The app phones home once</h2>
+    <h2>The app checks for updates</h2>
     <p>
-      It asks GitHub whether a newer version exists. GitHub sees your IP address and the app's
+      When you open it, it asks GitHub whether a newer version exists. GitHub sees your IP address and the app's
       version, the same as every web server you have ever met. Block <code class="cd-code"
         >api.github.com</code
-      > and even that stops. It lives in <a
+      > and the check stops. It lives in <a
         href="https://github.com/spreadpaper/SpreadPaper/blob/main/SpreadPaper/Services/UpdateChecker.swift"
         >UpdateChecker.swift</a
       >, if you would rather check than trust.
+    </p>
+
+    <h2>The app sends anonymous usage counts</h2>
+    <p>
+      Since version 1.11, SpreadPaper tells me three things: that it was opened, that someone finished
+      the first-run setup, and that a wallpaper was set. With those go the kind of wallpaper, the
+      number of displays and images, whether setting it worked, your app and macOS versions, and
+      whether the Mac is Intel or Apple silicon. That shows how many people use the app and what to
+      fix first.
+    </p>
+    <p>
+      Your images, file names and display names are never sent. The counts carry a random ID made on
+      your Mac, which is not tied to your name, your Apple account or your hardware. They go to <a
+        href="https://posthog.com/">PostHog</a
+      > in the United States, which is set not to store your IP address or look up where you are.
+    </p>
+    <p>
+      To stop them, open Settings, General and turn off <strong>Share anonymous usage data</strong>.
+      That deletes the random ID too. The <a
+        href="https://github.com/spreadpaper/SpreadPaper#privacy">README lists every event</a
+      >, and the code is in <a
+        href="https://github.com/spreadpaper/SpreadPaper/blob/main/SpreadPaper/Services/Analytics.swift"
+        >Analytics.swift</a
+      >.
     </p>
 
     <h2>This website</h2>
