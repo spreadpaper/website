@@ -34,7 +34,7 @@ const groups: { title: string; entries: Entry[] }[] = [
       {
         id: 'safe',
         q: 'How do I know it is safe?',
-        a: `You can read every line of the <a href="${REPO}">source</a>, and each release is <a href="${REPO}/blob/main/.github/workflows/release.yml">built from it by GitHub Actions</a>, so the download matches the code. The app is sandboxed: it can open the images you hand it and nothing else on your Mac.`,
+        a: `You can read every line of the <a href="${REPO}">source</a>, and each release is <a href="${REPO}/blob/main/.github/workflows/release.yml">built from it by GitHub Actions</a>, so the download matches the code. The app is sandboxed: it can open the images you hand it and the wallpapers Apple put on your Mac, and no other files of yours.`,
       },
     ],
   },
@@ -50,6 +50,16 @@ const groups: { title: string; entries: Entry[] }[] = [
         id: 'mixed',
         q: 'Do my monitors have to match?',
         a: `No. The editor draws your displays where macOS has them, at their real sizes, so a laptop beside an ultrawide or a monitor on its end lines up. <a href="${SPAN}#setups">The spanning guide covers mixed setups</a>.`,
+      },
+      {
+        id: 'macos-wallpapers',
+        q: "Can I spread one of Apple's own wallpapers across my monitors?",
+        a: `Yes, in SpreadPaper 1.14 or later. Click <strong>Use a macOS wallpaper</strong> when you start a new wallpaper and pick one of those already on your Mac. <a href="${SPAN}#macos-wallpapers">Which ones you get, and how many screens they fill</a>.`,
+      },
+      {
+        id: 'find-image',
+        q: 'Where do I find a picture that is big enough?',
+        a: 'Work out the size first: the <a href="/wallpaper-size-calculator/">wallpaper size calculator</a> gives the pixels your displays need together, and SpreadPaper 1.14 links to it where you choose an image. Then look on <a href="https://unsplash.com/" rel="nofollow noopener">Unsplash</a>, where the photographs are free, and download the original size.',
       },
       {
         id: 'bezels',
