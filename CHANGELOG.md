@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.3](https://github.com/spreadpaper/website/compare/v1.17.2...v1.17.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* say what usage data the app sends and how to stop it ([#67](https://github.com/spreadpaper/website/issues/67)) ([7282ef2](https://github.com/spreadpaper/website/commit/7282ef2fe367769e190c2a3e950b27ca5c50c905))
+
 ## [1.17.2](https://github.com/spreadpaper/website/compare/v1.17.1...v1.17.2) (2026-12-30)
 
 
