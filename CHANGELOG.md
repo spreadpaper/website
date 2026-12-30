@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.0](https://github.com/spreadpaper/website/compare/v1.18.0...v1.19.0) (2026-12-30)
+
+
+### Features
+
+* explain how to spread a macOS wallpaper across your screens ([#71](https://github.com/spreadpaper/website/issues/71)) ([0eca169](https://github.com/spreadpaper/website/commit/0eca16995549a56247f5f3647314da9fcbe7a345))
+
 ## [1.18.0](https://github.com/spreadpaper/website/compare/v1.17.4...v1.18.0) (2026-12-30)
 
 
