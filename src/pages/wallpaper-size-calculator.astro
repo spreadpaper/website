@@ -6,6 +6,7 @@ import { PRESETS, ratioLabel, wallpaperSize } from '../lib/wallpaperSize'
 
 // What the page shows before the script runs, and all a reader without JavaScript gets.
 const start = ['qhd27', 'qhd27']
+const groups = [...new Set(PRESETS.map((p) => p.group))]
 const startSize = wallpaperSize(start.map((id) => ({ ...PRESETS.find((p) => p.id === id)!, portrait: false })))!
 const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast=${w}x${h}&sorting=toplist`
 ---
@@ -35,10 +36,16 @@ const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast
             <span class="calc-num">{index + 1}</span>
             <label class="calc-field calc-model">
               <span>Display</span>
-              <select data-field="preset">
-                {PRESETS.map((p) => (
-                  <option value={p.id} selected={p.id === id}>{p.name}</option>
+              <select class="cd-select" data-field="preset">
+                <button><selectedcontent></selectedcontent></button>
+                {groups.map((group) => (
+                  <optgroup label={group}>
+                    {PRESETS.filter((p) => p.group === group).map((p) => (
+                      <option value={p.id} selected={p.id === id}>{p.name}</option>
+                    ))}
+                  </optgroup>
                 ))}
+                <hr />
                 <option value="custom">Other</option>
               </select>
             </label>
@@ -307,14 +314,13 @@ const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast
     color: var(--color-cd-text-secondary);
   }
 
-  .calc select,
   .calc input:not([type]),
   .calc input[inputmode] {
     width: 100%;
     min-width: 0;
     height: 2.5rem;
-    padding: 0 0.625rem;
-    border: 1px solid var(--color-cd-border);
+    padding: 0 0.75rem;
+    border: 1px solid var(--color-cd-border-strong);
     border-radius: 8px;
     background: var(--color-cd-canvas);
     color: var(--color-cd-text);
@@ -323,8 +329,16 @@ const wallhaven = (w: number, h: number) => `https://wallhaven.cc/search?atleast
     font-variant-numeric: tabular-nums;
   }
 
+  /* The size of .cd-select under a finger, and 16px so iOS leaves the zoom alone. */
+  @media (pointer: coarse) {
+    .calc input:not([type]),
+    .calc input[inputmode] {
+      height: 2.75rem;
+      font-size: 1rem;
+    }
+  }
+
   .calc input:focus-visible,
-  .calc select:focus-visible,
   .calc-remove:focus-visible {
     outline: 2px solid var(--color-cd-accent);
     outline-offset: 2px;

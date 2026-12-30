@@ -233,6 +233,179 @@ body {
   }
 }
 
+/* The one menu control. It is a native <select> everywhere, so the keyboard,
+   type-ahead, screen readers and the form value come from the browser. The
+   closed control is drawn here for every browser. Where the open list can be
+   styled too (`appearance: base-select`) it takes the site's surfaces, and
+   elsewhere the system's own menu opens. */
+.cd-select {
+  --select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%239e9eaa'%3E%3Cpath d='M184.49,167.51a12,12,0,0,1,0,17l-48,48a12,12,0,0,1-17,0l-48-48a12,12,0,0,1,17-17L128,207l39.51-39.52A12,12,0,0,1,184.49,167.51Zm-96-79L128,49l39.51,39.52a12,12,0,0,0,17-17l-48-48a12,12,0,0,0-17,0l-48,48a12,12,0,0,0,17,17Z'/%3E%3C/svg%3E");
+
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0 2.25rem 0 0.75rem;
+  border: 1px solid var(--color-cd-border-strong);
+  border-radius: 8px;
+  background: var(--color-cd-bg-elevated) var(--select-caret) right 0.625rem center / 1rem no-repeat;
+  color: var(--color-cd-text);
+  font: inherit;
+  font-size: var(--text-ui);
+  line-height: calc(2.5rem - 2px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.cd-select:focus-visible {
+  outline: 2px solid var(--color-cd-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cd-select:hover {
+    background-color: var(--color-cd-bg-hover);
+  }
+}
+
+@supports (appearance: base-select) {
+  .cd-select,
+  .cd-select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* A bare select runs a long label under the caret. In a button of one line
+     the label stops at the last word that fits. */
+  .cd-select > button {
+    display: block;
+    width: 100%;
+    height: 1lh;
+    overflow: hidden;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .cd-select selectedcontent {
+    display: inline;
+  }
+
+  .cd-select::picker-icon {
+    display: none;
+  }
+
+  .cd-select:open {
+    background-color: var(--color-cd-bg-hover);
+  }
+
+  .cd-select::picker(select) {
+    box-sizing: border-box;
+    min-width: anchor-size(width);
+    max-width: calc(100vw - 5rem);
+    max-height: min(34rem, calc(100% - 0.75rem));
+    margin-block: 0.375rem;
+    padding: 0.375rem;
+    border: 1px solid var(--color-cd-border-strong);
+    border-radius: var(--radius-inset);
+    background: var(--color-cd-bg-secondary);
+    color: var(--color-cd-text);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-cd-border-strong) transparent;
+    opacity: 0;
+    transition:
+      opacity 120ms var(--ease-out),
+      overlay 120ms allow-discrete,
+      display 120ms allow-discrete;
+  }
+
+  .cd-select:open::picker(select) {
+    opacity: 1;
+    @starting-style { opacity: 0; }
+  }
+
+  .cd-select optgroup + optgroup {
+    margin-top: 0.375rem;
+  }
+
+  .cd-select optgroup {
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color: var(--color-cd-text-secondary);
+  }
+
+  .cd-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.375rem;
+    border-radius: 6px;
+    font-size: var(--text-ui);
+    font-weight: 400;
+    line-height: 1.25rem;
+    color: var(--color-cd-text);
+    white-space: normal;
+    cursor: pointer;
+  }
+
+  .cd-select option:checked {
+    font-weight: 600;
+  }
+
+  .cd-select option:is(:hover, :focus-visible) {
+    background: var(--color-cd-bg-hover);
+  }
+
+  .cd-select option:focus-visible {
+    outline: 2px solid var(--color-cd-accent);
+    outline-offset: -2px;
+  }
+
+  .cd-select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .cd-select hr {
+    margin: 0.375rem;
+    border: 0;
+    border-top: 1px solid var(--color-cd-border);
+  }
+}
+
+/* 44px under a finger, and 16px so iOS does not zoom the page on focus. */
+@media (pointer: coarse) {
+  .cd-select {
+    height: 2.75rem;
+    font-size: 1rem;
+    line-height: calc(2.75rem - 2px);
+  }
+
+  .cd-select option {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+}
+
+/* The caret is painted in one colour, so hand the control back to the system. */
+@media (forced-colors: active) {
+  .cd-select {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
 /* The one inline link treatment on the page. The accent is reserved for filled
    buttons and focus rings, where it clears AA. The underline carries the link
    on its own, so it tracks the text rather than a near-invisible border tone. */
