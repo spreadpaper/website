@@ -35,7 +35,8 @@ npm test            # build, rig check, then the built page
 | `src/components/Icon.astro` | Inlines one Phosphor glyph at build time |
 | `src/scripts/main.ts` | Nav, scrollspy, reveal, copy, sliders, tabs, clock phase |
 | `src/scripts/analytics.ts` | Cookieless PostHog page views and click events |
-| `worker/index.ts` | Forwards `/ingest/*` to PostHog; nothing else runs through it |
+| `worker/index.ts` | Forwards `/ingest/*` to PostHog, redirects the download and hands `/api/photos/*` to `worker/photos.ts` |
+| `worker/photos.ts` | Searches Unsplash for the Mac app, with the key and a shared cache |
 | `src/styles/` | `style.css` (Cool Dark tokens) and `rigs.css` (the drawn monitors) |
 | `scripts/` | Rig geometry and the generators and checker that hang off it |
 | `public/` | Photographs, favicons, the social card, `robots.txt` |
@@ -48,7 +49,7 @@ Every drawn display on the page comes from one source of truth, `scripts/rigs.ts
 
 ## Deployment
 
-Pushes to `main` build and deploy to Cloudflare Workers via `.github/workflows/release.yml`. Static assets are served directly from Cloudflare's asset store, and asset requests are not billed. The one Worker script, `worker/index.ts`, runs only for `/ingest/*`, where it forwards the site's analytics to PostHog.
+Pushes to `main` build and deploy to Cloudflare Workers via `.github/workflows/release.yml`. Static assets are served directly from Cloudflare's asset store, and asset requests are not billed. The one Worker script, `worker/index.ts`, runs only for `/ingest/*`, `/download/*` and `/api/*`. The photo search needs an Unsplash key: `npx wrangler secret put UNSPLASH_ACCESS_KEY`. Without one it answers 503.
 
 ## Analytics
 
