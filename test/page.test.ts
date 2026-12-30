@@ -31,6 +31,7 @@ import { DISPLAY_GAP } from '../src/lib/displays.ts'
 import { imageSearchUrl, PRESETS, ratioLabel, wallpaperSize } from '../src/lib/wallpaperSize.ts'
 import { layoutDesk, missingSizes, splitCrops, stretch, zipFiles } from '../src/lib/wallpaperSplit.ts'
 import { downloadTarget } from '../worker/download.ts'
+import { photos } from '../worker/photos.ts'
 import worker from '../worker/index.ts'
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
@@ -1394,6 +1395,55 @@ check('the homepage button takes that route and is counted',
 const detours = builtPages.filter((file) => /<a[^>]*class="[^"]*cd-button-primary[^>]*href="https:\/\/github\.com\/[^"]*\/releases/.test(readFileSync(file, 'utf8')))
 check('no main button on any page sends people to the release page', detours.length === 0,
   detours.map((file) => file.slice(site.length)).join(', '))
+
+console.log('\nthe photo search of the app')
+{
+  const found = {
+    id: 'abc', width: 6000, height: 4000, description: null, alt_description: 'a lake',
+    urls: { raw: 'https://images.unsplash.com/photo-1?ixid=x' },
+    links: { html: 'https://unsplash.com/photos/abc', download_location: 'https://api.unsplash.com/photos/abc/download?ixid=x' },
+    user: { name: 'Ana', links: { html: 'https://unsplash.com/@ana' } },
+  }
+  const shelf = new Map<string, Response>()
+  const cache = {
+    match: async (key: string) => shelf.get(key)?.clone(),
+    put: async (key: string, response: Response) => { shelf.set(key, response) },
+  }
+  const asked: { url: string; key: string | null }[] = []
+  let refusal = 0
+  const unsplash = (async (input: string, init?: RequestInit) => {
+    asked.push({ url: String(input), key: new Headers(init?.headers).get('authorization') })
+    if (refusal) return new Response('', { status: refusal })
+    return Response.json(String(input).includes('/search/') ? { results: [found], total_pages: 3 } : [found])
+  }) as typeof fetch
+  const secret = { UNSPLASH_ACCESS_KEY: 'k' }
+  const day = 86_400_000
+  const ask = (path: string, at = 0, method = 'GET', env: Parameters<typeof photos>[1] = secret) =>
+    photos(new Request(`https://spreadpaper.app/api/photos/${path}`, { method }), env, cache, unsplash, at)
+
+  const lake = await (await ask('search?q=Night%20%20Sky')).json() as { photos: { title: string }[]; next: number }
+  check('a search comes back trimmed, with the next page', lake.photos[0].title === 'a lake' && lake.next === 2, JSON.stringify(lake))
+  check('the key travels in a header and stays out of the reply', asked[0].key === 'Client-ID k' && !JSON.stringify(lake).includes('Client-ID'))
+  await ask('search?q=night%20sky', day - 1)
+  check('the same words cost Unsplash nothing for a day', asked.length === 1)
+  refusal = 403
+  check('an old page stands in while Unsplash refuses', (await ask('search?q=night%20sky', 2 * day)).status === 200 && asked.length === 2)
+  const refused = await ask('search?q=forest', 600_000)
+  check('without one the app hears how long to wait', refused.status === 429 && refused.headers.get('retry-after') === '3000')
+  refusal = 0
+  await ask('search')
+  check('no words means the wallpaper topic', asked.at(-1)!.url.startsWith('https://api.unsplash.com/topics/wallpapers/photos'))
+  const calls = asked.length
+  const report = (location: string) => ask(`used?location=${encodeURIComponent(location)}`, 0, 'POST')
+  check('the key goes to no address but the one for downloads',
+    (await report('https://example.org/photos/abc/download')).status === 400
+    && (await report('https://api.unsplash.com/me')).status === 400 && asked.length === calls)
+  check('a photo that was used is reported', (await report(found.links.download_location)).status === 204 && asked.length === calls + 1)
+  check('a page out of range is refused', (await ask('search?q=sea&page=21')).status === 400)
+  check('no key, no search', (await ask('search?q=sea', 0, 'GET', {})).status === 503)
+  check('someone who asks too often has to wait',
+    (await ask('search?q=sea', 0, 'GET', { ...secret, PHOTO_LIMIT: { limit: async () => ({ success: false }) } })).status === 429)
+}
 
 console.log('\nthe wallpaper size calculator')
 const preset = (id: string, portrait = false) => ({ ...PRESETS.find((p) => p.id === id)!, portrait })
