@@ -36,6 +36,8 @@ export type WallpaperSize = {
 export type DisplayPreset = {
   id: string
   name: string
+  /** The heading it sits under in the menu. */
+  group: 'Monitors' | 'Ultrawide monitors' | 'Apple displays' | 'MacBooks'
   pixelsW: number
   pixelsH: number
   pointsW: number
@@ -47,17 +49,17 @@ export type DisplayPreset = {
  * scaling, which people change, so the calculator lets every number be edited.
  */
 export const PRESETS: DisplayPreset[] = [
-  { id: 'fhd24', name: '24-inch 1080p monitor', pixelsW: 1920, pixelsH: 1080, pointsW: 1920, pointsH: 1080 },
-  { id: 'qhd27', name: '27-inch 1440p monitor', pixelsW: 2560, pixelsH: 1440, pointsW: 2560, pointsH: 1440 },
-  { id: 'uhd27', name: '27-inch 4K monitor', pixelsW: 3840, pixelsH: 2160, pointsW: 1920, pointsH: 1080 },
-  { id: 'uhd32', name: '32-inch 4K monitor', pixelsW: 3840, pixelsH: 2160, pointsW: 2560, pointsH: 1440 },
-  { id: 'studio', name: 'Apple Studio Display (5K)', pixelsW: 5120, pixelsH: 2880, pointsW: 2560, pointsH: 1440 },
-  { id: 'xdr', name: 'Apple Pro Display XDR (6K)', pixelsW: 6016, pixelsH: 3384, pointsW: 3008, pointsH: 1692 },
-  { id: 'uw34', name: '34-inch ultrawide (3440 × 1440)', pixelsW: 3440, pixelsH: 1440, pointsW: 3440, pointsH: 1440 },
-  { id: 'suw49', name: '49-inch super ultrawide (5120 × 1440)', pixelsW: 5120, pixelsH: 1440, pointsW: 5120, pointsH: 1440 },
-  { id: 'air13', name: 'MacBook Air 13-inch', pixelsW: 2560, pixelsH: 1664, pointsW: 1470, pointsH: 956 },
-  { id: 'mbp14', name: 'MacBook Pro 14-inch', pixelsW: 3024, pixelsH: 1964, pointsW: 1512, pointsH: 982 },
-  { id: 'mbp16', name: 'MacBook Pro 16-inch', pixelsW: 3456, pixelsH: 2234, pointsW: 1728, pointsH: 1117 },
+  { id: 'fhd24', group: 'Monitors', name: '24-inch 1080p monitor', pixelsW: 1920, pixelsH: 1080, pointsW: 1920, pointsH: 1080 },
+  { id: 'qhd27', group: 'Monitors', name: '27-inch 1440p monitor', pixelsW: 2560, pixelsH: 1440, pointsW: 2560, pointsH: 1440 },
+  { id: 'uhd27', group: 'Monitors', name: '27-inch 4K monitor', pixelsW: 3840, pixelsH: 2160, pointsW: 1920, pointsH: 1080 },
+  { id: 'uhd32', group: 'Monitors', name: '32-inch 4K monitor', pixelsW: 3840, pixelsH: 2160, pointsW: 2560, pointsH: 1440 },
+  { id: 'uw34', group: 'Ultrawide monitors', name: '34-inch ultrawide (3440\u00a0×\u00a01440)', pixelsW: 3440, pixelsH: 1440, pointsW: 3440, pointsH: 1440 },
+  { id: 'suw49', group: 'Ultrawide monitors', name: '49-inch super ultrawide (5120\u00a0×\u00a01440)', pixelsW: 5120, pixelsH: 1440, pointsW: 5120, pointsH: 1440 },
+  { id: 'studio', group: 'Apple displays', name: 'Apple Studio Display (5K)', pixelsW: 5120, pixelsH: 2880, pointsW: 2560, pointsH: 1440 },
+  { id: 'xdr', group: 'Apple displays', name: 'Apple Pro Display XDR (6K)', pixelsW: 6016, pixelsH: 3384, pointsW: 3008, pointsH: 1692 },
+  { id: 'air13', group: 'MacBooks', name: 'MacBook Air 13-inch', pixelsW: 2560, pixelsH: 1664, pointsW: 1470, pointsH: 956 },
+  { id: 'mbp14', group: 'MacBooks', name: 'MacBook Pro 14-inch', pixelsW: 3024, pixelsH: 1964, pointsW: 1512, pointsH: 982 },
+  { id: 'mbp16', group: 'MacBooks', name: 'MacBook Pro 16-inch', pixelsW: 3456, pixelsH: 2234, pointsW: 1728, pointsH: 1117 },
 ]
 
 /** A display as it stands on the desk, portrait already applied. */

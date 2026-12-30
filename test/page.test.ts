@@ -1401,5 +1401,13 @@ const stacked = wallpaperSize([preset('uhd27'), preset('uhd27')], 'stack')
 check('two 4K monitors stacked want 3840 by 4320', stacked?.width === 3840 && stacked?.height === 4320, JSON.stringify(stacked))
 check('no displays, no answer', wallpaperSize([]) === null)
 
+console.log('\nmenus')
+const unstyled = readdirSync(site, { recursive: true, encoding: 'utf8' })
+  .filter((f) => f.endsWith('.html') && /<select\b(?![^>]*\bcd-select\b)/.test(readFileSync(join(site, f), 'utf8')))
+check('every menu on the site is a .cd-select', unstyled.length === 0, unstyled.join(', '))
+const calcHtml = readFileSync(join(site, 'wallpaper-size-calculator', 'index.html'), 'utf8')
+check('the calculator offers every display once per row',
+  PRESETS.every((p) => calcHtml.split(`value="${p.id}"`).length === 3))
+
 console.log(failures ? `\n${failures} FAILED` : '\nall checks passed')
 process.exit(failures ? 1 : 0)

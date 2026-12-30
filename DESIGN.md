@@ -35,6 +35,8 @@ The design system is `src/styles/style.css`, and this file is the reasoning behi
 - Focus: `focus-ring`, the 2px accent outline at a 2px offset. `.cd-button` carries it already.
 - Buttons: `.cd-button` plus `.cd-button-primary` or `.cd-button-secondary`, sized with `.cd-button-sm` (36px, the nav bar), `.cd-button-md` (44px) or `.cd-button-lg` (48px, a section's main action). No other heights.
 
+- Menus: `.cd-select` on a native `<select>`, never a listbox built from divs. 40px beside other fields, 44px under a finger, 8px corners like the inputs next to it. The fill is `cd-bg-elevated` where an input is `cd-canvas`, so a control you pick from does not look like one you type in. Browsers with `appearance: base-select` open a list in the site's own surfaces, the rest open the system's. Put `<button><selectedcontent></selectedcontent></button>` first inside it, so a long label stops before the caret, and group more than about eight options with `<optgroup>`.
+
 An arbitrary value like `text-[0.9375rem]` in markup is a token nobody named yet. Name it in `@theme` or use the one that exists. A one-off that is truly one-off, such as the 7px corner on the nav's app icon, can stay.
 
 ## Type scale
