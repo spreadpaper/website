@@ -54,6 +54,13 @@ const updatedLabel = '30 December 2026'
       > in the United States, which is set not to store your IP address or look up where you are.
     </p>
     <p>
+      Version 1.15.0 and older send them straight to <code class="cd-code">us.i.posthog.com</code>. Newer
+      versions send them to <code class="cd-code">spreadpaper.app</code>, and this site's server at
+      Cloudflare passes them on to PostHog, so a firewall on your Mac asks about an address you
+      recognize. Cloudflare and PostHog both receive your IP address with each request, as any server does.
+      Block the address your version uses and nothing is counted. The app works the same without it.
+    </p>
+    <p>
       To stop them, open Settings, General and turn off <strong>Share anonymous usage data</strong>.
       That deletes the random ID too. The <a
         href="https://github.com/spreadpaper/SpreadPaper#privacy">README lists every event</a
